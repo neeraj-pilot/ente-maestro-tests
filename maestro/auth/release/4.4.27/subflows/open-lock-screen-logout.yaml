@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+---
+- launchApp
+- runFlow:
+    when:
+      visible: "Authentication required"
+    commands:
+      - pressKey: BACK
+- assertVisible: "Tap to unlock"
+- tapOn:
+    point: "7%,11%"
+- assertVisible: Warning
+- assertVisible: "Are you sure you want to logout?"
+- assertVisible: "Yes"
