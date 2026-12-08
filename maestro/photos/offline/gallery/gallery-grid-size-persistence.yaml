@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+name: Photos retains a chosen grid size after relaunch
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "Appearance"
+- tapOn: "Gallery"
+- tapOn: "Photo grid size.*"
+- tapOn: "5"
+- launchApp:
+    clearState: false
+    permissions: {}
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "Appearance"
+- tapOn: "Gallery"
+- assertVisible: "Photo grid size\\s+5"
+- tapOn: "Photo grid size.*"
+- tapOn: "4"
+- back
+- back
+- back
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: Photos Back cancels selection within a device album
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-album.yaml
+- tapOn:
+    point: "95%,22%"
+- assertVisible: "1 selected"
+- back
+- assertNotVisible: "1 selected"
+- assertVisible: "MaestroGallery"
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

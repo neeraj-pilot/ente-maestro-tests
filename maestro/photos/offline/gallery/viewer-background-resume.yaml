@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: Photos retains the open fixture viewer while backgrounded
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-photo.yaml
+- swipe:
+    direction: LEFT
+- extendedWaitUntil:
+    visible: "Photo 2 of 2, Photo chooser"
+    timeout: 60000
+- pressKey: HOME
+- launchApp:
+    clearState: false
+    stopApp: false
+    permissions: {}
+- assertVisible: "Photo 2 of 2, Photo chooser"
+- back
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

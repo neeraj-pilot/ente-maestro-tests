@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: Photos recovers from a filename search with no matching fixture
+tags: [photos, android, gallery, prepared, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+- runFlow: ../subflows/open-local-gallery.yaml
+- tapOn:
+    id: ente.photos.tab.search
+- tapOn: "Search photos, people, places..."
+- inputText: "maestro-no-such-fixture-9f"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "No results found"
+    timeout: 60000
+- tapOn: "maestro-no-such-fixture-9f"
+- pressKey: Remote Dpad Down
+- eraseText: 100
+- inputText: "maestro-offline-20261027-red-sun"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Files"
+    timeout: 60000
+- assertVisible: "maestro-offline-20261027-red-sun.*1"
+- tapOn: "maestro-offline-20261027-red-sun.*1"
+- assertVisible: "Thu, Jan 2, 2031"

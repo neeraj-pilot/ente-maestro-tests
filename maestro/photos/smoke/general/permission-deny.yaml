@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: Photos denied photo access offers recovery
+tags: [photos, android, smoke, permissions, general]
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- tapOn: "Continue without an account"
+- assertVisible: "Let's find your favourites"
+- tapOn: "Continue"
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_deny_button
+- assertVisible: "Open settings"
+- assertNotVisible:
+    id: ente.photos.tab.home
+- tapOn: "Open settings"
+- assertVisible: "Permissions"
+- back
+- assertVisible: "Open settings"

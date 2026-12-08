@@ -1,0 +1,39 @@
+appId: ${APP_ID}
+name: Photos album name sorting treats É as E
+tags: [photos, android, albums, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Start on the Albums tab in list view, with Last updated as the active sort.
+- assertVisible:
+    id: ente.photos.tab.albums
+- tapOn: '^Sort$'
+- tapOn: '(?is)^Name(?:\s.*)?$'
+# Album search filters the sorted collection list and keeps its order.
+- tapOn: '^Search$'
+- inputText: RC2370
+- hideKeyboard
+- assertVisible:
+    text: '(?is)^RC2370 Eclair(?:\s.*)?$'
+    above:
+      text: '(?is)^RC2370 Étoile(?:\s.*)?$'
+- assertVisible:
+    text: '(?is)^RC2370 Étoile(?:\s.*)?$'
+    above:
+      text: '(?is)^RC2370 Zebra(?:\s.*)?$'
+- back
+- tapOn: '^Sort$'
+- tapOn: '(?is)^Name(?:\s.*)?$'
+- tapOn: '^Search$'
+- inputText: RC2370
+- hideKeyboard
+- assertVisible:
+    text: '(?is)^RC2370 Zebra(?:\s.*)?$'
+    above:
+      text: '(?is)^RC2370 Étoile(?:\s.*)?$'
+- assertVisible:
+    text: '(?is)^RC2370 Étoile(?:\s.*)?$'
+    above:
+      text: '(?is)^RC2370 Eclair(?:\s.*)?$'
+- back
+- tapOn: '^Sort$'
+- tapOn: '(?is)^Last updated(?:\s.*)?$'

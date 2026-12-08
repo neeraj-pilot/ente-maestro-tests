@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: Photos Back cancels Home photo selection
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- tapOn:
+    point: "85%,13%"
+- assertVisible: "1 selected"
+- tapOn:
+    point: "95%,29%"
+- assertVisible: "2 selected"
+- back
+- assertNotVisible: "2 selected"
+- assertNotVisible: "1 selected"
+- assertVisible:
+    id: ente.photos.tab.home
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

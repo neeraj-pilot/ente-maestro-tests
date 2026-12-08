@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+name: Photos login email validation
+tags: [photos, android, smoke, general]
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- tapOn: "Login to existing account"
+- hideKeyboard
+- tapOn: "Continue"
+- assertVisible: "Email"
+- assertNotVisible: "Verify email"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: Email
+      FIELD_VALUE: invalid-email
+- assertVisible: "Invalid email address"
+- tapOn: "Continue"
+- assertVisible: "Invalid email address"
+- assertNotVisible: "Verify email"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: Email
+      FIELD_VALUE: photos-validation@example.org
+- assertNotVisible: "Invalid email address"
+- assertVisible: "Continue"
+- back
+- assertVisible: "Create an Ente account"

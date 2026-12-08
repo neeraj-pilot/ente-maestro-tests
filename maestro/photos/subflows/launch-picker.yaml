@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+---
+# Start in the fixture Android receiver, which requests multiple media items.
+- assertVisible: '^RC2370 Picker Receiver$'
+- tapOn:
+    text: ${PICK_BUTTON}
+- extendedWaitUntil:
+    visible: '^Select items to add$'
+    timeout: 30000
+- assertVisible: '^Search photos, people, places\.\.\.$'

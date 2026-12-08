@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: Photos explains recovery-key loss without changing the account
+tags: [photos, android, online, prepared, general]
+---
+- runFlow: ../../subflows/general/open-account-recovery.yaml
+- hideKeyboard
+- tapOn:
+    text: "Forgot recovery key?"
+    point: "90%,50%"
+- assertVisible: "Sorry"
+- assertVisible: "Due to the nature of our end-to-end encryption protocol, your data cannot be decrypted without your password or recovery key"
+- back
+- assertVisible: "Recover account"

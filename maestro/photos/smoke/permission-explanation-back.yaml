@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: Photos can leave the account-free permission explanation
+tags: [photos, android, smoke, prepared, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+- runFlow: ../subflows/open-welcome.yaml
+- tapOn: "Continue without an account"
+- assertVisible: "Bring your memories together"
+- back
+- assertVisible: "Create my account"
+- assertVisible: "Log in"

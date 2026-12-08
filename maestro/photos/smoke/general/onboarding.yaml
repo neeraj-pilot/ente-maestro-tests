@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+name: Photos welcome and account navigation
+tags: [photos, android, smoke, general]
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- extendedWaitUntil:
+    visible: "Create an Ente account"
+    timeout: 60000
+- assertVisible: "Continue without an account"
+- assertVisible: "Login to existing account"
+- tapOn: "Login to existing account"
+- extendedWaitUntil:
+    visible: "Email"
+    timeout: 30000
+- assertVisible: "Continue"
+- hideKeyboard
+- tapOn: "Sign up"
+- assertVisible: "Confirm password"
+- tapOn: "Log in"
+- assertVisible: "Email"
+- hideKeyboard
+- back
+- assertVisible: "Confirm password"
+- back
+- assertVisible: "Email"
+- back
+- assertVisible: "Create an Ente account"
+- tapOn: "Create an Ente account"
+- assertVisible: "Confirm password"
+- back
+- assertVisible: "Create an Ente account"

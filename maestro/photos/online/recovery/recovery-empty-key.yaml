@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: Photos cannot recover an account with an empty recovery key
+tags: [photos, android, online, prepared, general]
+---
+- runFlow: ../../subflows/general/open-account-recovery.yaml
+- hideKeyboard
+- tapOn: "Log in"
+- assertVisible: "Recover account"
+- assertNotVisible: "Recovery successful"
+- assertNotVisible: "Confirm password"

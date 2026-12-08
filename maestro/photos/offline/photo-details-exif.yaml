@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: Photos local photo shows details and EXIF date
+tags: [photos, android, details, exif, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# Coordinates are inherited from the source profile, pending observation on CPH2871.
+- runFlow: ../subflows/open-local-gallery.yaml
+# The first grid tile has no accessibility ID on the fixed Pixel emulator.
+- tapOn:
+    point: "10%,20%"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- tapOn:
+    point: "95%,9%"
+- tapOn: "Info"
+- assertVisible: "Details"
+- assertVisible: ".*maestro-offline-20261027-red-sun.JPG.*"
+- assertVisible: ".*MaestroOffline20261027.*"
+- assertVisible: ".*View all EXIF data.*"
+- takeScreenshot: red-sun-details
+- tapOn: ".*View all EXIF data.*"
+- assertVisible: "Image DateTime: 2031:01:02 12:00:00.*"
+- takeScreenshot: red-sun-exif
+- tapOn: "Close"
+- assertVisible: "Details"

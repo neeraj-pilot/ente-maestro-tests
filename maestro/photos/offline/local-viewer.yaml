@@ -1,0 +1,54 @@
+appId: ${APP_ID}
+name: Photos account-free local gallery and viewer navigation
+tags: [photos, android, gallery, navigation-smoke]
+---
+# Use a disposable Android install. This flow clears the app state.
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- tapOn: "Continue without an account"
+- assertVisible: "Bring your memories together"
+- tapOn: "Continue"
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_allow_all_button
+# The separate permission-allow smoke flow checks the immediate handoff.
+# Restart here so this gallery test can run despite the known intermittent
+# handoff stall seen in earlier runs.
+- launchApp:
+    permissions:
+      all: allow
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 60000
+# After a restart, local-gallery mode displays an account sign-up banner
+# above the photos. Dismiss it so the first thumbnail has a stable position.
+- extendedWaitUntil:
+    visible: ".*Protect your memories forever.*"
+    timeout: 30000
+- tapOn: "Close"
+# Each fixture has a distinct EXIF date, so both headings must be present.
+- extendedWaitUntil:
+    visible: "Thu, Jan 2, 2025"
+    timeout: 60000
+- assertVisible: "Wed, Jan 1, 2025"
+- takeScreenshot: gallery-two-photos
+# The published APK exposes gallery tiles without stable accessibility IDs.
+# On the dedicated Pixel emulator the first thumbnail sits below the first date.
+- tapOn:
+    point: "10%,20%"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- takeScreenshot: gallery-red-sun
+- swipe:
+    direction: LEFT
+- extendedWaitUntil:
+    visible: "Photo 2 of 2, Photo chooser"
+    timeout: 30000
+- takeScreenshot: gallery-blue-mountain
+- back
+- assertVisible:
+    id: ente.photos.tab.home
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"
+- takeScreenshot: gallery-after-back

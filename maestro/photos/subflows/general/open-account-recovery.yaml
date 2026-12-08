@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: Verify the seeded account email and open recovery
+---
+# Added 13 October 2026. Prepared; no execution or validation claimed.
+- runFlow: open-existing-login.yaml
+- hideKeyboard
+- tapOn:
+    text: "Forgot password"
+    point: "90%,50%"
+    retryTapIfNoChange: true
+- extendedWaitUntil:
+    visible: "Verify email"
+    timeout: 60000
+- inputText: "${ONLINE_OTT}"
+- extendedWaitUntil:
+    visible: "Recover account"
+    timeout: 120000
+- assertVisible: "Recovery key"
+- tapOn:
+    below: "Recovery key"

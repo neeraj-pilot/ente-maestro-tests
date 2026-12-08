@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Photos explains the device-lock prerequisite for app lock
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- scrollUntilVisible:
+    element:
+      text: "Security"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Security"
+- tapOn: "App lock"
+- assertVisible: "No system lock found"
+- tapOn: "OK"
+- assertVisible: "Security"
+- assertVisible: "App lock"

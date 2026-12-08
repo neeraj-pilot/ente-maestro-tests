@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Photos trims whitespace around a filename search
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- tapOn:
+    id: ente.photos.tab.search
+- tapOn: "Search photos, people, places..."
+- inputText: "   maestro-red-sun   "
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Files"
+    timeout: 60000
+- assertVisible: "maestro-red-sun.*1"
+- tapOn: "maestro-red-sun.*1"
+- assertVisible: "Thu, Jan 2, 2025"
+- assertNotVisible: "Wed, Jan 1, 2025"

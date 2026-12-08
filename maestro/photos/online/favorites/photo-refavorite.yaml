@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: Photos can add the same uploaded photo back to Favorites
+tags: [photos, android, favorites, online, photo, prepared, general]
+---
+- runFlow: ../../subflows/general/open-favorited-fixture.yaml
+- tapOn: "Remove from favorites"
+- extendedWaitUntil:
+    visible: "Favorite"
+    timeout: 120000
+- tapOn: "Favorite"
+- extendedWaitUntil:
+    visible: "Remove from favorites"
+    timeout: 120000
+- back
+- tapOn:
+    id: ente.photos.tab.albums
+- extendedWaitUntil:
+    visible: "Favorites.*1 item"
+    timeout: 120000
+- assertNotVisible: "Favorites.*2 items"
+- tapOn: "Favorites.*1 item"
+- assertVisible: "Favorites"

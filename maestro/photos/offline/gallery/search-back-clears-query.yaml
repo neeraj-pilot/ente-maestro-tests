@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: Photos Back clears an active search before leaving the tab
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- tapOn:
+    id: ente.photos.tab.search
+- tapOn: "Search photos, people, places..."
+- inputText: "maestro-red-sun"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Files"
+    timeout: 60000
+- assertVisible: "maestro-red-sun.*1"
+- back
+- assertVisible: "Search photos, people, places..."
+- assertNotVisible: "maestro-red-sun.*1"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

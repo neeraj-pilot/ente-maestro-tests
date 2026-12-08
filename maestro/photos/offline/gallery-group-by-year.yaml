@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: Photos can group local fixtures by year and restore Day
+tags: [photos, android, gallery, prepared, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+- runFlow: ../subflows/open-local-gallery.yaml
+- runFlow: ../subflows/open-local-settings.yaml
+- tapOn: "Appearance"
+- tapOn: "Gallery"
+- tapOn: "Group by.*"
+- tapOn: "Year"
+- back
+- back
+- back
+- assertVisible: "2031"
+- assertNotVisible: "Thu, Jan 2, 2031"
+- assertNotVisible: "Wed, Jan 1, 2031"
+- runFlow: ../subflows/open-local-settings.yaml
+- tapOn: "Appearance"
+- tapOn: "Gallery"
+- tapOn: "Group by.*"
+- tapOn: "Day"
+- back
+- back
+- back
+- assertVisible: "Thu, Jan 2, 2031"
+- assertVisible: "Wed, Jan 1, 2031"

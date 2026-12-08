@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+---
+- tapOn: '^More$'
+- tapOn: '(?is)^Sort(?:\s.*)?$'
+- assertVisible: '^Sort photos$'
+- tapOn:
+    text: ${SORT_OPTION}

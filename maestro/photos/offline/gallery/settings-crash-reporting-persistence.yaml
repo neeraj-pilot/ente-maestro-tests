@@ -1,0 +1,44 @@
+appId: ${APP_ID}
+name: Photos retains a changed crash-reporting preference on relaunch
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- scrollUntilVisible:
+    element:
+      text: "Security"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Security"
+- runFlow:
+    when:
+      visible:
+        text: "Crash reporting"
+        checked: false
+    commands:
+      - tapOn:
+          text: "Crash reporting"
+          point: "95%,50%"
+- assertVisible:
+    text: "Crash reporting"
+    checked: true
+- tapOn:
+    text: "Crash reporting"
+    point: "95%,50%"
+- assertVisible:
+    text: "Crash reporting"
+    checked: false
+- launchApp:
+    clearState: false
+    permissions: {}
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "Security"
+- assertVisible:
+    text: "Crash reporting"
+    checked: false
+- tapOn:
+    text: "Crash reporting"
+    point: "95%,50%"
+- assertVisible:
+    text: "Crash reporting"
+    checked: true

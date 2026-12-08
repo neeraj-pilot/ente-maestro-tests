@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+name: Photos viewer reveals uploaded actions without reopening the photo
+tags: [photos, android, backup, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Open rc2370-in-flight.jpg from its backed-up device folder while the phone is offline.
+# Restore the connection after viewer-before-upload is captured.
+- assertVisible: '^Share$'
+- assertVisible: '^More$'
+- assertNotVisible: '^(Favorite|Remove from favorites)$'
+- tapOn: '^More$'
+- assertVisible: '^Info$'
+- assertNotVisible: '^Download$'
+- takeScreenshot: viewer-menu-before-upload
+- back
+- assertNotVisible: '^(Favorite|Remove from favorites)$'
+- takeScreenshot: viewer-before-upload
+- extendedWaitUntil:
+    visible: '^(Favorite|Remove from favorites)$'
+    timeout: 120000
+- assertNotVisible: '^Tap to upload$'
+- takeScreenshot: viewer-actions-after-upload
+- tapOn: '^More$'
+- assertVisible: '^Download$'
+- takeScreenshot: viewer-menu-after-upload
+- back
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-in-flight\.jpg\b.*'
+- takeScreenshot: viewer-uploaded-file-details
+- back
+- assertVisible: '^(Favorite|Remove from favorites)$'

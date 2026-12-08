@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: Photos account settings expose the seeded account controls
+tags: [photos, android, favorites, online, photo, prepared, general]
+---
+- runFlow: ../../subflows/general/open-uploaded-fixture.yaml
+- back
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "Account"
+- assertVisible: "Account"
+- assertVisible: "Change email"
+- assertVisible: "Change password"
+- assertVisible: "Recovery key"
+- scrollUntilVisible:
+    element:
+      text: "Export your data"
+    direction: DOWN
+    timeout: 30000
+- assertVisible: "Export your data"
+- assertVisible: "Delete account"
+- back

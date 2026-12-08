@@ -1,0 +1,42 @@
+appId: ${APP_ID}
+name: Open Photos with the two selected owned phone fixtures
+---
+# Fresh data and denied media grants are established by the separate guarded
+# Android Settings preparation; shell-based clearing is blocked on this phone.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# Select the two owned campaign fixtures; Android may retain other selected
+# items, so assert fixture behavior without claiming global exclusivity.
+- launchApp:
+    clearState: false
+    clearKeychain: false
+    permissions: {}
+- tapOn: "Continue without an account"
+- assertVisible: "Bring your memories together"
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible:
+      id: com.android.permissioncontroller:id/permission_allow_selected_button
+    timeout: 30000
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_allow_selected_button
+- extendedWaitUntil:
+    visible: "Photo taken on 2 Jan 2031.*"
+    timeout: 30000
+- assertVisible: "Photo taken on 1 Jan 2031.*"
+- tapOn: "Photo taken on 2 Jan 2031.*"
+- tapOn: "Photo taken on 1 Jan 2031.*"
+- tapOn: "Allow \\(2\\)|Done"
+# Assert the direct permission handoff; do not restart away a refresh failure.
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 60000
+- runFlow:
+    when:
+      visible: ".*Protect your memories forever.*"
+    commands:
+      - tapOn: "Close"
+- extendedWaitUntil:
+    visible: "Thu, Jan 2, 2031"
+    timeout: 60000
+- assertVisible: "Wed, Jan 1, 2031"

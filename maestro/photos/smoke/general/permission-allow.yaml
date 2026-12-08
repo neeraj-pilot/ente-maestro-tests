@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: Photos account-free onboarding with photo access
+tags: [photos, android, smoke, permissions, general]
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- tapOn: "Continue without an account"
+- assertVisible: "Let's find your favourites"
+- tapOn: "Continue"
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_allow_all_button
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 60000
+- assertNotVisible: "Let's find your favourites"
+# Only check the onboarding handoff, not library contents or first-use features.

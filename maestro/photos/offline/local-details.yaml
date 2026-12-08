@@ -1,0 +1,44 @@
+appId: ${APP_ID}
+name: Photos local photo Details and EXIF
+tags: [photos, android, gallery, details, navigation-smoke]
+---
+# Use a disposable Android install. This flow clears the app state.
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- tapOn: "Continue without an account"
+- assertVisible: "Bring your memories together"
+- tapOn: "Continue"
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_allow_all_button
+- launchApp:
+    permissions:
+      all: allow
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 60000
+- extendedWaitUntil:
+    visible: ".*Protect your memories forever.*"
+    timeout: 30000
+- tapOn: "Close"
+- extendedWaitUntil:
+    visible: "Thu, Jan 2, 2025"
+    timeout: 60000
+- assertVisible: "Wed, Jan 1, 2025"
+- tapOn:
+    point: "10%,20%"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- tapOn:
+    point: "95%,9%"
+- tapOn: "Info"
+- assertVisible: "Details"
+- assertVisible: ".*maestro-red-sun.JPG.*"
+- assertVisible: ".*MaestroGallery.*"
+- assertVisible: ".*View all EXIF data.*"
+- tapOn: ".*View all EXIF data.*"
+- assertVisible: "Image DateTime: 2025:01:02 12:00:00.*"
+- takeScreenshot: red-sun-exif
+- tapOn: "Close"
+- assertVisible: "Details"

@@ -1,0 +1,53 @@
+appId: ${APP_ID}
+name: Create an isolated account and upload the runner's one fixture
+---
+# Added 13 October 2026. Prepared; no execution or validation claimed.
+- runFlow: start-signup.yaml
+- runFlow: finish-signup.yaml
+- tapOn: "Continue"
+- assertVisible: "Ready to backup"
+- tapOn: "Select folders for backup"
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_allow_all_button
+- extendedWaitUntil:
+    visible: "MaestroFavorites.*1 item"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: "Select all"
+    commands:
+      - tapOn: "Select all"
+- assertVisible: "Unselect all"
+- tapOn: "Start backup"
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 120000
+# A visible tab bar can precede the first media tile. Wait for the owned
+# photo/video's date group before using the fixed-profile thumbnail point.
+- extendedWaitUntil:
+    visible: "(Mon|Tue|Wed|Thu|Fri|Sat|Sun), .*"
+    timeout: 120000
+# The owned three-second video's duration is an accessible thumbnail label.
+# Photos have no corresponding label, so use the fixed-profile point only
+# when we are still on Home after the optional video-thumbnail tap.
+- runFlow:
+    when:
+      visible: "0:03"
+    commands:
+      - tapOn: "0:03"
+- runFlow:
+    when:
+      visible:
+        id: ente.photos.tab.home
+    commands:
+      - tapOn:
+          point: "10%,26%"
+- runFlow:
+    when:
+      visible: "Viewing full screen"
+    commands:
+      - tapOn: "Got it"
+- extendedWaitUntil:
+    visible: "Favorite"
+    timeout: 120000

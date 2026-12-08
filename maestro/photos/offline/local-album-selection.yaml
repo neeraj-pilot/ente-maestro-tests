@@ -1,0 +1,39 @@
+appId: ${APP_ID}
+name: Photos device album supports selecting two photos
+tags: [photos, android, albums, selection, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# Coordinates are inherited from the source profile, pending observation on CPH2871.
+- runFlow: ../subflows/open-local-gallery.yaml
+- tapOn:
+    id: ente.photos.tab.albums
+- assertVisible: "Albums"
+- extendedWaitUntil:
+    visible: "MaestroOffline20261027.*2 items"
+    timeout: 30000
+- tapOn: "MaestroOffline20261027.*2 items"
+- assertVisible: "MaestroOffline20261027"
+- assertVisible: "Thu, Jan 2, 2031"
+- assertVisible: "Wed, Jan 1, 2031"
+# The date-row checkmarks have no stable accessibility IDs in this APK.
+- tapOn:
+    point: "94%,62%"
+- assertVisible: "(?s).*1 selected.*"
+- swipe:
+    start: "50%,57%"
+    end: "50%,30%"
+    duration: 400
+- tapOn:
+    point: "94%,36%"
+- assertVisible: "(?s).*2 selected.*"
+- swipe:
+    start: "50%,87%"
+    end: "50%,64%"
+    duration: 400
+- assertVisible: "Create collage"
+- takeScreenshot: two-local-photos-selected
+- tapOn: "(?s).*Cancel, [12] selected.*"
+- assertNotVisible: "(?s).*2 selected.*"
+- assertVisible: "MaestroOffline20261027"
+- takeScreenshot: local-album-after-cancel

@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: Photos retains permission-denial recovery after resume
+tags: [photos, android, smoke, prepared, general]
+---
+- runFlow: ../../subflows/general/open-welcome.yaml
+- tapOn: "Continue without an account"
+- tapOn: "Continue"
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_deny_button
+- assertVisible: "Open settings"
+- pressKey: HOME
+- launchApp:
+    clearState: false
+    stopApp: false
+    permissions: {}
+- assertVisible: "Open settings"
+- assertNotVisible:
+    id: ente.photos.tab.home

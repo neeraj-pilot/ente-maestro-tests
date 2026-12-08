@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Photos viewer opened from an album returns to that album
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-album.yaml
+- tapOn:
+    point: "10%,29%"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- swipe:
+    direction: LEFT
+- extendedWaitUntil:
+    visible: "Photo 2 of 2, Photo chooser"
+    timeout: 60000
+- back
+- assertVisible: "MaestroGallery"
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

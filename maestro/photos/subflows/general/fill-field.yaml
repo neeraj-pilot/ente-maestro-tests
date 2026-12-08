@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: Fill a Photos form field by its label
+---
+# Flutter exposes the label separately from its unlabeled editable field.
+# The nearest element below the label is the input, independent of screen size.
+- tapOn:
+    below: ${FIELD_LABEL}
+# A tap can put the cursor in the middle of existing text. On these single-line
+# Android fields, DPAD_DOWN moves to the end before backspacing.
+- pressKey: Remote Dpad Down
+- eraseText: 100
+- inputText: ${FIELD_VALUE}
+- hideKeyboard

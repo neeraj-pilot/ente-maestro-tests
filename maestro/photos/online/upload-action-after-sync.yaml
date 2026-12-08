@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: Photos upload action returns for a local file after an unrelated sync
+tags: [photos, android, backup, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Start viewing a local-only still in a non-backed-up folder while another
+# folder is actively syncing. Finish the independent sync during the wait.
+- assertVisible: '^More$'
+- assertNotVisible: '^Tap to upload$'
+- assertNotVisible: '^(Favorite|Remove from favorites)$'
+- takeScreenshot: upload-action-during-independent-sync
+- extendedWaitUntil:
+    visible: '^Tap to upload$'
+    timeout: 120000
+- assertNotVisible: '^(Favorite|Remove from favorites)$'
+- takeScreenshot: upload-action-after-independent-sync
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-local-only\.jpg\b.*'
+- takeScreenshot: upload-action-local-file-details
+- back
+- assertVisible: '^Tap to upload$'

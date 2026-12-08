@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: Photos limited access shows only the selected local photo
+tags: [photos, android, gallery, permissions, limited-access, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+- runFlow: ../subflows/open-limited-gallery.yaml
+- assertVisible: "Thu, Jan 2, 2031"
+- assertNotVisible: "Wed, Jan 1, 2031"
+- tapOn:
+    id: ente.photos.tab.albums
+- extendedWaitUntil:
+    visible: "MaestroOffline20261027.*1 item"
+    timeout: 30000
+- assertNotVisible: "MaestroOffline20261027.*2 items"
+- tapOn: "MaestroOffline20261027.*1 item"
+- assertVisible: "Thu, Jan 2, 2031"
+- assertNotVisible: "Wed, Jan 1, 2031"
+- takeScreenshot: limited-access-one-photo

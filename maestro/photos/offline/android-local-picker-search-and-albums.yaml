@@ -1,0 +1,59 @@
+appId: ${APP_ID}
+name: Photos account-free Android picker finds a file and browses a device album
+tags: [photos, android, picker, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Use the Android test receiver with fixture hashes. Set LOCAL_SEARCH_TILE and LOCAL_VIDEO_TILE.
+# Start in the fixture receiver with Photos in account-free Local Gallery mode.
+- runFlow:
+    file: ../subflows/launch-picker.yaml
+    env:
+      PICK_BUTTON: '^Pick images$'
+- tapOn: '^Search photos, people, places\.\.\.$'
+- inputText: rc2370-device
+- hideKeyboard
+- extendedWaitUntil:
+    visible: '(?is)^Files(?:\s+rc2370-device(?:\s.*)?)?$'
+    timeout: 30000
+- runFlow:
+    when:
+      visible: '^Files$'
+    commands:
+      - tapOn:
+          text: '(?is)^rc2370-device(?:\s.*)?$'
+          below:
+            text: '^Files$'
+- runFlow:
+    when:
+      visible: '(?is)^Files\s+rc2370-device(?:\s.*)?$'
+    commands:
+      - tapOn: '(?is)^Files\s+rc2370-device(?:\s.*)?$'
+- assertNotVisible: '^Search photos, people, places\.\.\.$'
+- tapOn:
+    point: ${LOCAL_SEARCH_TILE}
+- assertVisible: '(?is)^Preview,\s*1 selected$'
+- tapOn: '^Add selected$'
+- extendedWaitUntil:
+    visible: '^Received 1 readable image$'
+    timeout: 90000
+- assertVisible: '^Matched device image$'
+- takeScreenshot: local-picker-filename-search-result
+- runFlow:
+    file: ../subflows/launch-picker.yaml
+    env:
+      PICK_BUTTON: '^Pick videos$'
+- tapOn: '(?is)^Albums(?:\s+Albums)?$'
+- scrollUntilVisible:
+    element: '(?is)^RC2370Device(?:\s.*)?$'
+    direction: DOWN
+- tapOn: '(?is)^RC2370Device(?:\s.*)?$'
+- assertVisible: '^RC2370Device$'
+- tapOn:
+    point: ${LOCAL_VIDEO_TILE}
+- assertVisible: '(?is)^Preview,\s*1 selected$'
+- tapOn: '^Add selected$'
+- extendedWaitUntil:
+    visible: '^Received 1 readable video$'
+    timeout: 90000
+- assertVisible: '^Matched device video$'
+- takeScreenshot: local-picker-device-album-result

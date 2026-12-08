@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+---
+- repeat:
+    times: 8
+    while:
+      notVisible:
+        text: ${ACTION}
+    commands:
+      # Stay on the collapsed row on the 720 × 1570 OPPO layout.
+      - swipe:
+          start: '570,1380'
+          end: '385,1380'
+          duration: 600
+- assertVisible:
+    text: ${ACTION}
+    enabled: true

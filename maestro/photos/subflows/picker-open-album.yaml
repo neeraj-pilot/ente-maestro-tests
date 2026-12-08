@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+---
+# Some Android builds expose the chip label and tooltip together.
+- tapOn: '(?is)^Albums(?:\s+Albums)?$'
+- scrollUntilVisible:
+    element: '(?is)^RC2370 Cloud(?:\s.*)?$'
+    direction: DOWN
+- tapOn: '(?is)^RC2370 Cloud(?:\s.*)?$'
+- assertVisible: '^RC2370 Cloud$'

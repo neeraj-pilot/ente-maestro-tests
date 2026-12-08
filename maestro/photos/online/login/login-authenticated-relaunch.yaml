@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: Photos retains authentication after a normal app relaunch
+tags: [photos, android, online, prepared, general]
+---
+- runFlow: ../../subflows/general/complete-existing-login.yaml
+- launchApp:
+    clearState: false
+    permissions: {}
+- extendedWaitUntil:
+    visible: "Ready to backup"
+    timeout: 120000
+- assertNotVisible: "Login to existing account"
+- assertNotVisible: "Forgot password"

@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: Photos details identify the blue-mountain fixture
+tags: [photos, android, gallery, prepared, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# Coordinates are inherited from the source profile, pending observation on CPH2871.
+- runFlow: ../subflows/open-local-photo.yaml
+- swipe:
+    direction: LEFT
+- extendedWaitUntil:
+    visible: "Photo 2 of 2, Photo chooser"
+    timeout: 60000
+- tapOn:
+    point: "95%,9%"
+- tapOn: "Info"
+- assertVisible: "Details"
+- assertVisible: ".*maestro-offline-20261027-blue-mountain.JPG.*"
+- assertNotVisible: ".*maestro-offline-20261027-red-sun.JPG.*"
+- tapOn: ".*View all EXIF data.*"
+- assertVisible: "Image DateTime: 2031:01:01 12:00:00.*"

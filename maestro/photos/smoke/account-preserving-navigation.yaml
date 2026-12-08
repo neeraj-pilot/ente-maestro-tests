@@ -1,0 +1,60 @@
+appId: ${APP_ID}
+name: Photos account-preserving navigation smoke
+tags: [photos, android, account-preserving, navigation-smoke]
+---
+# An empty permissions map prevents Maestro's default permission grants.
+# Do not stop the running app or clear its existing state.
+- launchApp:
+    clearState: false
+    clearKeychain: false
+    stopApp: false
+    permissions: {}
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 45000
+- assertVisible:
+    id: ente.photos.tab.albums
+- assertVisible:
+    id: ente.photos.tab.search
+- tapOn:
+    id: ente.photos.tab.home
+# Repeated navigation exercises the controls without opening personal media.
+- repeat:
+    times: 3
+    commands:
+      - tapOn:
+          id: ente.photos.tab.albums
+      - assertVisible:
+          id: ente.photos.tab.home
+      - back
+      - assertVisible:
+          id: ente.photos.tab.albums
+      - tapOn:
+          id: ente.photos.tab.search
+      - assertVisible:
+          id: ente.photos.tab.home
+      - back
+      - tapOn:
+          id: ente.photos.tab.home
+      - tapOn:
+          id: ente.photos.tab.home
+      - assertVisible:
+          id: ente.photos.tab.search
+# Home backgrounds the app. Resume its existing task without force-stopping it.
+- pressKey: HOME
+- launchApp:
+    clearState: false
+    clearKeychain: false
+    stopApp: false
+    permissions: {}
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 30000
+- assertVisible:
+    id: ente.photos.tab.albums
+- assertVisible:
+    id: ente.photos.tab.search
+- tapOn:
+    id: ente.photos.tab.home

@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: Photos can complete verification after background and resume
+tags: [photos, android, online, prepared, general]
+---
+- runFlow: ../../subflows/general/start-signup.yaml
+- pressKey: HOME
+- launchApp:
+    clearState: false
+    stopApp: false
+    permissions: {}
+- assertVisible: "Verify email"
+- assertVisible: ".*${ONLINE_EMAIL}.*"
+- tapOn:
+    focused: true
+- runFlow: ../../subflows/general/finish-signup.yaml

@@ -1,0 +1,46 @@
+appId: ${APP_ID}
+name: Photos signed-in Android picker supports album search and device video attachments
+tags: [photos, android, picker, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Use the Android test receiver with fixture hashes. Set CLOUD_SEARCH_TILE and DEVICE_VIDEO_TILE.
+# Start in the fixture receiver with Photos signed in.
+- runFlow:
+    file: ../subflows/launch-picker.yaml
+    env:
+      PICK_BUTTON: '^Pick images$'
+- tapOn: '^Search photos, people, places\.\.\.$'
+# The prefix distinguishes the album name from the query and its Magic result.
+- inputText: RC2370 Clou
+- hideKeyboard
+- extendedWaitUntil:
+    visible: '(?is)^RC2370 Cloud(?:\s.*)?$'
+    timeout: 30000
+- takeScreenshot: signed-in-picker-album-search
+- tapOn: '(?is)^RC2370 Cloud(?:\s.*)?$'
+- assertVisible: '^RC2370 Cloud$'
+- tapOn:
+    point: ${CLOUD_SEARCH_TILE}
+- assertVisible: '(?is)^Preview,\s*1 selected$'
+- tapOn: '^Add selected$'
+- extendedWaitUntil:
+    visible: '^Received 1 readable image$'
+    timeout: 90000
+- assertVisible: '^Matched cloud image$'
+- takeScreenshot: signed-in-picker-cloud-image-verified
+- runFlow:
+    file: ../subflows/launch-picker.yaml
+    env:
+      PICK_BUTTON: '^Pick videos$'
+- tapOn: '^Device$'
+- assertVisible: '(?is)^Recent(?:[\s,].*)?$'
+- tapOn:
+    point: ${DEVICE_VIDEO_TILE}
+- assertVisible: '(?is)^Preview,\s*1 selected$'
+- takeScreenshot: signed-in-picker-device-video-selected
+- tapOn: '^Add selected$'
+- extendedWaitUntil:
+    visible: '^Received 1 readable video$'
+    timeout: 90000
+- assertVisible: '^Matched device video$'
+- takeScreenshot: signed-in-picker-device-video-verified

@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: Open the fixture photo editor
+---
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# Coordinates are inherited from the source profile, pending observation on CPH2871.
+- runFlow: open-local-photo.yaml
+- tapOn:
+    point: "95%,9%"
+- tapOn: "Edit"
+- assertVisible: "Save copy"

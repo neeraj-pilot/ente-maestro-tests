@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: Photos search finds a local photo by filename
+tags: [photos, android, search, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- tapOn:
+    id: ente.photos.tab.search
+- assertVisible: "Search"
+- tapOn: "Search photos, people, places..."
+- inputText: maestro-red-sun
+- extendedWaitUntil:
+    visible: "Files"
+    timeout: 30000
+- hideKeyboard
+- assertVisible: "maestro-red-sun"
+- takeScreenshot: search-local-filename
+- tapOn: "maestro-red-sun.*1"
+- assertVisible: "Thu, Jan 2, 2025"
+- assertNotVisible: "Wed, Jan 1, 2025"
+- takeScreenshot: search-local-file-result

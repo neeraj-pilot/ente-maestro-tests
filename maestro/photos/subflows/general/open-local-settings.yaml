@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: Open Photos settings from Home without resetting the app
+---
+# Added 13 October 2026. Prepared; no execution or validation claimed.
+# Fixed Pixel profile: the hamburger has no resource ID in the inspected APK.
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 60000
+- tapOn:
+    point: "5%,9%"
+# Stable menu entries identify settings even when its title is an account email.
+- extendedWaitUntil:
+    visible: "Security"
+    timeout: 60000
+- assertVisible: "Appearance"

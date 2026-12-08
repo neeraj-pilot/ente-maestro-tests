@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: Photos can group the two local fixtures by month and restore Day
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "Appearance"
+- tapOn: "Gallery"
+- tapOn: "Group by.*"
+- tapOn: "Month"
+- back
+- back
+- back
+- assertVisible: "Jan 2025"
+- assertNotVisible: "Thu, Jan 2, 2025"
+- assertNotVisible: "Wed, Jan 1, 2025"
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "Appearance"
+- tapOn: "Gallery"
+- tapOn: "Group by.*"
+- tapOn: "Day"
+- back
+- back
+- back
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

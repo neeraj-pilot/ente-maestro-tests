@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: Photos retains its limited selection when reselection is cancelled
+tags: [photos, android, gallery, prepared, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Set PHOTOS_SETTINGS_APP_LABEL to the app label in Android Settings.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+- runFlow: ../subflows/open-limited-gallery.yaml
+- runFlow: ../subflows/open-photo-permission-settings.yaml
+- tapOn:
+    id: com.android.permissioncontroller:id/edit_selected_button
+- extendedWaitUntil:
+    visible: "Selected Photo taken on 2 Jan 2031.*"
+    timeout: 60000
+- back
+- runFlow: ../subflows/resume-gallery-preserving-permissions.yaml
+- extendedWaitUntil:
+    visible: "Thu, Jan 2, 2031"
+    timeout: 60000
+- assertNotVisible: "Wed, Jan 1, 2031"
+- tapOn:
+    id: ente.photos.tab.albums
+- extendedWaitUntil:
+    visible: "MaestroOffline20261027.*1 item"
+    timeout: 60000
+- assertNotVisible: "MaestroOffline20261027.*2 items"

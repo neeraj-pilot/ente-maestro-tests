@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+name: Photos Guest view immediately hides actions on the open photo
+tags: [photos, android, guest-view, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Start on an owned uploaded still in the viewer with a device lock set.
+- assertVisible: '^Share$'
+- assertVisible: '^(Favorite|Remove from favorites)$'
+- tapOn: '^More$'
+- assertVisible: '^Edit$'
+- tapOn: '^Guest view$'
+- assertNotVisible: '^No system lock found$'
+- assertNotVisible: '^More$'
+- assertNotVisible: '^Share$'
+- assertNotVisible: '^(Favorite|Remove from favorites)$'
+- assertNotVisible: '^Edit$'
+# Toggle the viewer chrome twice. Returning to it must leave actions hidden.
+- tapOn:
+    point: '50%,45%'
+- tapOn:
+    point: '50%,45%'
+- assertNotVisible: '^More$'
+- assertNotVisible: '^Share$'
+- takeScreenshot: guest-view-after-toggle

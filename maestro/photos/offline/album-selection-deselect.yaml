@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: Photos album selection updates counts when a group is deselected
+tags: [photos, android, gallery, prepared, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# Group-selection checkmarks observed at 94%,62% and 94%,82% on CPH2871.
+- runFlow: ../subflows/open-local-album.yaml
+- tapOn:
+    point: "94%,62%"
+- assertVisible: "(?s).*1 selected.*"
+- swipe:
+    start: "50%,57%"
+    end: "50%,30%"
+    duration: 400
+- tapOn:
+    point: "94%,36%"
+- assertVisible: "(?s).*2 selected.*"
+- tapOn:
+    point: "94%,36%"
+- assertVisible: "(?s).*1 selected.*"
+- assertNotVisible: "(?s).*2 selected.*"
+- tapOn: "(?s).*Cancel, [12] selected.*"
+- assertNotVisible: "(?s).*1 selected.*"
+- assertVisible: "MaestroOffline20261027"
+- assertVisible: "Thu, Jan 2, 2031"
+- assertVisible: "Wed, Jan 1, 2031"

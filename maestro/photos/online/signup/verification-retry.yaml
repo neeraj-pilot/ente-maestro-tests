@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: Photos incorrect verification code and successful retry
+tags: [photos, android, online, onboarding, general]
+---
+- runFlow: ../../subflows/general/start-signup.yaml
+- inputText: "000000"
+- assertVisible: "Incorrect code"
+- assertVisible: "Sorry, the code you've entered is incorrect"
+- back
+- assertVisible: "Verify email"
+- tapOn:
+    text: "000000"
+- eraseText: 6
+- runFlow: ../../subflows/general/finish-signup.yaml

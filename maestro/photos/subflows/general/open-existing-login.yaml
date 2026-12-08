@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: Open the password page for the runner's seeded test account
+---
+# Added 13 October 2026. Prepared; no execution or validation claimed.
+- runFlow: configure-test-server.yaml
+- tapOn: "Login to existing account"
+- inputText: "${ONLINE_EMAIL}"
+- hideKeyboard
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible: "Forgot password"
+    timeout: 60000

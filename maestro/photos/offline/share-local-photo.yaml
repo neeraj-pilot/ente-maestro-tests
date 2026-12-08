@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: Photos local photo opens Android image sharing
+tags: [photos, android, share, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# The viewer share icon is at 75%,91% on CPH2871.
+- runFlow: ../subflows/open-local-gallery.yaml
+- tapOn:
+    point: "10%,20%"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+# The bottom share icon has no stable accessibility ID in this APK.
+- tapOn:
+    point: "75%,91%"
+- extendedWaitUntil:
+    visible: "Share 1 image"
+    timeout: 30000
+- takeScreenshot: local-photo-android-share-sheet
+- back
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- back
+- assertVisible: "Thu, Jan 2, 2031"

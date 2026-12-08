@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: Photos refreshes the gallery after limited access becomes full access
+tags: [photos, android, gallery, permissions, limited-access, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Set PHOTOS_SETTINGS_APP_LABEL to the app label in Android Settings.
+# This case intentionally grants Photos access to the full phone media library.
+# Keep all resulting screenshots and UI evidence private and local.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+- runFlow: ../subflows/open-limited-gallery.yaml
+- runFlow: ../subflows/open-photo-permission-settings.yaml
+- tapOn: "Always allow all"
+- assertVisible:
+    id: com.android.permissioncontroller:id/allow_radio_button
+    checked: true
+- assertVisible:
+    id: com.android.permissioncontroller:id/select_radio_button
+    checked: false
+- runFlow: ../subflows/resume-gallery-preserving-permissions.yaml
+- extendedWaitUntil:
+    visible: "Wed, Jan 1, 2031"
+    timeout: 60000
+- assertVisible: "Thu, Jan 2, 2031"
+- tapOn:
+    id: ente.photos.tab.albums
+- extendedWaitUntil:
+    visible: "MaestroOffline20261027.*2 items"
+    timeout: 30000
+- tapOn: "MaestroOffline20261027.*2 items"
+- assertVisible: "Thu, Jan 2, 2031"
+- assertVisible: "Wed, Jan 1, 2031"
+- takeScreenshot: limited-access-upgraded-to-full

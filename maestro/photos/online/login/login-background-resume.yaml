@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: Photos can finish login after background and resume
+tags: [photos, android, online, prepared, general]
+---
+- runFlow: ../../subflows/general/open-existing-login.yaml
+- inputText: "${ONLINE_PASSWORD}"
+- hideKeyboard
+- pressKey: HOME
+- launchApp:
+    clearState: false
+    stopApp: false
+    permissions: {}
+- tapOn:
+    text: "Log in"
+    index: 1
+- extendedWaitUntil:
+    visible: "Ready to backup"
+    timeout: 120000
+- assertNotVisible: "Forgot password"

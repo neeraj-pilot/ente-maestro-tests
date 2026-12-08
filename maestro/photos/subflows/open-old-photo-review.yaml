@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.home
+- tapOn:
+    point: '6%,7%'
+- assertVisible: '^Appearance$'
+- scrollUntilVisible:
+    element: '(?is)^Free up space(?:\s.*)?$'
+    direction: DOWN
+    centerElement: true
+- tapOn: '(?is)^Free up space(?:\s.*)?$'
+- assertVisible: '^Free up space$'
+- scrollUntilVisible:
+    element: '(?is)^Old photos(?:\s.*)?$'
+    direction: DOWN
+    centerElement: true
+- tapOn: '(?is)^Old photos(?:\s.*)?$'
+- extendedWaitUntil:
+    visible: '^Review old photos$'
+    timeout: 30000

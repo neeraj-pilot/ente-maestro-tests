@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: Photos guest view explains missing device lock
+tags: [photos, android, guest-view, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+# The date-row checkmarks have no stable accessibility IDs on this APK.
+- tapOn:
+    point: "85%,13%"
+- assertVisible: "1 selected"
+- tapOn:
+    point: "95%,29%"
+- assertVisible: "2 selected"
+- tapOn: "Guest view"
+- assertVisible: "No system lock found"
+- takeScreenshot: guest-view-requires-system-lock
+- tapOn: "OK"
+- assertNotVisible: "2 selected"
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

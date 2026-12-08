@@ -1,0 +1,45 @@
+appId: ${APP_ID}
+name: Photos capture scrollbar drags in date and filename orders
+tags: [photos, android, albums, visual-review, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Use a long, multi-year fixture album. Compare the year badges in the two recordings.
+# Year badges exist only while the thumb is held. Review both recordings.
+# Drag points were calibrated on the 720 x 1570 OPPO with the 180-photo fixture.
+- assertVisible: '^RC2370 Scroll$'
+- runFlow:
+    file: ../subflows/album-sort.yaml
+    env:
+      SORT_OPTION: '^Newest first$'
+- startRecording: date-scrollbar
+- swipe:
+    start: '50%,65%'
+    end: '50%,55%'
+    duration: 600
+- swipe:
+    start: '705,418'
+    end: '705,1193'
+    duration: 2400
+- stopRecording
+- back
+- tapOn: '(?is)^RC2370 Scroll\s+.+$'
+- runFlow:
+    file: ../subflows/album-sort.yaml
+    env:
+      SORT_OPTION: '^A-Z$'
+- startRecording: filename-scrollbar
+- swipe:
+    start: '50%,65%'
+    end: '50%,55%'
+    duration: 600
+- swipe:
+    start: '705,335'
+    end: '705,1193'
+    duration: 2400
+- stopRecording
+- back
+- tapOn: '(?is)^RC2370 Scroll\s+.+$'
+- runFlow:
+    file: ../subflows/album-sort.yaml
+    env:
+      SORT_OPTION: '^Newest first$'

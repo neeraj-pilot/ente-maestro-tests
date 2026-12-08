@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: Photos local photo opens Android image sharing
+tags: [photos, android, share, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- tapOn:
+    point: "10%,20%"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+# The bottom share icon has no stable accessibility ID in this APK.
+- tapOn:
+    point: "75%,95%"
+- extendedWaitUntil:
+    visible: "Sharing image"
+    timeout: 30000
+- takeScreenshot: local-photo-android-share-sheet
+- back
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- back
+- assertVisible: "Thu, Jan 2, 2025"

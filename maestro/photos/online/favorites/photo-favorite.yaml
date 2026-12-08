@@ -1,0 +1,46 @@
+appId: ${APP_ID}
+name: Photos uploaded photo appears in Favorites album
+tags: [photos, android, favorites, online, general]
+---
+- runFlow: ../../subflows/general/start-signup.yaml
+- runFlow: ../../subflows/general/finish-signup.yaml
+# The free 10 GB plan is selected by default on this test server.
+- tapOn: "Continue"
+- assertVisible: "Ready to backup"
+- tapOn: "Select folders for backup"
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_allow_all_button
+- extendedWaitUntil:
+    visible: "MaestroFavorites.*1 item"
+    timeout: 60000
+- assertVisible: "Unselect all"
+- tapOn: "Start backup"
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 120000
+- extendedWaitUntil:
+    visible: "Thu, Jan 2, 2025"
+    timeout: 120000
+# The published APK has no accessibility identifier on individual thumbnails.
+# On the fixed Pixel emulator the staged photo is the first tile below this date.
+- tapOn:
+    point: "10%,26%"
+# The star appears only after the photo has finished uploading.
+- extendedWaitUntil:
+    visible: "Favorite"
+    timeout: 120000
+- tapOn: "Favorite"
+- extendedWaitUntil:
+    visible: "Remove from favorites"
+    timeout: 60000
+- back
+- tapOn:
+    id: ente.photos.tab.albums
+- extendedWaitUntil:
+    visible: "Favorites.*1 item"
+    timeout: 120000
+- tapOn: "Favorites.*1 item"
+- assertVisible: "Favorites"
+- assertVisible: "Thu, Jan 2, 2025"
+- takeScreenshot: favorite-photo-in-album

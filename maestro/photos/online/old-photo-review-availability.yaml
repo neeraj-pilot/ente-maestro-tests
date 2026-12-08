@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: Photos a standard account can open and reopen old photo review
+tags: [photos, android, photo-review, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Set REVIEW_MONTH_CARD to the seeded, unreviewed photo month.
+- runFlow: ../subflows/open-old-photo-review.yaml
+- scrollUntilVisible:
+    element:
+      text: ${REVIEW_MONTH_CARD}
+    direction: DOWN
+    timeout: 45000
+- takeScreenshot: old-photo-review-first-open
+- back
+- tapOn: '(?is)^Old photos(?:\s.*)?$'
+- extendedWaitUntil:
+    visible: '^Review old photos$'
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      text: ${REVIEW_MONTH_CARD}
+    direction: DOWN
+    timeout: 45000
+- takeScreenshot: old-photo-review-reopened
+- back

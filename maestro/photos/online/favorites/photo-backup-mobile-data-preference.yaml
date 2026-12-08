@@ -1,0 +1,46 @@
+appId: ${APP_ID}
+name: Photos retains its mobile-data backup preference after relaunch
+tags: [photos, android, favorites, online, photo, prepared, general]
+---
+- runFlow: ../../subflows/general/open-uploaded-fixture.yaml
+- back
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "Backup"
+- tapOn: "Backup settings"
+- runFlow:
+    when:
+      visible:
+        text: "Backup over mobile data"
+        checked: true
+    commands:
+      - tapOn:
+          text: "Backup over mobile data"
+          point: "95%,50%"
+- assertVisible:
+    text: "Backup over mobile data"
+    checked: false
+- tapOn:
+    text: "Backup over mobile data"
+    point: "95%,50%"
+- assertVisible:
+    text: "Backup over mobile data"
+    checked: true
+- launchApp:
+    clearState: false
+    permissions: {}
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 120000
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "Backup"
+- tapOn: "Backup settings"
+- assertVisible:
+    text: "Backup over mobile data"
+    checked: true
+- tapOn:
+    text: "Backup over mobile data"
+    point: "95%,50%"
+- assertVisible:
+    text: "Backup over mobile data"
+    checked: false

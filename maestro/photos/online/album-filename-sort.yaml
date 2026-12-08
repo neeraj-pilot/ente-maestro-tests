@@ -1,0 +1,66 @@
+appId: ${APP_ID}
+name: Photos album sorts photo filenames in both directions
+tags: [photos, android, albums, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Set DATE_FIRST_TILE and NAME_FIRST_TILE to the first item in each layout.
+# Start in the three-photo RC2370 Sort album. Date newest-first puts beta first.
+- assertVisible: '^RC2370 Sort$'
+- tapOn: '^More$'
+- tapOn: '(?is)^Sort(?:\s.*)?$'
+- assertVisible: '^Sort photos$'
+- assertVisible: '^Newest first$'
+- assertVisible: '^Oldest first$'
+- assertVisible: '^A-Z$'
+- assertVisible: '^Z-A$'
+- tapOn: '^Newest first$'
+- tapOn:
+    point: ${DATE_FIRST_TILE}
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-beta\.jpg\b.*'
+- back
+- back
+- runFlow:
+    file: ../subflows/album-sort.yaml
+    env:
+      SORT_OPTION: '^Z-A$'
+- tapOn:
+    point: ${NAME_FIRST_TILE}
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-zulu\.jpg\b.*'
+- back
+- swipe:
+    direction: LEFT
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-beta\.jpg\b.*'
+- back
+- swipe:
+    direction: LEFT
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-alpha\.jpg\b.*'
+- back
+- back
+- runFlow:
+    file: ../subflows/album-sort.yaml
+    env:
+      SORT_OPTION: '^A-Z$'
+- tapOn:
+    point: ${NAME_FIRST_TILE}
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-alpha\.jpg\b.*'
+- back
+- swipe:
+    direction: LEFT
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-beta\.jpg\b.*'
+- back
+- swipe:
+    direction: LEFT
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-zulu\.jpg\b.*'
+- back
+- back
+- runFlow:
+    file: ../subflows/album-sort.yaml
+    env:
+      SORT_OPTION: '^Newest first$'

@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: Photos can select and deselect a Home date group
+tags: [photos, android, gallery, prepared, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# Coordinates are inherited from the source profile, pending observation on CPH2871.
+- runFlow: ../subflows/open-local-gallery.yaml
+- tapOn:
+    point: "85%,13%"
+- assertVisible: "(?s).*1 selected.*"
+- tapOn:
+    point: "85%,13%"
+- assertNotVisible: "(?s).*1 selected.*"
+- assertVisible:
+    id: ente.photos.tab.home
+- assertVisible: "Thu, Jan 2, 2031"
+- assertVisible: "Wed, Jan 1, 2031"

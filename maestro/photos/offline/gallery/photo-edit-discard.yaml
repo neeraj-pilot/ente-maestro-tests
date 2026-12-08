@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: Photos filter edit can be discarded without changing the original
+tags: [photos, android, editor, filter, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- tapOn:
+    point: "10%,20%"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+# The viewer's overflow control has no stable accessibility ID in this APK.
+- tapOn:
+    point: "95%,9%"
+- tapOn: "Edit"
+- assertVisible: "Save copy"
+# The editor category's label is not the tappable control in this APK.
+- tapOn:
+    point: "33%,86%"
+- assertVisible: "Done"
+- tapOn:
+    point: "35%,90%"
+- tapOn: "Done"
+- assertVisible: "Save copy"
+- takeScreenshot: filtered-photo-before-discard
+- tapOn: "Cancel"
+- assertVisible: ".*Discard edits.*"
+- tapOn: "Yes, discard changes"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- back
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

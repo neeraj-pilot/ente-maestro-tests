@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: Photos rejects an invalid recovery key
+tags: [photos, android, online, prepared, general]
+---
+- runFlow: ../../subflows/general/open-account-recovery.yaml
+- inputText: "not-a-valid-ente-recovery-key"
+- hideKeyboard
+- tapOn: "Log in"
+- extendedWaitUntil:
+    visible: "Incorrect recovery key"
+    timeout: 60000
+- back
+- assertVisible: "Recover account"
+- assertNotVisible: "Confirm password"

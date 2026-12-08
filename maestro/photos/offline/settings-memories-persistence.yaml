@@ -1,0 +1,58 @@
+appId: ${APP_ID}
+name: Photos retains the Show memories preference on relaunch
+tags: [photos, android, gallery, prepared, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# Coordinates are inherited from the source profile, pending observation on CPH2871.
+- runFlow: ../subflows/open-local-gallery.yaml
+- runFlow: ../subflows/open-local-settings.yaml
+- scrollUntilVisible:
+    element:
+      text: "Memories"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Memories"
+- runFlow:
+    when:
+      visible:
+        text: "Show memories"
+        checked: false
+    commands:
+      - tapOn:
+          text: "Show memories"
+          point: "95%,50%"
+- assertVisible:
+    text: "Show memories"
+    checked: true
+- tapOn:
+    text: "Show memories"
+    point: "95%,50%"
+- assertVisible:
+    text: "Show memories"
+    checked: false
+- launchApp:
+    clearState: false
+    stopApp: true
+    permissions: {}
+- runFlow:
+    when:
+      visible: "Don't select more"
+    commands:
+      - tapOn: "Don't select more"
+- runFlow: ../subflows/open-local-settings.yaml
+- scrollUntilVisible:
+    element:
+      text: "Memories"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Memories"
+- assertVisible:
+    text: "Show memories"
+    checked: false
+- tapOn:
+    text: "Show memories"
+    point: "95%,50%"
+- assertVisible:
+    text: "Show memories"
+    checked: true

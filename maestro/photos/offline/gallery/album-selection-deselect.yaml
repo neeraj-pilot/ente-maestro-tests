@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: Photos album selection updates counts when a group is deselected
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-album.yaml
+- tapOn:
+    point: "95%,22%"
+- assertVisible: "1 selected"
+- tapOn:
+    point: "95%,38%"
+- assertVisible: "2 selected"
+- tapOn:
+    point: "95%,38%"
+- assertVisible: "1 selected"
+- assertNotVisible: "2 selected"
+- tapOn: "Cancel"
+- assertNotVisible: "1 selected"
+- assertVisible: "MaestroGallery"
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

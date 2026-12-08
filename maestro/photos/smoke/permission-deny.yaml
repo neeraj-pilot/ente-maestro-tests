@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: Photos denied photo access offers recovery
+tags: [photos, android, smoke, permissions, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Fresh data and denied media grants are established by the separate guarded
+# Android Settings preparation; shell-based clearing is blocked on this phone.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+- launchApp:
+    clearState: false
+    clearKeychain: false
+    permissions: {}
+- tapOn: "Continue without an account"
+- assertVisible: "Bring your memories together"
+- tapOn: "Continue"
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_deny_button
+- assertVisible: "Bring your memories together"
+- tapOn: "Continue"
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button
+- assertVisible: "App info"
+- assertVisible: "Ente Photos"
+- assertNotVisible:
+    id: ente.photos.tab.home
+- tapOn: "Permissions"
+- assertVisible: "App permissions"
+- back
+- assertVisible: "App info"

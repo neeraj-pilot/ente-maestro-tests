@@ -1,0 +1,30 @@
+appId: ${APP_ID}
+name: Photos retains signup input during background and resume
+tags: [photos, android, smoke, prepared, general]
+---
+- runFlow: ../../subflows/general/open-welcome.yaml
+- tapOn: "Create an Ente account"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: "Email"
+      FIELD_VALUE: "photos-resume@example.org"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: "Password"
+      FIELD_VALUE: "Photos-Maestro-Strong-9x7!"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: "Confirm password"
+      FIELD_VALUE: "Photos-Maestro-Strong-9x7!"
+- pressKey: HOME
+- launchApp:
+    clearState: false
+    stopApp: false
+    permissions: {}
+- assertVisible: "photos-resume@example.org"
+- assertVisible: "Confirm password"
+- assertNotVisible: "Passwords don't match"
+- assertNotVisible: "Verify email"

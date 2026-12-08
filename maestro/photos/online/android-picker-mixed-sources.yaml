@@ -1,0 +1,51 @@
+appId: ${APP_ID}
+name: Photos Android returns the same two attachments from Photos and Device
+tags: [photos, android, picker, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Use the Android test receiver with fixture hashes. Set CLOUD_PICKER_TILE and DEVICE_PICKER_TILE.
+# Start in the fixture receiver. RC2370 Cloud has one cloud-only still.
+# The filtered Recent view has one local-only still from the fixture set.
+- runFlow:
+    file: ../subflows/launch-picker.yaml
+    env:
+      PICK_BUTTON: '^Pick images$'
+- runFlow: ../subflows/picker-open-album.yaml
+- tapOn:
+    point: ${CLOUD_PICKER_TILE}
+- assertVisible: '(?is)^Preview,\s*1 selected$'
+- tapOn: '^Back$'
+- tapOn: '^Device$'
+- assertVisible: '(?is)^Recent(?:[\s,].*)?$'
+- tapOn:
+    point: ${DEVICE_PICKER_TILE}
+- assertVisible: '(?is)^Preview,\s*2 selected$'
+- tapOn: '^Add selected$'
+- extendedWaitUntil:
+    visible: '^Received 2 readable images$'
+    timeout: 90000
+- assertVisible: '^Matched cloud image$'
+- assertVisible: '^Matched device image$'
+- takeScreenshot: mixed-attachments-submitted-from-device
+- runFlow:
+    file: ../subflows/launch-picker.yaml
+    env:
+      PICK_BUTTON: '^Pick images$'
+- tapOn: '^Device$'
+- assertVisible: '(?is)^Recent(?:[\s,].*)?$'
+- tapOn:
+    point: ${DEVICE_PICKER_TILE}
+- assertVisible: '(?is)^Preview,\s*1 selected$'
+- back
+- assertVisible: '(?is)^Preview,\s*1 selected$'
+- runFlow: ../subflows/picker-open-album.yaml
+- tapOn:
+    point: ${CLOUD_PICKER_TILE}
+- assertVisible: '(?is)^Preview,\s*2 selected$'
+- tapOn: '^Add selected$'
+- extendedWaitUntil:
+    visible: '^Received 2 readable images$'
+    timeout: 90000
+- assertVisible: '^Matched cloud image$'
+- assertVisible: '^Matched device image$'
+- takeScreenshot: mixed-attachments-submitted-from-photos

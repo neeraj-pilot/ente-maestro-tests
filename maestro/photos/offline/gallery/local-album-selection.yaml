@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: Photos device album supports selecting two photos
+tags: [photos, android, albums, selection, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- tapOn:
+    id: ente.photos.tab.albums
+- assertVisible: "Albums"
+- extendedWaitUntil:
+    visible: "MaestroGallery.*2 items"
+    timeout: 30000
+- tapOn: "MaestroGallery.*2 items"
+- assertVisible: "MaestroGallery"
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"
+# The date-row checkmarks have no stable accessibility IDs in this APK.
+- tapOn:
+    point: "95%,22%"
+- assertVisible: "1 selected"
+- tapOn:
+    point: "95%,38%"
+- assertVisible: "2 selected"
+- assertVisible: "Create collage"
+- takeScreenshot: two-local-photos-selected
+- tapOn: "Cancel"
+- assertNotVisible: "2 selected"
+- assertVisible: "MaestroGallery"
+- takeScreenshot: local-album-after-cancel

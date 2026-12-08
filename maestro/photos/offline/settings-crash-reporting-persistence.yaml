@@ -1,0 +1,53 @@
+appId: ${APP_ID}
+name: Photos retains a changed crash-reporting preference on relaunch
+tags: [photos, android, gallery, prepared, offline-gallery]
+---
+# Use the prepared Android Local Gallery session and its two synthetic photo fixtures.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# Coordinates are inherited from the source profile, pending observation on CPH2871.
+- runFlow: ../subflows/open-local-gallery.yaml
+- runFlow: ../subflows/open-local-settings.yaml
+- scrollUntilVisible:
+    element:
+      text: "Security"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Security"
+- runFlow:
+    when:
+      visible:
+        text: "Crash reporting"
+        checked: false
+    commands:
+      - tapOn:
+          text: "Crash reporting"
+          point: "95%,50%"
+- assertVisible:
+    text: "Crash reporting"
+    checked: true
+- tapOn:
+    text: "Crash reporting"
+    point: "95%,50%"
+- assertVisible:
+    text: "Crash reporting"
+    checked: false
+- launchApp:
+    clearState: false
+    stopApp: true
+    permissions: {}
+- runFlow:
+    when:
+      visible: "Don't select more"
+    commands:
+      - tapOn: "Don't select more"
+- runFlow: ../subflows/open-local-settings.yaml
+- tapOn: "Security"
+- assertVisible:
+    text: "Crash reporting"
+    checked: false
+- tapOn:
+    text: "Crash reporting"
+    point: "95%,50%"
+- assertVisible:
+    text: "Crash reporting"
+    checked: true
