@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: Enable a disposable custom app-lock PIN
+---
+- launchApp
+- runFlow: ../../../subflows/enter-offline-mode.yaml
+- runFlow: enable-app-lock.yaml
+- tapOn: "(?i)^pin lock$"
+- assertVisible: "Set new PIN"
+- tapOn: "^1$"
+- tapOn: "(?s)^3(?:\\s+DEF)?$"
+- tapOn: "(?s)^5(?:\\s+JKL)?$"
+- tapOn: "(?s)^7(?:\\s+PQRS)?$"
+- assertVisible: "Re-enter PIN"
+- tapOn: "^1$"
+- tapOn: "(?s)^3(?:\\s+DEF)?$"
+- tapOn: "(?s)^5(?:\\s+JKL)?$"
+- tapOn: "(?s)^7(?:\\s+PQRS)?$"
+- assertVisible: "(?i)^pin lock$"
+- pressKey: BACK
+- assertVisible: "App lock"
