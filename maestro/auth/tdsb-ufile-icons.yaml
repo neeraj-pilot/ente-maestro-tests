@@ -1,0 +1,47 @@
+appId: ${APP_ID}
+name: Toronto District School Board and UFile icons render and can be chosen
+tags: [auth, android, offline, release]
+---
+# Start with a clean Android fixture containing Alpha, Éclair and Zulu codes and tags.
+- launchApp
+- runFlow: subflows/dismiss-code-tip.yaml
+- runFlow:
+    when:
+      notVisible: "(?s).*Alpha Code.*"
+    commands:
+      - tapOn: "All"
+- longPressOn: "(?s).*Alpha Code.*"
+- tapOn: "(?s)^Edit\nEdit$"
+- tapOn:
+    id: auth_manual_code_icon
+- runFlow:
+    file: subflows/find-icon.yaml
+    env:
+      QUERY: toronto
+      ICON_LABEL: "(?i).*toronto\\s*district\\s*school\\s*board.*"
+- takeScreenshot:
+    path: tdsb-picker
+    cropOn:
+      id: auth_icon_choice
+- tapOn:
+    id: auth_icon_choice
+    text: "(?i).*toronto\\s*district\\s*school\\s*board.*"
+- assertVisible:
+    id: auth_manual_code_icon
+- tapOn:
+    id: auth_manual_code_icon
+- runFlow:
+    file: subflows/find-icon.yaml
+    env:
+      QUERY: UFile
+      ICON_LABEL: "(?i).*ufile.*"
+- takeScreenshot:
+    path: ufile-picker
+    cropOn:
+      id: auth_icon_choice
+- tapOn:
+    id: auth_icon_choice
+    text: "(?i).*ufile.*"
+- assertVisible:
+    id: auth_manual_code_icon
+- pressKey: BACK

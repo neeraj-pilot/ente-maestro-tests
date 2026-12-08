@@ -1,0 +1,37 @@
+appId: ${APP_ID}
+name: App-lock countdown continues after backgrounding and returning
+tags: [auth, android, offline, release]
+---
+# Start with the fixture PIN configured via subflows/setup-pin.yaml. Compare the
+# screenshots to confirm the countdown advanced during the background interval.
+- runFlow: subflows/start-launch-lockout.yaml
+- assertNotVisible: "Enter app lock PIN"
+- evalScript: ${output.captureAt = Date.now() + 3200}
+- repeat:
+    while:
+      true: ${Date.now() < output.captureAt}
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 700
+- takeScreenshot: countdown-before
+- pressKey: HOME
+- evalScript: ${output.resumeAt = Date.now() + 5000}
+- repeat:
+    while:
+      true: ${Date.now() < output.resumeAt}
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 700
+- launchApp:
+    stopApp: false
+- evalScript: ${output.settleAt = Date.now() + 1800}
+- repeat:
+    while:
+      true: ${Date.now() < output.settleAt}
+    commands:
+      - waitForAnimationToEnd:
+          timeout: 700
+- takeScreenshot: countdown-after
+- extendedWaitUntil:
+    visible: "Tap to unlock|Enter app lock PIN"
+    timeout: 45000

@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: Accented code issuers and tags sort with their base letter
+tags: [auth, android, offline, release]
+---
+# Start with a clean Android fixture containing Alpha, Éclair and Zulu codes and tags.
+- launchApp
+- runFlow: subflows/dismiss-code-tip.yaml
+- tapOn: "^All$"
+- tapOn:
+    id: auth_sort_codes
+- tapOn: "Issuer"
+- assertVisible:
+    text: "(?s).*Éclair Code.*"
+    above:
+      text: "(?s).*Zulu Code.*"
+- assertVisible:
+    text: "Éclair Tag"
+    leftOf:
+      text: "Zulu Tag"
+- assertVisible:
+    text: "(?s).*Alpha Code.*"
+    above:
+      text: "(?s).*Éclair Code.*"
