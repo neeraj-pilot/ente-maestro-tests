@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: "Photos closing viewer returns to selected tile"
+tags: [photos, android, online, viewer]
+---
+# UI route only. Capture a timed recording externally to count hero animations.
+- runFlow: ../../subflows/fixture-guards/staged-case.yaml
+- assertVisible: ${OPEN_PHOTO_MARKER}
+- takeScreenshot: hero-before-close
+- back
+- assertVisible: ${SELECTED_GALLERY_TILE}
+- takeScreenshot: hero-after-close

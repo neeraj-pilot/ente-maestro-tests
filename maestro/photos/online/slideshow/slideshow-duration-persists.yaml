@@ -1,0 +1,38 @@
+appId: ${APP_ID}
+name: "Photos slideshow duration survives reopening and is restored"
+tags: [photos, android, online, slideshow]
+---
+# Entry: owned album's Slideshow settings, original 5s selection reviewed.
+# Observed labels combine two copies of the duration. Assert selected state too.
+- assertVisible: Slideshow settings
+- assertVisible:
+    text: "(?s)5s.*"
+    selected: true
+- assertVisible: "(?s)10s.*"
+- tapOn: "(?s)10s.*"
+- assertVisible:
+    text: "(?s)10s.*"
+    selected: true
+- takeScreenshot: duration-selected-10s
+- back
+- back
+- assertVisible: PhotosRC2316Fixtures
+- tapOn:
+    point: 90%,15%
+- tapOn: Slideshow
+- tapOn: Slideshow settings
+- assertVisible: Slideshow settings
+- assertVisible:
+    text: "(?s)10s.*"
+    selected: true
+- takeScreenshot: duration-reopened-10s
+- tapOn: "(?s)5s.*"
+- assertVisible:
+    text: "(?s)5s.*"
+    selected: true
+- takeScreenshot: duration-restored-5s
+- back
+- back
+- assertVisible: PhotosRC2316Fixtures
+- assertVisible: Thu, Jan 2, 2025
+- assertVisible: Wed, Jan 1, 2025

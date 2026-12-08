@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos existing cloud album entry"
+tags: [photos, android, checkpoint, album-shortcuts]
+---
+- assertVisible: Albums
+- tapOn: "(?s).*Maestro Cloud Fixture\\s+3 items"
+- assertVisible: "Maestro Cloud Fixture\\s*"
+- takeScreenshot: new-01-existing-cloud-album

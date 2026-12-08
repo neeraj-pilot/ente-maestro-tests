@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: "Photos return to Home checkpoint"
+tags: [photos, android, checkpoint, navigation]
+---
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: Thu, Oct 15
+- assertNotVisible: Nothing to see here
+- takeScreenshot: hunt-home-checkpoint

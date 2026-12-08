@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos select observed dedicated album result for owned photo"
+tags: [photos, android, checkpoint, text-editor]
+---
+- assertVisible: Add item
+- assertVisible: RC2316 New Functions vzkcoflx
+# The sole filtered result's observed bounds are x40..680, y618..758.
+# Select the row rather than its duplicated full name in the search field.
+- tapOn:
+    point: 50%,44%
+- assertNotVisible: Add item
+- takeScreenshot: new-05-owned-photo-import-completed

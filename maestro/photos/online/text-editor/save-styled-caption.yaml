@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "Photos save styled owned caption"
+tags: [photos, android, online, text-editor]
+---
+- assertVisible: "(?s).*Gochi Hand.*"
+- tapOn: Done
+- assertVisible: Save copy
+- tapOn:
+    point: 12%,55%
+- takeScreenshot: new-05-styled-preview
+- tapOn: Save copy
+- assertNotVisible: Save copy
+- takeScreenshot: new-05-after-save

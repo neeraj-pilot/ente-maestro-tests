@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: "Photos appearance and theme picker cancellation"
+tags: [photos, android, online, settings]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.home
+# Hamburger observed on CPH2871 / 720x1570 at the Home header.
+- tapOn:
+    point: "6%,7%"
+- extendedWaitUntil:
+    visible: "Appearance"
+    timeout: 15000
+- assertVisible: "Security"
+- tapOn: "Appearance"
+- assertVisible: "Theme"
+- tapOn: "Theme"
+- assertVisible: "System"
+- assertVisible: "Light"
+- assertVisible: "Dark"
+- takeScreenshot: theme-options
+- back
+- assertVisible: "Appearance"
+- back
+- assertVisible: "Security"
+- back
+- assertVisible:
+    id: ente.photos.tab.home

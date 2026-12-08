@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Photos owned video search result entry"
+tags: [photos, android, checkpoint, viewer]
+---
+- assertVisible: Files
+- tapOn: "(?s)rc2316-seek-120s\\s+4"
+- takeScreenshot: video-result-grid

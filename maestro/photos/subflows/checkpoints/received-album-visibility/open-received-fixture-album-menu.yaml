@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos received album Hide Maestro Received Fixture three-item baseline"
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertVisible: "(?s)Received.*"
+- tapOn: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: Maestro Received Fixture
+- takeScreenshot: received-hide-album-before
+- tapOn:
+    point: 90%,8%
+- assertVisible: Hide
+- takeScreenshot: received-hide-menu-before

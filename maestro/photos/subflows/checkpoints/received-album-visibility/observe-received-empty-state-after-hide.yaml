@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos observes the reported empty-state signature after hiding a received album"
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertNotVisible: "(?s)Hiding.*"
+- takeScreenshot: received-hide-settled-result
+- assertVisible: Nothing to see here
+- takeScreenshot: received-hide-empty-signature

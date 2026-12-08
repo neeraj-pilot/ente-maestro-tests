@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "Photos android picker album and photo tab round trip"
+tags: [photos, android, online, picker]
+---
+# Entry: open the signed-in Ente picker using the companion GET_CONTENT intent.
+- assertVisible: Select items to add
+- repeat:
+    times: 3
+    commands:
+      - tapOn:
+          text: "(?s)^Albums(?:\\s+Albums)?$"
+      - assertVisible:
+          text: "(?s)^Photos(?:\\s+Photos)?$"
+      - tapOn:
+          text: "(?s)^Photos(?:\\s+Photos)?$"
+      - assertVisible:
+          text: "^Device$"
+- takeScreenshot: picker-after-tab-roundtrip
+- back

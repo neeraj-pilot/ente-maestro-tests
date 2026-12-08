@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "Photos save tint and straighten copy"
+tags: [photos, android, online, editor]
+---
+- assertVisible: Done
+- tapOn:
+    point: 60%,90%
+- takeScreenshot: new-07-nonzero-straighten
+- tapOn: Done
+- assertVisible: Save copy
+- takeScreenshot: new-07-combined-preview
+- tapOn: Save copy
+- assertVisible: More
+- takeScreenshot: new-07-saved-combined-copy

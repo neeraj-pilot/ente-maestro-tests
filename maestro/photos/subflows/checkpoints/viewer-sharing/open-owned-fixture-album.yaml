@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Photos owned cloud fixture new album entry"
+tags: [photos, android, checkpoint, viewer-sharing]
+---
+- assertVisible: Add item
+- tapOn: Create album
+- takeScreenshot: new-03-owned-album-name-form

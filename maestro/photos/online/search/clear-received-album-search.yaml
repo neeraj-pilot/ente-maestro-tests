@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "Photos album search no-match clear and navigation recovery"
+tags: [photos, android, online, search]
+---
+# Entry: focused Search albums field in Received category.
+- inputText: RC2316_NO_MATCH_20261019_7Q9
+- hideKeyboard
+- assertVisible: RC2316_NO_MATCH_20261019_7Q9
+- assertNotVisible: "(?s).*Maestro Received Fixture\\s+3 items"
+- takeScreenshot: hunt05-no-match
+- tapOn:
+    point: 87%,8%
+- assertVisible: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: "(?s).*Maestro Control Fixture\\s+14 items"
+- takeScreenshot: hunt05-clear-restores-albums
+- back
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: Thu, Oct 15
+- takeScreenshot: hunt05-responsive-home

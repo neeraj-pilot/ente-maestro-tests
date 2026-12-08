@@ -1,0 +1,30 @@
+appId: ${APP_ID}
+name: "Photos restores English and checks preserved received album counts"
+tags: [photos, android, checkpoint, localization]
+---
+# Entry: root Search/Home in Korean, including after the regression assertion fails.
+- tapOn:
+    id: ente.photos.tab.home
+- tapOn:
+    point: 7%,7%
+- assertVisible: 외관
+- tapOn: 외관
+- assertVisible: 언어
+- tapOn: 언어
+- tapOn: English
+- assertVisible: Select language
+- takeScreenshot: hunt14-restored-english-selection
+- back
+- assertVisible: Language
+- back
+- assertVisible: Security
+- back
+- assertVisible: Thu, Oct 15
+- tapOn:
+    id: ente.photos.tab.albums
+- assertVisible: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: "(?s).*Maestro Control Fixture\\s+14 items"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: Thu, Oct 15
+- takeScreenshot: hunt14-restored-english-home

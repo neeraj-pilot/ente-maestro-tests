@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos create long-name album for synthetic photo"
+tags: [photos, android, checkpoint, album-details]
+---
+# Entry: Add item sheet for the owned synthetic OCR/photo copy.
+- assertVisible: Add item
+- tapOn: Create album
+- assertVisible: Album title
+- inputText: RC2316_V28_long_album_name_01234567890123456789012345678901234567890123456789012345678901234567890123456789_END_Q7K9
+- hideKeyboard
+- tapOn: OK
+- takeScreenshot: video-v28-long-album-created-private

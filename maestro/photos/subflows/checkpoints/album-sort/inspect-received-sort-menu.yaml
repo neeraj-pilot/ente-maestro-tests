@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "Photos inspect sort action in received album overflow"
+tags: [photos, android, checkpoint, album-sort]
+---
+- assertVisible: Filters
+- back
+- assertVisible: Maestro Received Fixture
+- tapOn:
+    point: 90%,8%
+- takeScreenshot: hunt07-overflow-sort-options

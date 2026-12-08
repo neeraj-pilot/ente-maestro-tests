@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "Photos owned album slideshow entry phase"
+tags: [photos, android, checkpoint, slideshow]
+---
+# UI entry phase only. Automatic advancement needs the timed screenshot observer.
+- tapOn:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn: "(?s)PhotosRC2316Fixtures.*2 items"
+- assertVisible: PhotosRC2316Fixtures
+- assertVisible: Thu, Jan 2, 2025
+- assertVisible: Wed, Jan 1, 2025
+- tapOn:
+    point: 90%,15%
+- assertVisible: Slideshow
+- tapOn: Slideshow
+- takeScreenshot: slideshow-entry

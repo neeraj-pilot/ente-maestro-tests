@@ -1,0 +1,42 @@
+appId: ${APP_ID}
+name: "Photos free photo crop horizontal corner resize"
+tags: [photos, android, online, editor]
+---
+- runFlow:
+    when:
+      visible: More
+    commands:
+      - back
+      - tapOn:
+          id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn: "(?s)Device\\s+Device"
+- extendedWaitUntil:
+    visible: "(?s)MaestroOffline20261027\\s+2 items"
+    timeout: 15000
+- tapOn: "(?s)MaestroOffline20261027\\s+2 items"
+- assertVisible: MaestroOffline20261027
+- assertVisible: Tue, Oct 27
+# First synthetic album tile observed at 720x1570, below the album header.
+- tapOn:
+    point: "12%,84%"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- tapOn:
+    point: "93%,8%"
+- tapOn: Edit
+- assertVisible: Save copy
+- takeScreenshot: editor-unmodified
+- tapOn: Crop & rotate
+- tapOn: "1:1"
+- takeScreenshot: free-test-square-before
+- tapOn: Free
+- takeScreenshot: free-test-before-horizontal-drag
+# Observed bottom-right corner of full 3:2 frame: x638,y833.
+- swipe:
+    start: "89%,53%"
+    end: "68%,53%"
+    duration: 1000
+- takeScreenshot: free-test-after-horizontal-drag

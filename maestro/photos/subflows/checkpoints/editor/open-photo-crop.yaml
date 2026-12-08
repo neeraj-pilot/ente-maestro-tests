@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: "Photos owned photo crop control entry"
+tags: [photos, android, checkpoint, editor]
+---
+# Entry: owned Device album, or its unchanged photo editor after discovery.
+- runFlow:
+    when:
+      visible: Save copy
+    commands:
+      - tapOn: Cancel
+- assertVisible: MaestroOffline20261027
+- tapOn:
+    point: "12%,84%"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- tapOn:
+    point: "93%,8%"
+- tapOn: Edit
+- assertVisible: Save copy
+- takeScreenshot: photo-editor-toolbar
+- tapOn: Crop & rotate
+- assertVisible: Original
+- takeScreenshot: photo-crop-original-entry

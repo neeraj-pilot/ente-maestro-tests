@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos owned photo Send link payload"
+tags: [photos, android, online, viewer-sharing]
+---
+# Entry: owned uploaded test photo open in viewer, controls visible.
+- assertVisible: More
+- tapOn: Share
+- assertVisible: "(?s)Send a copy.*"
+- assertVisible: "(?s)Send link.*"
+- tapOn: "(?s)Send link.*"
+- assertVisible: "(?s).*https://albums\\.ente\\.(io|com)/.*"
+- takeScreenshot: video-v03-photo-link-payload

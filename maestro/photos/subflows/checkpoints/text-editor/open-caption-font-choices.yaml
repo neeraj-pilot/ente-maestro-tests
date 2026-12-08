@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Photos font choices"
+tags: [photos, android, checkpoint, text-editor]
+---
+- assertVisible: Done
+- tapOn: Inter
+- takeScreenshot: new-05-font-choices

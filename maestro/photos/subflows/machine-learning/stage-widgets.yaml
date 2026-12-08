@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "Photos stage widgets helper"
+---
+- runFlow: ../fixture-guards/owned-media.yaml
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    point: "5%,9%"
+- extendedWaitUntil:
+    visible: "Security"
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      text: "Widgets"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Widgets"
+- assertVisible: "Widgets"
+- assertVisible: "People"

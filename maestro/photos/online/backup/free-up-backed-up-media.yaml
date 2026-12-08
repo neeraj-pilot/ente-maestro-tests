@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: "Photos frees up space for backed-up synthetic media"
+tags: [photos, android, online, backup]
+---
+# Free up device space branch: all local candidates must be owned disposable
+# fixtures and the UI must confirm every candidate is already backed up.
+- runFlow: ../../subflows/fixture-guards/staged-case.yaml
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    point: ${MAIN_MENU_POINT}
+- tapOn: ${FREE_UP_SPACE}
+- tapOn: ${FREE_UP_BRANCH}
+- assertVisible: ${BACKED_UP_ITEMS_MESSAGE}
+- tapOn: ${FREE_UP_ACTION}
+- assertVisible: ${CONFIRM_OWNED_DELETE_MESSAGE}
+- tapOn: ${CONFIRM_OWNED_DELETE}
+- runFlow:
+    when:
+      visible: ${OS_DELETE_MESSAGE}
+    commands:
+      - tapOn: Allow
+- extendedWaitUntil:
+    visible: ${DELETE_SUCCESS_TEXT}
+    timeout: 60000
+- takeScreenshot: free-up-space-completed
+- tapOn: ${SUCCESS_DISMISS}
+- assertVisible: ${FREE_UP_SPACE}
+- assertNotVisible: ${FREE_UP_ACTION}

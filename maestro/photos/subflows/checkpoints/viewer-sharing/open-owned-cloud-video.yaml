@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos owned cloud video viewer"
+tags: [photos, android, checkpoint, viewer-sharing]
+---
+- assertVisible: "(?s).*RC2316 New Functions vzkcoflx.*"
+- tapOn:
+    point: 17%,76%
+- takeScreenshot: new-03-owned-cloud-video-viewer

@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "Photos people widget setup ML consent UI"
+tags: [photos, android, online, machine-learning]
+---
+- runFlow: ../../subflows/fixture-guards/owned-media.yaml
+- assertVisible: Widgets
+- tapOn: People
+- runFlow: ../../subflows/machine-learning/consent.yaml
+- runFlow: ../../subflows/machine-learning/verify-consent-persistence.yaml
+- runFlow: ../../subflows/machine-learning/stage-widgets.yaml
+- tapOn: People
+- extendedWaitUntil:
+    visible: ${PEOPLE_SETUP_TEXT}
+    timeout: 60000
+- assertNotVisible:
+    id: ente.photos.tab.search
+- assertNotVisible: I understand, and wish to enable machine learning
+- takeScreenshot: 02-consent-people
+- back
+- back
+- back
+- assertVisible:
+    id: ente.photos.tab.home

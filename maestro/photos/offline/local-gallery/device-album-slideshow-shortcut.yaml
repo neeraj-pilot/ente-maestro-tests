@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: "Photos device albums expose the slideshow shortcut"
+tags: [photos, android, offline, local-gallery]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn: "(?s)PhotosRC2316Fixtures.*2 items"
+- assertVisible: PhotosRC2316Fixtures
+- assertVisible: Thu, Jan 2, 2025
+- assertVisible: Wed, Jan 1, 2025
+- takeScreenshot: new-01-album-shortcuts
+- tapOn:
+    point: 90%,15%
+- assertVisible: Slideshow
+- takeScreenshot: new-01-device-album-options
+- back
+- assertVisible: PhotosRC2316Fixtures
+- back
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.home

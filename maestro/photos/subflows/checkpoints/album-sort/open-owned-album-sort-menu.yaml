@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "Photos owned synthetic album sort entry"
+tags: [photos, android, checkpoint, album-sort]
+---
+# Entry: received album overflow, which does not expose Sort.
+- assertVisible: Guest view
+- back
+- back
+- swipe:
+    start: 20%,16%
+    end: 80%,16%
+    duration: 400
+- tapOn: "(?s)Ente\\s+Ente"
+- tapOn:
+    point: 79%,8%
+- inputText: RC2316 New Functions vzkcoflx
+- hideKeyboard
+- tapOn: "(?s).*RC2316 New Functions vzkcoflx\\s+[0-9]+ items"
+- assertVisible: RC2316 New Functions vzkcoflx
+- takeScreenshot: hunt07-owned-original-order
+- tapOn:
+    point: 90%,8%
+- takeScreenshot: hunt07-owned-overflow

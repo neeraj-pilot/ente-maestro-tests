@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos owned album slideshow settings baseline phase"
+tags: [photos, android, checkpoint, slideshow]
+---
+# Entry: the owned two-photo fixture album. No preference is changed here.
+- assertVisible: PhotosRC2316Fixtures
+- tapOn:
+    point: 90%,15%
+- tapOn: Slideshow
+- tapOn: Slideshow settings
+- assertVisible: Slideshow settings
+- takeScreenshot: slideshow-settings-baseline

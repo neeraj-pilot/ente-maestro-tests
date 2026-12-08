@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: "Photos tint then straighten entry"
+tags: [photos, android, online, editor]
+---
+# Entry: owned four-patch calibration image open in viewer on CPH2871 720x1570.
+# Full pass requires separate saved-file decoding, reopen and original hash checks.
+- assertVisible: More
+- tapOn: More
+- tapOn: Edit
+- assertVisible: Save copy
+- tapOn: Adjust
+- assertVisible: "(?s).*Brightness"
+- swipe:
+    start: 90%,80%
+    end: 10%,80%
+    duration: 600
+- assertVisible: Tint
+- tapOn: Tint
+- assertVisible: "(?s)0.*Tint"
+- tapOn:
+    point: 75%,90%
+- assertNotVisible: "(?s)0.*Tint"
+- takeScreenshot: rc45-tint-adjusted
+- tapOn: Done
+- assertVisible: Save copy
+- takeScreenshot: new-07-tint-preview
+- tapOn: Crop & rotate
+- takeScreenshot: new-07-crop-straighten-controls

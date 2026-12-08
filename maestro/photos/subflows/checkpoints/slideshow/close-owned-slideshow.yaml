@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "Photos owned album slideshow return phase"
+tags: [photos, android, checkpoint, slideshow]
+---
+# Run after the untouched-playback observer, while this slideshow is foreground.
+- back
+- assertVisible: PhotosRC2316Fixtures
+- assertVisible: Thu, Jan 2, 2025
+- assertVisible: Wed, Jan 1, 2025
+- takeScreenshot: slideshow-returned-owned-album

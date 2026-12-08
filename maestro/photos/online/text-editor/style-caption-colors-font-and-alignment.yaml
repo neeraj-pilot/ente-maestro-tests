@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "Photos caption font color background alignment"
+tags: [photos, android, online, text-editor]
+---
+- assertVisible: "(?s).*Gochi Hand.*"
+- tapOn: "(?s).*Gochi Hand.*"
+- assertVisible: "(?s).*Gochi Hand.*"
+- takeScreenshot: new-05-font-gochi-hand
+- tapOn:
+    point: 67%,90%
+- takeScreenshot: new-05-blue-text
+- tapOn:
+    point: 23%,90%
+- tapOn:
+    point: 53%,90%
+- takeScreenshot: new-05-white-background
+- tapOn:
+    point: 74%,82%
+- takeScreenshot: new-05-alignment-choice

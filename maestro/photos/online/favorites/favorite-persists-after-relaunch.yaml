@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+name: "Photos retains an uploaded photo favorite across app relaunch"
+tags: [photos, android, online, favorites]
+---
+- runFlow: ../../subflows/general/open-favorited-fixture.yaml
+- launchApp:
+    clearState: false
+    permissions: {}
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 120000
+- tapOn:
+    point: "10%,26%"
+- extendedWaitUntil:
+    visible: "Remove from favorites"
+    timeout: 120000
+- back
+- tapOn:
+    id: ente.photos.tab.albums
+- extendedWaitUntil:
+    visible: "Favorites.*1 item"
+    timeout: 120000
+- assertNotVisible: "Favorites.*2 items"

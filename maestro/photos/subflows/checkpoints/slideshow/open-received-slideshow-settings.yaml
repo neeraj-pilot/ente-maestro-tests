@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "Photos received slideshow settings baseline"
+tags: [photos, android, checkpoint, slideshow]
+---
+- assertVisible: Thu, Oct 15
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn:
+    point: 81%,16%
+- tapOn: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: Maestro Received Fixture
+- tapOn: Slideshow
+- tapOn: Slideshow settings
+- takeScreenshot: hunt09-settings-baseline

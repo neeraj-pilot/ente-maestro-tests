@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "Photos delete temporary stickers and enter drawing"
+tags: [photos, android, online, editor]
+---
+- assertVisible: Save copy
+- tapOn:
+    point: 65%,62%
+- takeScreenshot: new-06-one-sticker-after-delete
+- longPressOn:
+    point: 50%,41%
+- tapOn:
+    point: 56%,58%
+- takeScreenshot: new-06-no-stickers-after-delete
+- tapOn: Draw
+- takeScreenshot: new-06-drawing-tools

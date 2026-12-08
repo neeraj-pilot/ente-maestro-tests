@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "Photos video Edit should open editor"
+tags: [photos, android, online, editor]
+---
+# Entry: overflow menu on the first owned video from the four Files matches.
+- assertVisible: Edit
+- tapOn: Edit
+- takeScreenshot: video-after-edit
+- assertNotVisible: Failed to fetch original for edit
+- extendedWaitUntil:
+    visible: Save copy
+    timeout: 30000
+- takeScreenshot: video-editor

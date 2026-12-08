@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: "Photos repeated trim cancellation and original recovery"
+tags: [photos, android, online, editor]
+---
+# Entry: restored original Crop screen after ratio cycling was cancelled.
+- assertVisible: Free
+- tapOn: Cancel
+- assertVisible: Save copy
+- repeat:
+    times: 3
+    commands:
+      - tapOn: Trim
+      - assertVisible: Done
+      - takeScreenshot: trim-controls
+      - tapOn: Cancel
+      - assertVisible: Save copy
+- takeScreenshot: video-clean-after-trim-cycles
+- tapOn: Cancel
+- assertNotVisible: Save copy
+- back
+- assertVisible: rc2316-seek-120s
+- back
+- assertVisible: Files
+- back
+- assertVisible: "Search photos, people, places..."
+- tapOn:
+    id: ente.photos.tab.home

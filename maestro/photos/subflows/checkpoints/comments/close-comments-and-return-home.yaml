@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "Photos close comments and verify album and Home checkpoint"
+tags: [photos, android, checkpoint, comments]
+---
+- back
+- assertVisible: More
+- back
+- assertVisible: Maestro Received Fixture
+- assertVisible: Slideshow
+- takeScreenshot: hunt15-restored-album
+- back
+- assertVisible: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: "(?s).*Maestro Control Fixture\\s+14 items"
+- takeScreenshot: hunt15-unchanged-received-list
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: Thu, Oct 15
+- assertNotVisible: Nothing to see here
+- takeScreenshot: hunt15-home-checkpoint

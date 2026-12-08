@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: "Photos sticker layer actions"
+tags: [photos, android, online, editor]
+---
+- tapOn:
+    point: 6%,68%
+- assertVisible: Save copy
+- takeScreenshot: new-06-added-sticker
+- longPressOn:
+    point: 50%,41%
+- takeScreenshot: new-06-sticker-actions
