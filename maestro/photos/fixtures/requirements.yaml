@@ -1,6 +1,9 @@
 # Setup reference for the media and starting screens expected by the flows.
 # Use APP_ID for the Photos package installed on the Android test device.
-offline_gallery:
+phone_photo_permissions:
+  flows:
+    - offline/limited-photo-reselection-cancel.yaml
+    - offline/limited-photo-upgrade-full.yaml
   album: MaestroOffline20261027
   media:
     - filename: maestro-offline-20261027-red-sun.JPG

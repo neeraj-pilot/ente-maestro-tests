@@ -1,9 +1,0 @@
-appId: ${APP_ID}
-name: Open the red-sun fixture in the local viewer
----
-# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
-# Coordinates are inherited from the source profile, pending observation on CPH2871.
-- runFlow: open-local-gallery.yaml
-- tapOn:
-    point: "10%,20%"
-- assertVisible: "Photo 1 of 2, Photo chooser"
