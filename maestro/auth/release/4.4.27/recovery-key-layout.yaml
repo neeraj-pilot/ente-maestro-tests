@@ -1,0 +1,30 @@
+appId: ${APP_ID}
+name: Recovery-key Save key and Continue controls are separated and usable
+tags: [auth, android, online, release]
+---
+# Start with a fresh Auth install pointed at the local Museum endpoint. Pass
+# ONLINE_EMAIL, ONLINE_PASSWORD and ONLINE_OTT for a disposable signup.
+# Check the screenshot or UI bounds when measuring the gap between buttons.
+- runFlow: subflows/signup-to-recovery-key.yaml
+- assertVisible: ".*If you forget your password.*"
+- assertVisible:
+    text: "^Save key$"
+    enabled: true
+    above:
+      text: "^Continue$"
+- assertVisible:
+    text: "^Continue$"
+    enabled: true
+- takeScreenshot: recovery-key-layout
+
+- tapOn:
+    text: "^Save key$"
+- pressKey: BACK
+- extendedWaitUntil:
+    visible: "^Continue$"
+    timeout: 15000
+- tapOn:
+    text: "^Continue$"
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 120000
