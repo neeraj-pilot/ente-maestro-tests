@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: Reject an expired signup verification code
+tags: [locker, android, online, signup]
+---
+# Start on the verification screen after the issued test code has expired.
+- extendedWaitUntil:
+    visible: ".*We have sent a code to.*"
+    timeout: 15000
+- inputText: ${QA_EXPIRED_OTP}
+- extendedWaitUntil:
+    visible: Your verification code has expired
+    timeout: 30000
+- assertVisible: Oops
+- assertNotVisible: ".*If you forget your password.*"

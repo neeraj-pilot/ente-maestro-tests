@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+name: Upload JPEG and keep an offline copy
+---
+# Stage GeneralSmokeImage.jpeg on the Android QA device and keep local Museum running.
+- runFlow:
+    file: login-fixture-account.yaml
+    env:
+      LOCKER_HOME_ACTION: "Save to Locker"
+- tapOn: Save to Locker
+- tapOn: "File\nUpload important files."
+- extendedWaitUntil:
+    visible: GeneralSmokeImage.jpeg
+    timeout: 15000
+- tapOn: GeneralSmokeImage.jpeg
+- assertVisible: Upload items
+- tapOn: Save
+- extendedWaitUntil:
+    visible: GeneralSmokeImage.jpeg
+    timeout: 60000
+- longPressOn: GeneralSmokeImage.jpeg
+- tapOn: Keep offline
+- extendedWaitUntil:
+    visible: 1 file saved offline
+    timeout: 30000

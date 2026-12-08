@@ -1,0 +1,63 @@
+appId: ${APP_ID}
+name: link creation opens settings and persists access controls
+tags: [locker, android, online, sharing]
+---
+# Use a disposable owner account on local Museum.
+- runFlow:
+    file: ../../subflows/login-fixture-account.yaml
+    env:
+      LOCKER_HOME_ACTION: "Save to Locker"
+- waitForAnimationToEnd
+- tapOn:
+    point: 9%,8%
+    retryTapIfNoChange: true
+- tapOn: Collections
+- tapOn:
+    point: 93%,16%
+- inputText: Locker link settings shelf
+- hideKeyboard
+- tapOn: Create collection
+- extendedWaitUntil:
+    visible: "Locker link settings shelf\n0 items"
+    timeout: 30000
+- tapOn: "Locker link settings shelf\n0 items"
+# The current collection toolbar has no accessibility label on Share.
+- tapOn:
+    point: 79%,16%
+- assertVisible: Share collection
+- tapOn: Link
+# Creating a link must route directly to its settings.
+- extendedWaitUntil:
+    visible: Link settings
+    timeout: 30000
+- assertVisible: Copy link
+- assertVisible: Send link
+- tapOn: "(?s)Device limit.*"
+- tapOn: "10"
+- back
+- assertVisible: "(?s)Device limit.*10.*"
+- tapOn: "(?s)Link expiry.*"
+- tapOn: After 1 day
+- back
+- assertVisible: "(?s)Link expiry.*Enabled.*"
+- back
+- assertVisible: Link settings
+- tapOn: Link settings
+- assertVisible: "(?s)Device limit.*10.*"
+- assertVisible: "(?s)Link expiry.*Enabled.*"
+- scrollUntilVisible:
+    element: Remove link
+    direction: DOWN
+- tapOn: Remove link
+- tapOn: Yes, remove
+- extendedWaitUntil:
+    visible: Link
+    timeout: 30000
+- assertNotVisible: Link settings
+- back
+- back
+- longPressOn: "Locker link settings shelf\n0 items"
+- tapOn: Delete
+- extendedWaitUntil:
+    notVisible: "Locker link settings shelf\n0 items"
+    timeout: 30000

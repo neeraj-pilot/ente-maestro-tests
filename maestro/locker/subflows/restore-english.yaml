@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+---
+# Run from the localized language picker after selecting a language.
+- scrollUntilVisible:
+    element: English
+    direction: UP
+- tapOn: English
+- assertVisible:
+    text: English
+    selected: true
+- assertVisible: Select language
+- launchApp:
+    permissions: {}

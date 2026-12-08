@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: Reject signup for an already registered email
+tags: [locker, android, online, signup]
+---
+- runFlow: ../../subflows/configure-account-endpoint.yaml
+- runFlow:
+    file: ../../subflows/fill-signup-form.yaml
+    env:
+      SIGNUP_EMAIL: ${QA_EXISTING_EMAIL}
+      SIGNUP_CONFIRMATION: ${SIGNUP_PASSWORD}
+- tapOn: Create account
+- extendedWaitUntil:
+    visible: "Email already registered[.]"
+    timeout: 30000
+- assertNotVisible: ".*We have sent a code to.*"

@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+---
+# Run in the signed-in disposable test session.
+- launchApp
+- tapOn:
+    point: 80,112
+- tapOn: Collections
+- tapOn:
+    point: 93%,16%
+- inputText: maestro-owned
+- hideKeyboard
+- tapOn: Create collection
+- extendedWaitUntil:
+    visible: "maestro-owned\\n0 items"
+    timeout: 30000
+- tapOn:
+    point: 93%,16%
+- inputText: maestro-restore-a
+- hideKeyboard
+- tapOn: Create collection
+- extendedWaitUntil:
+    visible: "maestro-restore-a\\n0 items"
+    timeout: 30000
+- tapOn:
+    point: 93%,16%
+- inputText: maestro-restore-b
+- hideKeyboard
+- tapOn: Create collection
+- extendedWaitUntil:
+    visible: "maestro-restore-b\\n0 items"
+    timeout: 30000

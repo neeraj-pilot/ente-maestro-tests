@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: Keep Locker data after restart, logout, and login
+tags: [locker, android, online, login]
+---
+- runFlow: ../../subflows/configure-account-endpoint.yaml
+- runFlow:
+    file: ../../subflows/login-account.yaml
+    env:
+      ACCOUNT_EMAIL: ${QA_EXISTING_EMAIL}
+      ACCOUNT_PASSWORD: ${QA_EXISTING_PASSWORD}
+- runFlow: ../../subflows/save-account-marker.yaml
+- stopApp
+- runFlow: ../../subflows/open-home.yaml
+- runFlow: ../../subflows/verify-account-marker.yaml
+- runFlow: ../../subflows/logout-account.yaml
+- runFlow: ../../subflows/set-account-endpoint.yaml
+- runFlow:
+    file: ../../subflows/login-account.yaml
+    env:
+      ACCOUNT_EMAIL: ${QA_EXISTING_EMAIL}
+      ACCOUNT_PASSWORD: ${QA_EXISTING_PASSWORD}
+- runFlow: ../../subflows/verify-account-marker.yaml

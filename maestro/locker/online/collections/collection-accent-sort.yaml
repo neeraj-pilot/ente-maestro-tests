@@ -1,0 +1,30 @@
+appId: ${APP_ID}
+name: Accented collection sorts before Z
+tags: [locker, android, online, collections]
+---
+# Use a QA account with few enough collections for both rows to be visible.
+- runFlow: ../../subflows/open-home.yaml
+- tapOn: Open navigation menu
+- tapOn: Collections
+# Enter Z first so creation order cannot make this assertion pass.
+- runFlow:
+    when:
+      notVisible: "Zulu RC14 QA\n0 items"
+    commands:
+      - runFlow:
+          file: ../../subflows/create-collection.yaml
+          env:
+            COLLECTION_NAME: Zulu RC14 QA
+- runFlow:
+    when:
+      notVisible: "Éclair RC14 QA\n0 items"
+    commands:
+      - runFlow:
+          file: ../../subflows/create-collection.yaml
+          env:
+            COLLECTION_NAME: Éclair RC14 QA
+- assertVisible: "Zulu RC14 QA\n0 items"
+- assertVisible:
+    text: "Éclair RC14 QA\n0 items"
+    above:
+      text: "Zulu RC14 QA\n0 items"

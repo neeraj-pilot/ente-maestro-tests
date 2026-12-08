@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: Reopen offline JPEG with the local backend stopped
+tags: [locker, android, offline]
+---
+# Run subflows/image-offline-prepare.yaml first. Stop the local Museum backend before starting this flow.
+- launchApp
+- extendedWaitUntil:
+    visible: GeneralSmokeImage.jpeg
+    timeout: 30000
+- tapOn: GeneralSmokeImage.jpeg
+- extendedWaitUntil:
+    visible: Share link
+    timeout: 30000
+- assertVisible: More
+- assertNotVisible: Error opening file
+- tapOn: More
+- assertVisible: Download
+- assertVisible: Open in another app
+- back
+- assertNotVisible: Error opening file
+- back
+- assertVisible: GeneralSmokeImage.jpeg
