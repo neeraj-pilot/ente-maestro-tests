@@ -1,6 +1,0 @@
-appId: ${APP_ID}
-name: Lock-screen logout displays a confirmation before signing out
-tags: [auth, android, online, release]
----
-# Start with a signed-in disposable Museum account and device-credential app lock enabled.
-- runFlow: subflows/open-lock-screen-logout.yaml

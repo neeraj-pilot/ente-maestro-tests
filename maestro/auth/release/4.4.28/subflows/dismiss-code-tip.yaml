@@ -1,7 +1,0 @@
-appId: ${APP_ID}
----
-- runFlow:
-    when:
-      visible: "Long press on a code to edit or remove."
-    commands:
-      - tapOn: "(?i)^ok$"
