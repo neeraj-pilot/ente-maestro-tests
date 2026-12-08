@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+name: An invalid manual entry identifies the Secret field inline
+tags: [auth, android, offline, release]
+---
+# Start with a clean Android fixture containing Alpha, Éclair and Zulu codes and tags.
+- launchApp
+- runFlow: subflows/dismiss-code-tip.yaml
+- tapOn: "Add code"
+- tapOn: "Enter details manually"
+- extendedWaitUntil:
+    visible:
+      id: auth_manual_code_page
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Save"
+    direction: DOWN
+    visibilityPercentage: 60
+    centerElement: true
+- tapOn: "Save"
+- assertNotVisible: "Incorrect details"
+- scrollUntilVisible:
+    element:
+      id: auth_manual_secret
+    direction: UP
+    centerElement: true
+- assertVisible: "(?s).*Enter a secret key.*"
+- assertVisible: "(?s).*Enter an issuer or account.*"
+- takeScreenshot: manual-inline-errors
+- tapOn:
+    id: auth_manual_secret
+    point: "50%,70%"
+- inputText: JBSWY3DPEHPK3PXP
+- hideKeyboard
+- assertNotVisible: "(?s).*Enter a secret key.*"
+- assertVisible: "(?s).*Enter an issuer or account.*"
+- pressKey: BACK
