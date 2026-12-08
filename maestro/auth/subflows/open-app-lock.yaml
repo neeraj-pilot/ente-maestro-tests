@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+---
+- tapOn: "Settings"
+- tapOn: "Security"
+- tapOn: "App lock"
+- runFlow:
+    when:
+      visible: "(?i)^ok$"
+    commands:
+      - tapOn: "(?i)^ok$"
