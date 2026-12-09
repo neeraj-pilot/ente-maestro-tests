@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "Photos long press participant sharing options"
+tags: [photos, android, online, sharing]
+---
+# Prepared/unvalidated/unrun. Start on the fixture entry screen; no setup is implied.
+- runFlow: ../../subflows/fixture-guards/staged-media.yaml
+- assertVisible: ${SHARING_TITLE}
+- assertVisible: ${OWNED_PARTICIPANT_TEXT}
+- assertVisible: ${PARTICIPANT_ROLE_TEXT}
+- longPressOn:
+    text: ${OWNED_PARTICIPANT_TEXT}
+- assertVisible: ${CHOOSE_ACCESS_TITLE}
+- assertVisible: Viewer
+- assertVisible: Collaborator
+- assertVisible: Admin
+- assertVisible: ${REMOVE_PARTICIPANT_TEXT}
+- takeScreenshot: v17-participant-options
+- tapOn: ${OPTIONS_CLOSE_CONTROL}
+- assertVisible: ${OWNED_PARTICIPANT_TEXT}
+- assertVisible: ${PARTICIPANT_ROLE_TEXT}

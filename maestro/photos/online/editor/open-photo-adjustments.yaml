@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos owned photo adjustment control entry"
+tags: [photos, android, online, editor]
+---
+- assertVisible: Save copy
+- tapOn: Adjust
+- assertVisible: Done
+- takeScreenshot: photo-adjust-controls

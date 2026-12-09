@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "Photos inspect stored fixture filename"
+tags: [photos, android, checkpoint, viewer-sharing]
+---
+- tapOn:
+    point: 75%,50%
+- tapOn: More
+- tapOn: Info
+- assertVisible: Details
+- takeScreenshot: new-03-stored-cloud-fixture-info

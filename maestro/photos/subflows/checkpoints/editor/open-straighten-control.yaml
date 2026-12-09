@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Photos straighten control"
+tags: [photos, android, checkpoint, editor]
+---
+- assertVisible: Straighten
+- tapOn: Straighten
+- takeScreenshot: new-07-straighten-baseline

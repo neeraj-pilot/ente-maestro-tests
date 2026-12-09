@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos search entry"
+tags: [photos, android, checkpoint, search]
+---
+- assertVisible: On this day
+- tapOn:
+    id: ente.photos.tab.search
+- takeScreenshot: hunt04-search-entry

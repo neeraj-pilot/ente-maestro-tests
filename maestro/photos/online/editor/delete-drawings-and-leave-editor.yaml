@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "Photos delete temporary drawings and leave editor"
+tags: [photos, android, online, editor]
+---
+- assertVisible: Save copy
+- tapOn:
+    point: 68%,50%
+- takeScreenshot: new-06-one-drawing-after-delete
+- longPressOn:
+    point: 50%,40%
+- tapOn:
+    point: 60%,46%
+- tapOn:
+    point: 12%,55%
+- takeScreenshot: new-06-blank-after-layer-deletes
+- tapOn: Cancel
+- takeScreenshot: new-06-editor-exit

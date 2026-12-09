@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos staged media helper"
+---
+- assertTrue: ${RELEASE_ISOLATED == 'true'}
+- assertTrue: ${RELEASE_BUILD == '2316'}
+- assertTrue: ${RELEASE_DISPOSABLE_ACCOUNT == 'true'}
+- assertTrue: ${VIDEO_FIXTURE_READY == 'true'}
+# These are attestations; the opt-in runner independently verifies actual AVD/build.

@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "Photos temporary drawing layer menu"
+tags: [photos, android, online, editor]
+---
+- assertVisible: Brush color
+- swipe:
+    start: 30%,40%
+    end: 65%,40%
+    duration: 700
+- takeScreenshot: new-06-drawing-one-stroke
+- tapOn: Done
+- assertVisible: Save copy
+- longPressOn:
+    point: 50%,40%
+- takeScreenshot: new-06-drawing-actions

@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "Photos create owned cloud fixture album"
+tags: [photos, android, checkpoint, viewer-sharing]
+---
+# Only the generated one-video SEND payload is staged. No existing album selected.
+- assertVisible: Album title
+- inputText: RC2316 New Functions vzkcoflx
+- hideKeyboard
+- tapOn: OK
+- takeScreenshot: new-03-owned-album-created-next-screen

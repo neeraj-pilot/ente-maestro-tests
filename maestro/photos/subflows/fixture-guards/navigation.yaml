@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Photos navigation helper"
+---
+- assertTrue: ${RELEASE_ISOLATED == 'true'}
+- assertTrue: ${RELEASE_BUILD == '2316'}
+- assertTrue: ${RELEASE_DISPOSABLE_ACCOUNT == 'true'}
+# Actual identity/build are checked by the runner before Maestro.

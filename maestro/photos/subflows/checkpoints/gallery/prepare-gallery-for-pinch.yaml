@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: "Photos gallery pinch baseline checkpoint"
+tags: [photos, android, checkpoint, gallery]
+---
+# This checkpoint contains no pinch. Do not call its pass a gesture pass.
+# A human operator must supply the real two-finger gesture when prompted.
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.home
+- takeScreenshot: new-04-gallery-before-human-pinch

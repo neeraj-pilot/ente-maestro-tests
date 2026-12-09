@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "Photos received first photo details inspection"
+tags: [photos, android, online, viewer]
+---
+- assertVisible: More
+- tapOn: More
+- assertVisible: Info
+- tapOn: Info
+- assertVisible: Details
+- takeScreenshot: hunt03-first-photo-details

@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos inspect language baseline before Korean testing"
+tags: [photos, android, checkpoint, localization]
+---
+- assertVisible: Thu, Oct 15
+- tapOn:
+    point: 7%,7%
+- takeScreenshot: hunt14-settings-entry

@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos owned media helper"
+---
+- assertTrue: ${RELEASE_ISOLATED == 'true'}
+- assertTrue: ${RELEASE_BUILD == '2313'}
+- assertTrue: ${RELEASE_DISPOSABLE_ACCOUNT == 'true'}
+# The runner also verifies the actual AVD and installed package before Maestro.
+# This helper deliberately has no launch, reset, authentication or permissions.

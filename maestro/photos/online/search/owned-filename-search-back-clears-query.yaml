@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: "Photos owned filename search and Back clearing"
+tags: [photos, android, online, search]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.search
+- tapOn: "Search photos, people, places..."
+- inputText: "maestro-offline-20261027-red-sun"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Files"
+    timeout: 60000
+# Current signed-in library exposes two filename matches; the Magic result
+# exposes 128 and must not satisfy this Files-row assertion.
+- assertVisible: "(?s)maestro-offline-20261027-red-sun\\s+2"
+- takeScreenshot: owned-filename-results
+- back
+- assertVisible: "Search photos, people, places..."
+- assertNotVisible: "(?s)maestro-offline-20261027-red-sun\\s+2"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.home
+- assertVisible: "Thu, Jan 2, 2031"

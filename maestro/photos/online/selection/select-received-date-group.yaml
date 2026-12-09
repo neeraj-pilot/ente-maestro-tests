@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "Photos received date-group selection"
+tags: [photos, android, online, selection]
+---
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: Thu, Oct 15
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn:
+    point: 81%,16%
+- tapOn: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: Maestro Received Fixture
+- takeScreenshot: hunt06-unselected-baseline
+- tapOn:
+    point: 94%,66%
+- takeScreenshot: hunt06-date-group-selected

@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: "Photos cancel collapsed crop and recover Home"
+tags: [photos, android, online, editor]
+---
+- assertVisible: Done
+- tapOn: Cancel
+- assertVisible: Save copy
+- tapOn: Crop
+- assertVisible: Free
+- takeScreenshot: restored-full-frame
+- tapOn: Cancel
+- tapOn: Cancel
+- assertNotVisible: Save copy
+- back
+- assertVisible: rc2316-seek-120s
+- back
+- assertVisible: Files
+- back
+- assertVisible: "Search photos, people, places..."
+- tapOn:
+    id: ente.photos.tab.home

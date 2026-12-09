@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+name: "Photos selection count toggles and Back cancels without losing photos"
+tags: [photos, android, online, selection]
+---
+- assertVisible: "(?s)Cancel, 3 selected.*"
+- tapOn:
+    point: 63%,70%
+- assertVisible: "(?s)Cancel, 2 selected.*"
+- takeScreenshot: hunt06-two-selected
+- tapOn:
+    point: 63%,70%
+- assertVisible: "(?s)Cancel, 3 selected.*"
+- back
+- assertVisible: Maestro Received Fixture
+- assertNotVisible: "(?s)Cancel, [123] selected.*"
+- assertVisible: Slideshow
+- takeScreenshot: hunt06-cancelled-selection
+- back
+- assertVisible: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: "(?s).*Maestro Control Fixture\\s+14 items"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: Thu, Oct 15
+- takeScreenshot: hunt06-responsive-home

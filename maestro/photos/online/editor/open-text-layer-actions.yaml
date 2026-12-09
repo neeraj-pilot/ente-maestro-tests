@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos text layer actions"
+tags: [photos, android, online, editor]
+---
+- assertVisible: Done
+- inputText: RC2316
+- hideKeyboard
+- tapOn: Done
+- assertVisible: Save copy
+- tapOn:
+    point: 50%,41%
+- takeScreenshot: new-06-text-selected

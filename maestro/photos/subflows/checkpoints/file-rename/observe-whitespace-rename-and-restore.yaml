@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: "Photos observes the whitespace-only rename signature and restores the fixture name"
+tags: [photos, android, checkpoint, file-rename]
+---
+# Entry: expanded Details for the owned synthetic caption photo, original name restored.
+# The whitespace rename is intentionally reverted before leaving this flow.
+- assertVisible: Details
+- assertVisible: '(?s).*MaestroRenameFixture\.JPG.*'
+- tapOn:
+    point: 86%,36%
+- assertVisible: Rename file
+- tapOn:
+    point: 86%,44%
+- inputText: "   "
+- tapOn: Rename
+- assertVisible: Details
+- assertVisible: '(?s).*   \.JPG.*'
+- assertNotVisible: '(?s).*MaestroRenameFixture\.JPG.*'
+- takeScreenshot: edge-whitespace-rename-extension-only-private
+- tapOn:
+    point: 86%,36%
+- assertVisible: Rename file
+- tapOn:
+    point: 86%,44%
+- inputText: "MaestroRenameFixture"
+- tapOn: Rename
+- assertVisible: '(?s).*MaestroRenameFixture\.JPG.*'
+- takeScreenshot: edge-whitespace-rename-restored-private

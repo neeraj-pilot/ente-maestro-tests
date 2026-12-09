@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "Photos locate owned synthetic video"
+tags: [photos, android, online, search]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.search
+- tapOn: "Search photos, people, places..."
+- inputText: rc2316-seek-120s
+- hideKeyboard
+- extendedWaitUntil:
+    visible: Files
+    timeout: 60000
+- takeScreenshot: video-search-results

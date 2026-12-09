@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "Photos received photo without comments must expose a composer"
+tags: [photos, android, online, comments]
+---
+# Entry: No comments sheet after inspecting third photo.
+# Reopen directly from grid to distinguish this from stale swipe state.
+# No text is entered or sent. Run close-comments-and-return-home after pass or failure.
+- assertVisible: No comments
+- back
+- assertVisible: More
+- back
+- assertVisible: Maestro Received Fixture
+- tapOn:
+    point: 83%,76%
+- assertVisible: More
+- takeScreenshot: hunt15-third-photo-direct-entry
+- tapOn:
+    point: 86%,72%
+- takeScreenshot: hunt15-empty-thread-direct-entry
+- assertVisible: Say something nice!

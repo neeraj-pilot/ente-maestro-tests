@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+name: "Photos reopen exact owned saved copy"
+tags: [photos, android, online, editor]
+---
+- assertVisible: More
+- takeScreenshot: new-07-reopened-combined-copy

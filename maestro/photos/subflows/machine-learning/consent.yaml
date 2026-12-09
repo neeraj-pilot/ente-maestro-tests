@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: "Photos consent helper"
+---
+- assertVisible: "Enable machine learning"
+- assertVisible: "I understand, and wish to enable machine learning"
+- tapOn: "I understand, and wish to enable machine learning"
+- tapOn: "Enable machine learning"
+- assertNotVisible: "I understand, and wish to enable machine learning"
+# Parent checks the destination. Persisted consent/job scheduling need instrumentation.

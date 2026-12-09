@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "Photos reopen video editor and crop controls"
+tags: [photos, android, online, editor]
+---
+- tapOn:
+    point: 93%,8%
+- runFlow:
+    when:
+      notVisible: Edit
+    commands:
+      - tapOn:
+          point: 93%,8%
+- assertVisible: Edit
+- tapOn: Edit
+- assertVisible: Save copy
+- takeScreenshot: video-editor-reopened-clean
+- tapOn: Crop
+- takeScreenshot: video-crop-controls

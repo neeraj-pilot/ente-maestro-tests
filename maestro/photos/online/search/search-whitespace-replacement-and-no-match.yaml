@@ -1,0 +1,39 @@
+appId: ${APP_ID}
+name: "Photos handles whitespace, replaced queries, and no-match results"
+tags: [photos, android, online, search]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.search
+- tapOn: "Search photos, people, places..."
+- inputText: "   maestro-offline-20261027-red-sun   "
+- hideKeyboard
+- extendedWaitUntil:
+    visible: Files
+    timeout: 60000
+- assertVisible: "(?s).*maestro-offline-20261027-red-sun\\s+2"
+- takeScreenshot: whitespace-filename-matches
+- tapOn:
+    point: 45%,8%
+- pressKey: Remote Dpad Down
+- eraseText: 100
+- inputText: maestro-offline-20261027-blue-mountain
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "(?s)maestro-offline-20261027-blue-mountain\\s+2"
+    timeout: 60000
+- assertNotVisible: "(?s).*maestro-offline-20261027-red-sun\\s+2"
+- takeScreenshot: replaced-filename-matches
+- tapOn:
+    point: 45%,8%
+- pressKey: Remote Dpad Down
+- eraseText: 100
+- inputText: ZXQ_NO_FILE_2332_20261029
+- hideKeyboard
+- assertNotVisible: Files
+- takeScreenshot: no-filename-match
+- back
+- assertVisible: "Search photos, people, places..."
+- tapOn:
+    id: ente.photos.tab.home

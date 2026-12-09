@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Photos cancel link sharing without sending"
+tags: [photos, android, online, viewer-sharing]
+---
+- assertVisible: "(?s).*https://albums\\.ente\\.(io|com)/.*"
+- back
+- takeScreenshot: new-03-link-share-cancelled

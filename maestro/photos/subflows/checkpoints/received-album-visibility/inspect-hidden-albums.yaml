@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos received album Hide full Hidden album list"
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertVisible: Hidden
+- tapOn:
+    point: 92%,40%
+- takeScreenshot: received-hide-full-hidden-list

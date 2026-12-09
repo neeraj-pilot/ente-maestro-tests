@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: "Photos provides actions from empty Feed and Albums screens"
+tags: [photos, android, online, albums]
+---
+# Prepared only; selectors must be observed on exact build 2316.
+- runFlow: ../../subflows/fixture-guards/navigation.yaml
+# Entry: signed-in disposable account verified empty; visual review required.
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ${FEED_TAB_ID}
+- assertVisible: ${EMPTY_FEED_TEXT}
+- assertVisible: ${FEED_NEXT_ACTION_TEXT}
+- assertNotVisible: ${ERROR_TEXT}
+- takeScreenshot: rc42-empty-feed
+- tapOn:
+    id: ente.photos.tab.albums
+- assertVisible: ${EMPTY_ALBUMS_TEXT}
+- assertVisible: ${ALBUMS_NEXT_ACTION_TEXT}
+- assertNotVisible: ${ERROR_TEXT}
+- takeScreenshot: rc42-empty-albums
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.home
