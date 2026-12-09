@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: Open Photos with two local fixture photos
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- tapOn: "Continue without an account"
+- tapOn: "Continue"
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_allow_all_button
+# The direct permission handoff has an intermittent stall in Photos 1.3.65.
+- launchApp:
+    permissions:
+      all: allow
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 60000
+- extendedWaitUntil:
+    visible: ".*Protect your memories forever.*"
+    timeout: 30000
+- tapOn: "Close"
+- extendedWaitUntil:
+    visible: "Thu, Jan 2, 2025"
+    timeout: 60000
+- assertVisible: "Wed, Jan 1, 2025"

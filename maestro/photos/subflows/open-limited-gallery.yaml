@@ -1,0 +1,45 @@
+appId: ${APP_ID}
+name: Open Photos with access to only the red-sun fixture
+---
+# Fresh data and denied media grants are established by the separate guarded
+# Android Settings preparation; shell-based clearing is blocked on this phone.
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# Requires both owned campaign fixtures and the observed English selected-photo picker.
+# Select red-sun and preserve permission grants on resume. The picker may
+# retain unrelated selections outside this campaign.
+- launchApp:
+    clearState: false
+    clearKeychain: false
+    permissions: {}
+- tapOn: "Continue without an account"
+- assertVisible: "Bring your memories together"
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible:
+      id: com.android.permissioncontroller:id/permission_allow_selected_button
+    timeout: 30000
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_allow_selected_button
+# Select by the fixture capture date, not its position in the system picker.
+# Android module updates may change this content description; confirm it
+# during the first authorized run rather than using a blind thumbnail tap.
+- extendedWaitUntil:
+    visible: "Photo taken on 2 Jan 2031.*"
+    timeout: 30000
+- assertVisible: "Photo taken on 1 Jan 2031.*"
+- tapOn: "Photo taken on 2 Jan 2031.*"
+- tapOn: "Allow \\(1\\)|Done"
+# Assert the direct handoff. Do not restart or retry to conceal a failure.
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 60000
+- runFlow:
+    when:
+      visible: ".*Protect your memories forever.*"
+    commands:
+      - tapOn: "Close"
+- extendedWaitUntil:
+    visible: "Thu, Jan 2, 2031"
+    timeout: 60000
+- assertNotVisible: "Wed, Jan 1, 2031"

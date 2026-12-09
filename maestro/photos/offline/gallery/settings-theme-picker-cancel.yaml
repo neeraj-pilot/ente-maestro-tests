@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Photos can dismiss theme choices and return to the gallery
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "Appearance"
+- tapOn: "Theme"
+- assertVisible: "System"
+- assertVisible: "Light"
+- assertVisible: "Dark"
+- back
+- assertVisible: "Appearance"
+- back
+- back
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

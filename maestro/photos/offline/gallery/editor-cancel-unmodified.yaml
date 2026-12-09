@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Photos can cancel the editor before any change
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-editor.yaml
+- tapOn: "Cancel"
+# The editor replaces the viewer route. Cancelling without changes pops that
+# route to Home; discarding an actual edit reconstructs the viewer separately.
+- assertVisible:
+    id: ente.photos.tab.home
+- assertNotVisible: ".*Discard edits.*"
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"
+- tapOn:
+    point: "10%,20%"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- back

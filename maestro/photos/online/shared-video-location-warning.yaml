@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+name: Photos sharing a video into backup shows the missing-location warning
+tags: [photos, android, sharing, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Start immediately after choosing Ente Backup in the Android share sheet for
+# one location-tagged MP4. Seed an owned RC2370 Shared album.
+- runFlow:
+    when:
+      visible: '^Backup file$'
+    commands:
+      - tapOn: '^Backup file$'
+- runFlow:
+    when:
+      notVisible: '(?is)^Keep photo locations(?:\s.*)?$'
+    commands:
+      - tapOn: '^Album name$'
+      - inputText: RC2370 Share
+      - hideKeyboard
+      - extendedWaitUntil:
+          visible: '(?is)^RC2370 Shared(?:\s.*)?$'
+          timeout: 30000
+      - tapOn: '(?is)^RC2370 Shared(?:\s.*)?$'
+- extendedWaitUntil:
+    visible: '(?is)^Keep photo locations(?:\s.*)?$'
+    timeout: 30000
+- assertVisible: '(?is).*shared from other apps may be missing their locations.*'
+- assertVisible: '^Add anyway$'
+- assertVisible: '(?is).*Don.t show again.*'
+- takeScreenshot: shared-video-location-warning
+- tapOn: '^Close$'
+- assertNotVisible: '(?is)^Keep photo locations(?:\s.*)?$'
+- assertNotVisible: '^Add anyway$'
+- takeScreenshot: shared-video-warning-dismissed

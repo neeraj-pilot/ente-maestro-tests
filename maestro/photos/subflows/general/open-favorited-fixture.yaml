@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: Upload and favorite the runner's owned fixture
+---
+# Added 13 October 2026. Prepared; no execution or validation claimed.
+- runFlow: open-uploaded-fixture.yaml
+- tapOn: "Favorite"
+- extendedWaitUntil:
+    visible: "Remove from favorites"
+    timeout: 60000

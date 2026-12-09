@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: Start clean and configure the Photos test server
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- tapOn: "Login to existing account"
+- hideKeyboard
+- repeat:
+    times: 7
+    commands:
+      - tapOn: "Login to Ente"
+- assertVisible: "Developer settings"
+- tapOn: "Yes"
+- assertVisible: "Server endpoint"
+- eraseText: 100
+- inputText: ${ONLINE_ENDPOINT}
+- hideKeyboard
+- tapOn: "Save"
+- assertVisible: "Login to Ente"
+# Rebuild the landing page so its endpoint badge reflects the saved setting.
+- launchApp:
+    permissions:
+      all: deny
+# This badge proves subsequent requests use our disposable Museum instance.
+- extendedWaitUntil:
+    visible: ".*127.0.0.1:18080.*"
+    timeout: 60000

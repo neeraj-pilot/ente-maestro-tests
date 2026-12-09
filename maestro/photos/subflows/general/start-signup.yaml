@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: Submit a valid Photos registration
+---
+- runFlow: configure-test-server.yaml
+- tapOn: "Create an Ente account"
+- runFlow:
+    file: fill-empty-field.yaml
+    env:
+      FIELD_LABEL: Email
+      FIELD_VALUE: ${ONLINE_EMAIL}
+- runFlow:
+    file: fill-empty-field.yaml
+    env:
+      FIELD_LABEL: Password
+      FIELD_VALUE: ${ONLINE_PASSWORD}
+- runFlow:
+    file: fill-empty-field.yaml
+    env:
+      FIELD_LABEL: Confirm password
+      FIELD_VALUE: ${ONLINE_PASSWORD}
+- assertVisible:
+    traits: square
+    leftOf: "I agree to the .*"
+    below: "Confirm password"
+    checked: true
+- tapOn:
+    text: "Create an account"
+    index: 1
+- extendedWaitUntil:
+    visible: "Verify email"
+    timeout: 30000
+- assertVisible: ".*${ONLINE_EMAIL}.*"

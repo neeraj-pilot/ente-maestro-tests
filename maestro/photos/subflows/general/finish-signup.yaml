@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: Verify email and acknowledge the recovery key
+---
+- inputText: ${ONLINE_OTT}
+- extendedWaitUntil:
+    visible: "Recovery key"
+    timeout: 300000
+- assertVisible: "If you forget your password, the only way you can recover your data is with this key."
+- assertVisible: "Share key"
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible: "Choose your plan"
+    timeout: 60000
+- assertNotVisible: "Recovery key"
+# Stop before plan selection, backup setup, or uploads.

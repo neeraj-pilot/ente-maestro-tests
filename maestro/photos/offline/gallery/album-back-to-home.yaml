@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: Photos can leave a device album and return to Home
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-album.yaml
+- back
+- assertVisible: "MaestroGallery.*2 items"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

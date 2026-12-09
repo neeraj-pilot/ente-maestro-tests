@@ -1,0 +1,35 @@
+appId: ${APP_ID}
+name: Photos existing-account login with wrong-password retry
+tags: [photos, android, online, onboarding, general]
+---
+- runFlow: ../../subflows/general/configure-test-server.yaml
+- tapOn: "Login to existing account"
+- inputText: ${ONLINE_EMAIL}
+- hideKeyboard
+- tapOn: "Continue"
+- assertVisible: "Forgot password"
+- inputText: "Deliberately-Wrong-Photos-Password!"
+- hideKeyboard
+- tapOn:
+    text: "Log in"
+    index: 1
+- extendedWaitUntil:
+    visible: "Incorrect password"
+    timeout: 120000
+- tapOn: "OK"
+# After dismissing the error, Flutter merges the label into its field's
+# accessibility node. Select the existing obscured input directly.
+- tapOn: "•+"
+- pressKey: Remote Dpad Down
+- eraseText: 100
+- inputText: ${ONLINE_PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: "Log in"
+    index: 1
+- extendedWaitUntil:
+    visible: "Ready to backup"
+    timeout: 120000
+- assertNotVisible: "Incorrect password"
+- assertNotVisible: "Forgot password"
+# Authentication is complete. Do not choose a backup option.

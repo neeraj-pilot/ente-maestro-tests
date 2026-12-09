@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: Photos can leave the account-free permission explanation
+tags: [photos, android, smoke, prepared, general]
+---
+- runFlow: ../../subflows/general/open-welcome.yaml
+- tapOn: "Continue without an account"
+- assertVisible: "Let's find your favourites"
+- back
+- assertVisible: "Create an Ente account"
+- assertVisible: "Login to existing account"

@@ -1,0 +1,38 @@
+appId: ${APP_ID}
+name: Photos rejects malformed email boundary cases
+tags: [photos, android, smoke, prepared, general]
+---
+- runFlow: ../../subflows/general/open-welcome.yaml
+- tapOn: "Login to existing account"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: "Email"
+      FIELD_VALUE: "missing-at.example.org"
+- tapOn: "Continue"
+- assertVisible: "Invalid email address"
+- assertNotVisible: "Verify email"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: "Email"
+      FIELD_VALUE: "@example.org"
+- tapOn: "Continue"
+- assertVisible: "Invalid email address"
+- assertNotVisible: "Verify email"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: "Email"
+      FIELD_VALUE: "photos@"
+- tapOn: "Continue"
+- assertVisible: "Invalid email address"
+- assertNotVisible: "Verify email"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: "Email"
+      FIELD_VALUE: "photos space@example.org"
+- tapOn: "Continue"
+- assertVisible: "Invalid email address"
+- assertNotVisible: "Verify email"

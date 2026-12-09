@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: Open the fixture photo editor
+---
+# Added 13 October 2026. Prepared; no execution or validation claimed.
+- runFlow: open-local-photo.yaml
+- tapOn:
+    point: "95%,9%"
+- tapOn: "Edit"
+- assertVisible: "Save copy"

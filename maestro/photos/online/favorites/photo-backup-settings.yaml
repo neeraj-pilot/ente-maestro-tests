@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: Photos backup settings expose the fixture account preferences
+tags: [photos, android, favorites, online, photo, prepared, general]
+---
+- runFlow: ../../subflows/general/open-uploaded-fixture.yaml
+- back
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "Backup"
+- assertVisible: "Backed up folders"
+- assertVisible: "Backup status"
+- tapOn: "Backup settings"
+- assertVisible: "Backup over mobile data"
+- assertVisible: "Backup videos"
+- back
+- assertVisible: "Backed up folders"

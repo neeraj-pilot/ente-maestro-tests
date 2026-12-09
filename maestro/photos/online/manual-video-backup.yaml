@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: Photos manually uploading a local video works with automatic video backup off
+tags: [photos, android, backup, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Start on the unuploaded rc2370-manual.mp4 in the device-album viewer.
+# Verify Backup videos is off and finish unrelated sync before starting.
+- runFlow:
+    when:
+      notVisible: '^More$'
+    commands:
+      - tapOn:
+          point: '50%,44%'
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-manual\.mp4\b.*'
+- back
+- assertVisible: '^Tap to upload$'
+- assertNotVisible: '^(Favorite|Remove from favorites)$'
+- takeScreenshot: manual-video-before-upload
+- tapOn: '^Tap to upload$'
+- extendedWaitUntil:
+    visible: '^(Favorite|Remove from favorites)$'
+    timeout: 120000
+- assertNotVisible: '^Tap to upload$'
+- tapOn: '^More$'
+- assertVisible: '^Download$'
+- takeScreenshot: manual-video-after-upload
+- back

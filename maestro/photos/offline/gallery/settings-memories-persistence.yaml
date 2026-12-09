@@ -1,0 +1,49 @@
+appId: ${APP_ID}
+name: Photos retains the Show memories preference on relaunch
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- scrollUntilVisible:
+    element:
+      text: "Memories"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Memories"
+- runFlow:
+    when:
+      visible:
+        text: "Show memories"
+        checked: false
+    commands:
+      - tapOn:
+          text: "Show memories"
+          point: "95%,50%"
+- assertVisible:
+    text: "Show memories"
+    checked: true
+- tapOn:
+    text: "Show memories"
+    point: "95%,50%"
+- assertVisible:
+    text: "Show memories"
+    checked: false
+- launchApp:
+    clearState: false
+    permissions: {}
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- scrollUntilVisible:
+    element:
+      text: "Memories"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Memories"
+- assertVisible:
+    text: "Show memories"
+    checked: false
+- tapOn:
+    text: "Show memories"
+    point: "95%,50%"
+- assertVisible:
+    text: "Show memories"
+    checked: true

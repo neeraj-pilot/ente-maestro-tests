@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: Photos retains a login email during background and resume
+tags: [photos, android, smoke, prepared, general]
+---
+- runFlow: ../../subflows/general/open-welcome.yaml
+- tapOn: "Login to existing account"
+- inputText: "photos-resume@example.org"
+- hideKeyboard
+- pressKey: HOME
+- launchApp:
+    clearState: false
+    stopApp: false
+    permissions: {}
+- assertVisible: "photos-resume@example.org"
+- assertVisible: "Continue"
+- assertNotVisible: "Verify email"

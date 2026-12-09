@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: Photos welcome survives background and resume
+tags: [photos, android, smoke, prepared, general]
+---
+- runFlow: ../../subflows/general/open-welcome.yaml
+- pressKey: HOME
+- launchApp:
+    clearState: false
+    stopApp: false
+    permissions: {}
+- assertVisible: "Create an Ente account"
+- assertVisible: "Continue without an account"
+- assertVisible: "Login to existing account"

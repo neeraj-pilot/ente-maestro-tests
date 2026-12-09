@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+name: Photos signup and recovery key acknowledgement
+tags: [photos, android, online, onboarding, general]
+---
+- runFlow: ../../subflows/general/start-signup.yaml
+- runFlow: ../../subflows/general/finish-signup.yaml

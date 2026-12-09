@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: Photos French uncategorized cleanup describes removal from the album
+tags: [photos, android, localization, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Start in Aucune catégorie with Français selected and an owned photo present.
+- assertVisible: '^Aucune catégorie$'
+- tapOn: '^Plus$'
+- tapOn: '^Effacer les éléments non classés$'
+- assertVisible: "(?is).*Retirer de « Aucune catégorie » tous les fichiers présents dans d'autres albums.*"
+- assertNotVisible: "(?is).*Supprimer tous les fichiers non-catégorisés.*"
+- assertVisible: '^Confirmer$'
+- takeScreenshot: french-cleanup-warning
+- back
+- assertVisible: '^Aucune catégorie$'

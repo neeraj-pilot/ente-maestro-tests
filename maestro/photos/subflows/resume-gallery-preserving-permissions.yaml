@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: Resume Photos without changing its photo permission grants
+---
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# Preserve the selected-photo grant and the direct permission-refresh handoff.
+# Do not deliberately restart Photos after a user changes permission settings.
+- launchApp:
+    clearState: false
+    stopApp: false
+    permissions: {}
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 60000
+- tapOn:
+    id: ente.photos.tab.home
+- runFlow:
+    when:
+      visible: ".*Protect your memories forever.*"
+    commands:
+      - tapOn: "Close"

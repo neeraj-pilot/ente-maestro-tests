@@ -1,0 +1,39 @@
+appId: ${APP_ID}
+name: Photos uploaded video appears in Favorites album
+tags: [photos, android, favorites, video, online, general]
+---
+- runFlow: ../../subflows/general/start-signup.yaml
+- runFlow: ../../subflows/general/finish-signup.yaml
+- tapOn: "Continue"
+- assertVisible: "Ready to backup"
+- tapOn: "Select folders for backup"
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_allow_all_button
+- extendedWaitUntil:
+    visible: "MaestroFavorites.*1 item"
+    timeout: 60000
+- tapOn: "Start backup"
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 120000
+# The one staged video is the first tile below the date heading on the fixed
+# Pixel emulator; the published APK exposes no ID for individual thumbnails.
+- tapOn:
+    point: "10%,26%"
+- extendedWaitUntil:
+    visible: "Favorite"
+    timeout: 120000
+- tapOn: "Favorite"
+- extendedWaitUntil:
+    visible: "Remove from favorites"
+    timeout: 60000
+- back
+- tapOn:
+    id: ente.photos.tab.albums
+- extendedWaitUntil:
+    visible: "Favorites.*1 item"
+    timeout: 120000
+- tapOn: "Favorites.*1 item"
+- assertVisible: "Favorites"
+- takeScreenshot: favorite-video-in-album

@@ -1,0 +1,61 @@
+appId: ${APP_ID}
+name: Photos secondary selection actions are reachable in the collapsed row
+tags: [photos, android, selection, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Start with one owned uploaded, nonfavorite photo selected in Home.
+# Gesture coordinates stay inside the collapsed horizontal action rail.
+- assertVisible: '(?is).*1 selected.*'
+- assertVisible:
+    text: '^Share$'
+    enabled: true
+- assertNotVisible: '^Guest\s+view$'
+- takeScreenshot: collapsed-start-actions
+- runFlow:
+    file: ../subflows/find-collapsed-action.yaml
+    env:
+      ACTION: '^Send link$'
+- runFlow:
+    file: ../subflows/find-collapsed-action.yaml
+    env:
+      ACTION: '^Favorite$'
+- runFlow:
+    file: ../subflows/find-collapsed-action.yaml
+    env:
+      ACTION: '^Delete$'
+- runFlow:
+    file: ../subflows/find-collapsed-action.yaml
+    env:
+      ACTION: '^Add\s+to\s+album$'
+- runFlow:
+    file: ../subflows/find-collapsed-action.yaml
+    env:
+      ACTION: '^Hide$'
+- runFlow:
+    file: ../subflows/find-collapsed-action.yaml
+    env:
+      ACTION: '^Archive$'
+- runFlow:
+    file: ../subflows/find-collapsed-action.yaml
+    env:
+      ACTION: '^Download$'
+- takeScreenshot: collapsed-middle-actions
+- runFlow:
+    file: ../subflows/find-collapsed-action.yaml
+    env:
+      ACTION: '^Edit\s+time$'
+- runFlow:
+    file: ../subflows/find-collapsed-action.yaml
+    env:
+      ACTION: '^Edit\s+location$'
+- runFlow:
+    file: ../subflows/find-collapsed-action.yaml
+    env:
+      ACTION: '^Guest\s+view$'
+- assertVisible: '(?is).*1 selected.*'
+- assertNotVisible: '^Share$'
+- takeScreenshot: collapsed-tail-actions
+- back
+- assertNotVisible: '(?is).*1 selected.*'
+- assertVisible:
+    id: ente.photos.tab.home

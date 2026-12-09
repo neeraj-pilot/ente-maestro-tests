@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: Photos rejects an incorrect password-recovery email code
+tags: [photos, android, online, prepared, general]
+---
+- runFlow: ../../subflows/general/open-existing-login.yaml
+- hideKeyboard
+- tapOn:
+    text: "Forgot password"
+    point: "90%,50%"
+    retryTapIfNoChange: true
+- extendedWaitUntil:
+    visible: "Verify email"
+    timeout: 60000
+- inputText: "000000"
+- extendedWaitUntil:
+    visible: "Incorrect code"
+    timeout: 60000
+- assertVisible: "Sorry, the code you've entered is incorrect"
+- back
+- tapOn: "000000"
+- eraseText: 6
+- inputText: "${ONLINE_OTT}"
+- extendedWaitUntil:
+    visible: "Recover account"
+    timeout: 120000
+- assertNotVisible: "Incorrect code"

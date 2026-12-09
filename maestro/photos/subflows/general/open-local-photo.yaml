@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: Open the red-sun fixture in the local viewer
+---
+# Added 13 October 2026. Prepared; no execution or validation claimed.
+- runFlow: open-local-gallery.yaml
+- tapOn:
+    point: "10%,20%"
+- assertVisible: "Photo 1 of 2, Photo chooser"

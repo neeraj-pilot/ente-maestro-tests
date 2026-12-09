@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Photos hides account security controls in local-gallery mode
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-gallery.yaml
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- scrollUntilVisible:
+    element:
+      text: "Security"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Security"
+- assertVisible: "App lock"
+- assertVisible: "Crash reporting"
+- assertNotVisible: "Two-factor"
+- assertNotVisible: "Email verification"
+- assertNotVisible: "Active sessions"

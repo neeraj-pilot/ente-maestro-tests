@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: Photos the old photo review card opens the full viewer
+tags: [photos, android, photo-review, visual-review, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Set REVIEW_MONTH_CARD to the seeded month and compare the saved thumbnail.
+- runFlow: ../subflows/open-old-photo-review.yaml
+- scrollUntilVisible:
+    element:
+      text: ${REVIEW_MONTH_CARD}
+    direction: DOWN
+    centerElement: true
+    timeout: 45000
+- tapOn:
+    text: ${REVIEW_MONTH_CARD}
+- extendedWaitUntil:
+    visible: '(?is)^rc2370-review\.jpg(?:\s.*)?$'
+    timeout: 30000
+- assertVisible: '^0\s*/\s*1 reviewed$'
+- waitForAnimationToEnd
+- takeScreenshot: review-thumbnail
+- tapOn: '(?is)^rc2370-review\.jpg(?:\s.*)?$'
+- assertVisible: '^Share$'
+- takeScreenshot: review-full-viewer
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-review\.jpg\b.*'
+- takeScreenshot: review-viewer-details
+- back
+- back
+- assertVisible: '^0\s*/\s*1 reviewed$'
+- assertVisible: '(?is)^rc2370-review\.jpg(?:\s.*)?$'
+- takeScreenshot: review-returned

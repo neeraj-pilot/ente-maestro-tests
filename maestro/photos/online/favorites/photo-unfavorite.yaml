@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+name: Photos removes an uploaded photo from Favorites without removing the file
+tags: [photos, android, favorites, online, photo, prepared, general]
+---
+- runFlow: ../../subflows/general/open-favorited-fixture.yaml
+- back
+- tapOn:
+    id: ente.photos.tab.albums
+- extendedWaitUntil:
+    visible: "Favorites.*1 item"
+    timeout: 120000
+- tapOn:
+    id: ente.photos.tab.home
+- tapOn:
+    point: "10%,26%"
+- extendedWaitUntil:
+    visible: "Remove from favorites"
+    timeout: 120000
+- tapOn: "Remove from favorites"
+- extendedWaitUntil:
+    visible: "Favorite"
+    timeout: 120000
+- back
+- tapOn:
+    id: ente.photos.tab.albums
+- assertNotVisible: "Favorites.*1 item"
+- tapOn:
+    id: ente.photos.tab.home
+- tapOn:
+    point: "10%,26%"
+- extendedWaitUntil:
+    visible: "Favorite"
+    timeout: 120000
+- assertNotVisible: "Remove from favorites"

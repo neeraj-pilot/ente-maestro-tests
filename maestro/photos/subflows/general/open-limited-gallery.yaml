@@ -1,0 +1,41 @@
+appId: ${APP_ID}
+name: Open Photos with access to only the red-sun fixture
+---
+# Prepared, not run. Requires the gallery runner's two fixtures and the
+# English API 35/36 selected-photo permission UI. Do not grant all on resume.
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- tapOn: "Continue without an account"
+- assertVisible: "Let's find your favourites"
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible:
+      id: com.android.permissioncontroller:id/permission_allow_selected_button
+    timeout: 30000
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_allow_selected_button
+# Select by the fixture capture date, not its position in the system picker.
+# Android module updates may change this content description; confirm it
+# during the first authorized run rather than using a blind thumbnail tap.
+- extendedWaitUntil:
+    visible: "Photo taken on Jan 2, 2025.*"
+    timeout: 30000
+- assertVisible: "Photo taken on Jan 1, 2025.*"
+- tapOn: "Photo taken on Jan 2, 2025.*"
+- tapOn: "Allow \\(1\\)|Done"
+# Assert the direct handoff. Do not restart or retry to conceal a failure.
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 60000
+- extendedWaitUntil:
+    visible: "Thu, Jan 2, 2025"
+    timeout: 60000
+- runFlow:
+    when:
+      visible: ".*Protect your memories forever.*"
+    commands:
+      - tapOn: "Close"
+- assertNotVisible: "Wed, Jan 1, 2025"

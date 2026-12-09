@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: Photos can resend and complete signup verification
+tags: [photos, android, online, prepared, general]
+---
+- runFlow: ../../subflows/general/start-signup.yaml
+- inputText: "123"
+- hideKeyboard
+- tapOn:
+    text: "Resend code"
+    point: "90%,50%"
+- extendedWaitUntil:
+    visible: "Verify email"
+    timeout: 60000
+- assertVisible: ".*${ONLINE_EMAIL}.*"
+- assertNotVisible: "123"
+- tapOn:
+    focused: true
+- runFlow: ../../subflows/general/finish-signup.yaml

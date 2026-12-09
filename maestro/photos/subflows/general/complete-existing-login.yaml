@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: Authenticate the runner's seeded Photos account
+---
+# Added 13 October 2026. Prepared; no execution or validation claimed.
+- runFlow: open-existing-login.yaml
+- inputText: "${ONLINE_PASSWORD}"
+- hideKeyboard
+- tapOn:
+    text: "Log in"
+    index: 1
+- extendedWaitUntil:
+    visible: "Ready to backup"
+    timeout: 120000

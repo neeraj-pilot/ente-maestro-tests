@@ -1,0 +1,38 @@
+appId: ${APP_ID}
+name: Photos retains a disabled video-backup preference when reopening settings
+tags: [photos, android, favorites, online, photo, prepared, general]
+---
+- runFlow: ../../subflows/general/open-uploaded-fixture.yaml
+- back
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "Backup"
+- tapOn: "Backup settings"
+- runFlow:
+    when:
+      visible:
+        text: "Backup videos"
+        checked: false
+    commands:
+      - tapOn:
+          text: "Backup videos"
+          point: "95%,50%"
+- assertVisible:
+    text: "Backup videos"
+    checked: true
+- tapOn:
+    text: "Backup videos"
+    point: "95%,50%"
+- assertVisible:
+    text: "Backup videos"
+    checked: false
+- back
+- tapOn: "Backup settings"
+- assertVisible:
+    text: "Backup videos"
+    checked: false
+- tapOn:
+    text: "Backup videos"
+    point: "95%,50%"
+- assertVisible:
+    text: "Backup videos"
+    checked: true

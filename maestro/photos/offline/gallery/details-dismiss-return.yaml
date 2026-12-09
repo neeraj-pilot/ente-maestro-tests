@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Photos can close EXIF and Details and keep the viewer position
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-photo.yaml
+- tapOn:
+    point: "95%,9%"
+- tapOn: "Info"
+- tapOn: ".*View all EXIF data.*"
+- assertVisible: "Image DateTime: 2025:01:02 12:00:00.*"
+- tapOn: "Close"
+- assertVisible: "Details"
+- back
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- back
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: Photos does not verify an incomplete email code
+tags: [photos, android, online, prepared, general]
+---
+- runFlow: ../../subflows/general/start-signup.yaml
+- inputText: "12345"
+- hideKeyboard
+- tapOn: "Verify"
+- assertVisible: "Verify email"
+- assertNotVisible: "Recovery key"
+- assertNotVisible: "Choose your plan"
+- tapOn: "12345"
+- eraseText: 6
+- runFlow: ../../subflows/general/finish-signup.yaml

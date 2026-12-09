@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: Open the two-fixture device album
+---
+# Added 13 October 2026. Prepared; no execution or validation claimed.
+- runFlow: open-local-gallery.yaml
+- tapOn:
+    id: ente.photos.tab.albums
+- extendedWaitUntil:
+    visible: "MaestroGallery.*2 items"
+    timeout: 60000
+- tapOn: "MaestroGallery.*2 items"
+- assertVisible: "MaestroGallery"
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

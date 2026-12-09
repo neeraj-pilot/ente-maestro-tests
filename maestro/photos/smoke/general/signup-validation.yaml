@@ -1,0 +1,101 @@
+appId: ${APP_ID}
+name: Photos signup form validation
+tags: [photos, android, smoke, general]
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- tapOn: "Create an Ente account"
+- tapOn:
+    text: "Create an account"
+    index: 1
+- assertVisible: "Confirm password"
+- assertNotVisible: "Verify email"
+# Keep other fields valid so each failed submission exercises one constraint.
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: Email
+      FIELD_VALUE: invalid-email
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: Password
+      FIELD_VALUE: Photos-Maestro-Strong-9x7!
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: Confirm password
+      FIELD_VALUE: Photos-Maestro-Strong-9x7!
+- assertVisible: "Invalid email address"
+- tapOn:
+    text: "Create an account"
+    index: 1
+- assertVisible: "Confirm password"
+- assertNotVisible: "Verify email"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: Email
+      FIELD_VALUE: photos-validation@example.org
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: Password
+      FIELD_VALUE: abc
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: Confirm password
+      FIELD_VALUE: abc
+- assertVisible: ".*Weak.*"
+- tapOn:
+    text: "Create an account"
+    index: 1
+- assertVisible: "Confirm password"
+- assertNotVisible: "Verify email"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: Password
+      FIELD_VALUE: Photos-Maestro-Strong-9x7!
+- assertVisible: "Passwords don't match"
+- tapOn:
+    text: "Create an account"
+    index: 1
+- assertVisible: "Confirm password"
+- assertNotVisible: "Verify email"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: Confirm password
+      FIELD_VALUE: Photos-Maestro-Strong-9x7!
+# Terms are checked by default in Photos. Explicitly uncheck them.
+- tapOn:
+    traits: square
+    leftOf: "I agree to the .*"
+    below: "Confirm password"
+- assertVisible:
+    traits: square
+    leftOf: "I agree to the .*"
+    below: "Confirm password"
+    checked: false
+- tapOn:
+    text: "Create an account"
+    index: 1
+- assertVisible: "Confirm password"
+- assertNotVisible: "Verify email"
+- tapOn:
+    traits: square
+    leftOf: "I agree to the .*"
+    below: "Confirm password"
+- assertVisible:
+    traits: square
+    leftOf: "I agree to the .*"
+    below: "Confirm password"
+    checked: true
+- assertNotVisible: "Invalid email address"
+- assertNotVisible: "Passwords don't match"
+- back
+- assertVisible: "Create an Ente account"

@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Photos limited access shows only the selected local photo
+tags: [photos, android, gallery, permissions, limited-access, general]
+---
+- runFlow: ../../subflows/general/open-limited-gallery.yaml
+- assertVisible: "Thu, Jan 2, 2025"
+- assertNotVisible: "Wed, Jan 1, 2025"
+- tapOn:
+    id: ente.photos.tab.albums
+- extendedWaitUntil:
+    visible: "MaestroGallery.*1 item"
+    timeout: 30000
+- assertNotVisible: "MaestroGallery.*2 items"
+- tapOn: "MaestroGallery.*1 item"
+- assertVisible: "Thu, Jan 2, 2025"
+- assertNotVisible: "Wed, Jan 1, 2025"
+- takeScreenshot: limited-access-one-photo

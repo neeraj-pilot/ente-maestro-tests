@@ -1,0 +1,35 @@
+appId: ${APP_ID}
+name: Open Android photo permissions for the test Photos app
+---
+# Phone adaptation prepared 27 October 2026; current execution is recorded separately.
+# PHOTOS_SETTINGS_APP_LABEL is supplied by the phone runner.
+# The OEM Settings launcher resumes an unrelated Battery subpage. Pull down
+# Quick Settings and use its gear to open the Settings home screen instead.
+- swipe:
+    start: "50%,1%"
+    end: "50%,80%"
+    duration: 500
+- assertVisible: "Bluetooth"
+- tapOn:
+    point: "74%,12%"
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Apps"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Apps"
+- tapOn: "App management"
+- tapOn: "Search for apps"
+- inputText: ${PHOTOS_SETTINGS_APP_LABEL}
+- hideKeyboard
+# Search field repeats the app label; tap the sole observed result card.
+- tapOn:
+    point: "34%,17%"
+- assertVisible: "App info"
+- tapOn: "Permissions"
+- tapOn: "Photos and videos"
+- assertVisible:
+    id: com.android.permissioncontroller:id/select_radio_button
+    checked: true

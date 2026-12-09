@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: Photos can keep editing after declining the discard dialog
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-editor.yaml
+- tapOn:
+    point: "33%,86%"
+- assertVisible: "Done"
+- tapOn:
+    point: "35%,90%"
+- tapOn: "Done"
+- tapOn: "Cancel"
+- assertVisible: ".*Discard edits.*"
+- tapOn: "No"
+- assertVisible: "Save copy"
+- tapOn: "Cancel"
+- tapOn: "Yes, discard changes"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- back
+- assertVisible: "Thu, Jan 2, 2025"
+- assertVisible: "Wed, Jan 1, 2025"

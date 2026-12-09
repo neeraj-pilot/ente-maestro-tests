@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: Photos blocks signup with a whitespace-only email
+tags: [photos, android, smoke, prepared, general]
+---
+- runFlow: ../../subflows/general/open-welcome.yaml
+- tapOn: "Create an Ente account"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: "Email"
+      FIELD_VALUE: "   "
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: "Password"
+      FIELD_VALUE: "Photos-Maestro-Strong-9x7!"
+- runFlow:
+    file: ../../subflows/general/fill-field.yaml
+    env:
+      FIELD_LABEL: "Confirm password"
+      FIELD_VALUE: "Photos-Maestro-Strong-9x7!"
+- tapOn:
+    text: "Create an account"
+    index: 1
+- assertVisible: "Confirm password"
+- assertNotVisible: "Verify email"

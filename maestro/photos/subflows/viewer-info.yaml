@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+---
+- assertVisible: '^More$'
+- tapOn: '^More$'
+- tapOn: '^Info$'
+- assertVisible: '^Details$'

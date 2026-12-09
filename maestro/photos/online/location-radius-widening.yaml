@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+name: Photos widening a saved location restores the outer photo
+tags: [photos, android, location, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Set NEAR_DAY, OUTER_DAY and RADIUS_INPUT for the saved location fixtures.
+# Start in the saved location gallery, at 10 km. The two dates uniquely
+# identify the near and outer fixtures and both fit on the screen.
+- assertVisible: '^RC2370 Location$'
+- assertVisible:
+    text: ${NEAR_DAY}
+- assertVisible:
+    text: ${OUTER_DAY}
+- takeScreenshot: location-radius-10km-before
+- runFlow:
+    file: ../subflows/set-location-radius.yaml
+    env:
+      CURRENT_RADIUS: '10'
+      NEW_RADIUS: '1'
+- assertVisible:
+    text: ${NEAR_DAY}
+- assertNotVisible:
+    text: ${OUTER_DAY}
+- takeScreenshot: location-radius-1km
+- runFlow:
+    file: ../subflows/set-location-radius.yaml
+    env:
+      CURRENT_RADIUS: '1'
+      NEW_RADIUS: '10'
+- extendedWaitUntil:
+    visible:
+      text: ${OUTER_DAY}
+    timeout: 45000
+- assertVisible:
+    text: ${NEAR_DAY}
+- takeScreenshot: location-radius-10km-restored

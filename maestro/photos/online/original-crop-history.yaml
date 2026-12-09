@@ -1,0 +1,57 @@
+appId: ${APP_ID}
+name: Photos Original crop preserves ratio and history selection
+tags: [photos, android, editor, visual-review, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Compare crop geometry in the screenshots as well as the in-app assertions.
+# Start on the cloud-only landscape 4:3 rc2370-crop.jpg in its normal viewer.
+- runFlow: ../subflows/viewer-info.yaml
+- assertVisible: '(?is).*\brc2370-crop\.jpg\b.*'
+- assertVisible: '(?is).*\b1200\s+x\s+900\b.*'
+- back
+- tapOn: '^More$'
+- tapOn: '^Edit$'
+- extendedWaitUntil:
+    visible: '^Save copy$'
+    timeout: 45000
+- tapOn: '^Crop & rotate$'
+- assertVisible: '^Original$'
+- waitForAnimationToEnd
+- takeScreenshot: crop-original
+# Drag the bottom-right crop handle inward on the 720 × 1570 OPPO layout.
+- swipe:
+    start: '638,854'
+    end: '503,738'
+    duration: 900
+- waitForAnimationToEnd
+- takeScreenshot: crop-original-resized
+- tapOn: '^1:1$'
+- waitForAnimationToEnd
+- takeScreenshot: crop-square
+- tapOn: '^Undo$'
+- waitForAnimationToEnd
+- takeScreenshot: crop-undo
+- tapOn: '^Redo$'
+- waitForAnimationToEnd
+- takeScreenshot: crop-redo
+- tapOn: '^Done$'
+- assertVisible: '^Save copy$'
+- tapOn: '^Crop & rotate$'
+- assertVisible: '^1:1$'
+- waitForAnimationToEnd
+- takeScreenshot: crop-reopened
+- tapOn: '^Original$'
+- tapOn: '^Done$'
+- tapOn: '^Save copy$'
+- extendedWaitUntil:
+    visible: '^More$'
+    timeout: 60000
+- runFlow: ../subflows/viewer-info.yaml
+- takeScreenshot: crop-saved-details
+- copyTextFrom:
+    text: '(?is).*\b\d+\s+x\s+\d+\b.*'
+- evalScript: '${output.cropDimensions = /\b(\d+)\s+x\s+(\d+)\b/.exec(maestro.copiedText)}'
+- assertTrue:
+    condition: '${output.cropDimensions != null && Number(output.cropDimensions[1]) < 1200 && Number(output.cropDimensions[2]) < 900 && Math.abs(3 * Number(output.cropDimensions[1]) - 4 * Number(output.cropDimensions[2])) <= 4}'
+    label: The saved crop is smaller than the fixture and retains its 4 to 3 aspect ratio within pixel rounding
+- back

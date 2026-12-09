@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+---
+- tapOn: '^More$'
+- tapOn: '^Edit location$'
+- assertVisible: '^Radius$'
+- tapOn:
+    text: '(?is)^${CURRENT_RADIUS}(?:\s+km)?$'
+- assertVisible: '^Set radius$'
+- tapOn:
+    point: ${RADIUS_INPUT}
+- eraseText: 10
+- inputText: ${NEW_RADIUS}
+- tapOn: '^Set$'
+- tapOn: '^Save$'
+- assertVisible: '^RC2370 Location$'

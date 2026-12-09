@@ -1,0 +1,38 @@
+appId: ${APP_ID}
+name: Photos Android exposes labels for viewer controls and Search
+tags: [photos, android, accessibility, feature-regression]
+---
+# Use the staged Photos fixture described below.
+# Start in the full viewer on an owned, open, uploaded photo from Home.
+- assertVisible:
+    text: '^Share$'
+    enabled: true
+- assertVisible:
+    text: '^(Favorite|Remove from favorites)$'
+    enabled: true
+- takeScreenshot: accessibility-viewer-controls
+- tapOn:
+    text: '^More$'
+    enabled: true
+- assertVisible:
+    text: '^Info$'
+    enabled: true
+- assertVisible:
+    text: '^Edit$'
+    enabled: true
+- takeScreenshot: accessibility-viewer-menu
+- back
+- back
+- tapOn:
+    id: ente.photos.tab.search
+- assertVisible:
+    text: '^Search photos, people, plac.*'
+    enabled: true
+- takeScreenshot: accessibility-search-field
+- tapOn:
+    text: '^Search photos, people, plac.*'
+- inputText: RC2370LabelCheck
+- assertVisible: '^RC2370LabelCheck$'
+- takeScreenshot: accessibility-search-input
+- hideKeyboard
+- back

@@ -1,0 +1,55 @@
+# Setup reference for the media and starting screens expected by the flows.
+# Use APP_ID for the Photos package installed on the Android test device.
+phone_photo_permissions:
+  flows:
+    - offline/limited-photo-reselection-cancel.yaml
+    - offline/limited-photo-upgrade-full.yaml
+  album: MaestroOffline20261027
+  media:
+    - filename: maestro-offline-20261027-red-sun.JPG
+      capture_date: "2031-01-02"
+    - filename: maestro-offline-20261027-blue-mountain.JPG
+      capture_date: "2031-01-01"
+  permission_settings_input: PHOTOS_SETTINGS_APP_LABEL
+
+local_viewer_smoke:
+  flows:
+    - offline/local-viewer.yaml
+    - offline/local-share.yaml
+    - offline/local-details.yaml
+  capture_dates:
+    - "2025-01-02"
+    - "2025-01-01"
+  details_fixture: maestro-red-sun.JPG
+  details_exif_time: "2025:01:02 12:00:00"
+
+android_picker:
+  receiver: Android test receiver configured with the original fixture hashes
+  media: One cloud-only still, one local still, and one local video
+  flows:
+    - offline/android-local-picker-search-and-albums.yaml
+    - online/android-picker-mixed-sources.yaml
+    - online/android-external-picker-browse.yaml
+
+signed_in:
+  session: Dedicated Photos QA account
+  setup: Use the starting screen and fixture labels specified in each online flow.
+
+general_gallery:
+  flows: offline/gallery
+  setup: Stage the two synthetic local photos on a disposable Android emulator.
+  media:
+    - filename: maestro-red-sun.JPG
+      capture_date: "2025-01-02"
+    - filename: maestro-blue-mountain.JPG
+      capture_date: "2025-01-01"
+
+general_online:
+  setup: Use local Museum and the disposable or seeded account required by the selected flow.
+  required_inputs:
+    - APP_ID
+    - ONLINE_ENDPOINT
+    - ONLINE_EMAIL
+    - ONLINE_PASSWORD
+    - ONLINE_OTT
+  screen_setup: The Favorites and backup-preference flows expect the media state defined by their setup subflows.

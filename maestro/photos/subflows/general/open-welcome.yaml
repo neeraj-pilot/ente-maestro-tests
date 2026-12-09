@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: Open the clean Photos welcome screen
+---
+# Added 13 October 2026. Prepared; no execution or validation claimed.
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- extendedWaitUntil:
+    visible: "Create an Ente account"
+    timeout: 60000

@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: Photos viewer does not wrap past the first or last fixture
+tags: [photos, android, gallery, prepared, general]
+---
+- runFlow: ../../subflows/general/open-local-photo.yaml
+- swipe:
+    direction: RIGHT
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- swipe:
+    direction: LEFT
+- extendedWaitUntil:
+    visible: "Photo 2 of 2, Photo chooser"
+    timeout: 60000
+- swipe:
+    direction: LEFT
+- assertVisible: "Photo 2 of 2, Photo chooser"

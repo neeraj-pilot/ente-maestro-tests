@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+name: Photos welcome and account entry navigation
+tags: [photos, android, onboarding, navigation-smoke]
+---
+# Use a disposable Android install. This flow clears the app state.
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- extendedWaitUntil:
+    visible: "Create my account"
+    timeout: 60000
+- assertVisible: "Log in"
+- assertVisible: "Continue without an account"
+- tapOn: "Log in"
+- extendedWaitUntil:
+    visible: "Email"
+    timeout: 30000
+- assertVisible: "Continue"
+- hideKeyboard
+- tapOn:
+    point: "9%,29%"
+- assertVisible: "Create my account"
+- tapOn: "Create my account"
+- extendedWaitUntil:
+    visible: "Confirm password"
+    timeout: 30000
+- hideKeyboard
+- tapOn:
+    point: "9%,29%"
+- assertVisible: "Create my account"

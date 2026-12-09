@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: Fill a newly opened empty Photos signup field
+---
+# Only use immediately after opening a fresh signup form. The regular
+# fill-field helper still clears existing values during validation/retries.
+- tapOn:
+    below: ${FIELD_LABEL}
+- inputText: ${FIELD_VALUE}
+- hideKeyboard

@@ -1,0 +1,7 @@
+# Prepare each flow's starting state before running it.
+# Run online flows individually with their signed-in fixtures.
+flows:
+  - smoke/*
+  - smoke/general/*
+  - offline/*
+  - offline/gallery/*
