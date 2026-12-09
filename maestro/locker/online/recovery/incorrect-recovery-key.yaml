@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: Reject an incorrect Locker recovery key
+tags: [locker, android, online, recovery]
+---
+- runFlow: ../../subflows/configure-account-endpoint.yaml
+- runFlow:
+    file: ../../subflows/request-account-recovery.yaml
+    env:
+      ACCOUNT_EMAIL: ${QA_RECOVERY_EMAIL}
+- inputText: ${QA_INCORRECT_RECOVERY_KEY}
+- hideKeyboard
+- tapOn: Recover
+- extendedWaitUntil:
+    visible: Incorrect recovery key
+    timeout: 60000
+- back
+- assertVisible: Recovery key
+- assertNotVisible: Reset password

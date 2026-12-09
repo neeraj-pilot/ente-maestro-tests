@@ -1,0 +1,58 @@
+# Fixture setup for the Locker Maestro flows.
+application:
+  input: APP_ID
+  android_example: io.ente.locker.independent
+
+museum_accounts:
+  inputs: [ONLINE_ENDPOINT, USER_EMAIL, USER_PASSWORD, SHARE_EMAIL, SHARE_PASSWORD]
+  setup: Use the local Museum server and two disposable accounts. The owner for the scanner and file-sharing checks starts with the empty Home actions.
+  login_helper: subflows/login-fixture-account.yaml
+
+general_accounts:
+  setup: Use an English Android QA device and isolated Museum at http://127.0.0.1:8080. Use the Museum image from Locker sign-off for compatible password login tokens. These flows reset Locker's local state.
+  login:
+    inputs: [QA_EXISTING_EMAIL, QA_EXISTING_PASSWORD, QA_UNKNOWN_EMAIL, QA_INCORRECT_PASSWORD, QA_MARKER_TITLE, QA_MARKER_BODY]
+    setup: Use a disposable password-only account with a completed signup and a separate unregistered email. Use a fresh synthetic note title per run.
+  signup:
+    inputs: [SIGNUP_EMAIL, SIGNUP_PASSWORD, QA_EXISTING_EMAIL, QA_INCORRECT_PASSWORD, QA_OTP, QA_INCORRECT_OTP, QA_MARKER_TITLE, QA_MARKER_BODY]
+    setup: Use a fresh email for each signup and strong, disposable passwords. Supply the code issued to that account and a different six-digit code for the incorrect-code check.
+  expired_signup_code:
+    inputs: [SIGNUP_EMAIL, SIGNUP_PASSWORD, QA_EXPIRED_OTP]
+    preparation_flow: subflows/request-signup-code.yaml
+    test: online/signup/expired-code.yaml
+    setup: Request a code and leave Locker on the verification screen. Use that code after the local fixture has expired it. There must be no newer active code for the same email.
+  recovery:
+    inputs: [QA_RECOVERY_EMAIL, QA_RECOVERY_PASSWORD, QA_RECOVERY_KEY, QA_INCORRECT_RECOVERY_KEY, QA_RESET_PASSWORD, QA_OTP, QA_MARKER_TITLE, QA_MARKER_BODY]
+    setup: Use a dedicated disposable account with a known recovery key. Reset the fixture before rerunning the password-change case.
+
+pdf_viewer:
+  media: Locker QA document.pdf
+  setup: Sign in to the local QA account. Stage a synthetic two-page text PDF with the specified filename in Android Downloads. Use a fixture account without an existing item of that name.
+  test: online/files/upload-and-view-pdf.yaml
+
+offline_image:
+  media: GeneralSmokeImage.jpeg
+  setup: Stage a synthetic JPEG in Android Downloads. Save it offline while Museum is running, then stop the QA backend before opening it.
+  preparation_flow: subflows/image-offline-prepare.yaml
+  test: offline/image-offline-open.yaml
+
+collection_state:
+  collections: [maestro-owned, maestro-restore-a, maestro-restore-b]
+  media: [maestro-important-item, maestro-restore-item]
+  preparation_flows:
+    - subflows/prepare-collections.yaml
+    - subflows/prepare-important-file.yaml
+    - subflows/prepare-restore-file.yaml
+  important_check: Remove only the Important membership before checking the owning collection.
+  restore_check: Open the restore Add to collection dialog for the fixture item before the test.
+
+search_and_counts:
+  language: English
+  notes: [maestro-rc13-item-a, maestro-rc13-item-b]
+  collections: [maestro-rc13-collection-a, maestro-rc13-collection-b, maestro-rc13-single]
+  items_per_collection: 1
+
+localization:
+  setup: Begin on signed-in Home unless the flow specifies another starting screen.
+  share_link_collection_input: QA_COLLECTION
+  app_lock: Use a French QA device with system app lock enabled for the French security prompt check.

@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+- runFlow: configure-account-endpoint.yaml
+- runFlow:
+    file: fill-signup-form.yaml
+    env:
+      SIGNUP_CONFIRMATION: ${SIGNUP_PASSWORD}
+- tapOn: Create account
+- extendedWaitUntil:
+    visible: ".*We have sent a code to.*"
+    timeout: 45000

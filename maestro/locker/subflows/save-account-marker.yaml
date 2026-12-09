@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+---
+- tapOn: "Add item|Save to Locker"
+- tapOn: "Note\nWrite down thoughts and instructions."
+- tapOn: Note title
+- inputText: ${QA_MARKER_TITLE}
+- tapOn: ".*Content.*"
+- inputText: ${QA_MARKER_BODY}
+- hideKeyboard
+- tapOn: Save
+- extendedWaitUntil:
+    visible: ${QA_MARKER_TITLE}
+    timeout: 60000

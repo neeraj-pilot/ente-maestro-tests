@@ -1,0 +1,51 @@
+appId: ${APP_ID}
+name: Locker restore keeps only the selected collection
+tags: [locker, android, online, collections, trash]
+---
+# Prepare the two destination collections and put the fixture file in Trash.
+# Start with the Add to collection dialog open for restoring that file.
+- assertVisible: Add to collection
+- scrollUntilVisible:
+    element: "maestro-restore-a\\nmaestro-restore-a"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "maestro-restore-a\\nmaestro-restore-a"
+- assertVisible:
+    text: "maestro-restore-a\\nmaestro-restore-a"
+    selected: true
+- scrollUntilVisible:
+    element: "maestro-restore-b\\nmaestro-restore-b"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "maestro-restore-b\\nmaestro-restore-b"
+- assertVisible:
+    text: "maestro-restore-b\\nmaestro-restore-b"
+    selected: true
+- assertNotVisible:
+    text: "maestro-restore-a\\nmaestro-restore-a"
+    selected: true
+- tapOn: Save
+- extendedWaitUntil:
+    notVisible: maestro-restore-item
+    timeout: 10000
+# Check the membership after a cold relaunch.
+- stopApp
+- launchApp
+- tapOn:
+    point: 80,112
+- tapOn: Collections
+- scrollUntilVisible:
+    element: "(?s)maestro-restore-b.*"
+    direction: DOWN
+    timeout: 60000
+    centerElement: true
+- tapOn: "(?s)maestro-restore-b.*"
+- assertVisible: maestro-restore-item
+- back
+- scrollUntilVisible:
+    element: "(?s)maestro-restore-a.*"
+    direction: DOWN
+    timeout: 60000
+    centerElement: true
+- tapOn: "(?s)maestro-restore-a.*"
+- assertNotVisible: maestro-restore-item

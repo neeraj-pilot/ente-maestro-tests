@@ -1,0 +1,45 @@
+appId: ${APP_ID}
+name: Ukrainian public-link settings name the device limit
+tags: [locker, android, online, localization]
+---
+# QA_COLLECTION must identify an empty, disposable collection with no link.
+# Create a temporary link, open settings, and remove the link after the check.
+- runFlow: ../../subflows/open-language-picker.yaml
+- runFlow:
+    file: ../../subflows/select-language.yaml
+    env:
+      LANGUAGE: Українська
+- assertVisible: Оберіть мову
+- back
+- back
+- tapOn: Колекції
+- scrollUntilVisible:
+    element: "${QA_COLLECTION}\\n0[^\\n]*"
+    centerElement: true
+    direction: DOWN
+- tapOn: "${QA_COLLECTION}\\n0[^\\n]*"
+- assertVisible: ${QA_COLLECTION}
+- tapOn: Share collection
+- tapOn: Link
+- extendedWaitUntil:
+    visible: "(?s)^Ліміт пристроїв(?:\\n.*)?$"
+    timeout: 30000
+- assertNotVisible: "(?s).*Досягнуто ліміту пристроїв.*"
+- scrollUntilVisible:
+    element: Вилучити посилання
+    direction: DOWN
+- tapOn: Вилучити посилання
+- assertVisible: Вилучити публічне посилання
+- tapOn: Так, вилучити
+- extendedWaitUntil:
+    visible: Link
+    timeout: 30000
+- back
+- back
+- back
+- scrollUntilVisible:
+    element: Загальні
+    direction: DOWN
+- tapOn: Загальні
+- tapOn: Оберіть мову
+- runFlow: ../../subflows/restore-english.yaml

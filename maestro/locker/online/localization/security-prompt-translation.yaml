@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: French app unlock prompt refers to Locker secrets
+tags: [locker, android, online, localization]
+---
+# Start with French selected and Locker's system app lock enabled on a QA
+# device where Android device authentication is available.
+- launchApp:
+    permissions: {}
+- extendedWaitUntil:
+    visible: Veuillez vous authentifier pour voir vos secrets
+    timeout: 15000
+- assertNotVisible: ".*pour voir vos souvenirs.*"

@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+---
+- tapOn: Create an Ente account
+- assertVisible: Enter your email address
+- tapOn: Enter your email address
+- inputText: ${SIGNUP_EMAIL}
+- hideKeyboard
+- tapOn: Enter your password
+- inputText: ${SIGNUP_PASSWORD}
+- hideKeyboard
+- tapOn: Re-enter password
+- inputText: ${SIGNUP_CONFIRMATION}
+- hideKeyboard
+- assertVisible:
+    checked: true

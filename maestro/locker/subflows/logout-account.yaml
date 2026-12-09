@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+---
+- tapOn: Open navigation menu
+- scrollUntilVisible:
+    element: Logout
+    direction: DOWN
+    timeout: 12000
+- tapOn: Logout
+- assertVisible: "Are you sure you want to logout[?]"
+- tapOn: Yes, logout
+- extendedWaitUntil:
+    visible: Login to existing account
+    timeout: 90000

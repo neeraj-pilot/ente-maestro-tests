@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: Russian authentication prompt identifies a passkey
+tags: [locker, android, online, localization]
+---
+# Use a phone with Android device credentials configured.
+- runFlow: ../../subflows/open-language-picker.yaml
+- runFlow:
+    file: ../../subflows/select-language.yaml
+    env:
+      LANGUAGE: Русский
+- assertVisible: Выберите язык
+- back
+- back
+- tapOn: Безопасность
+- tapOn: Ключ доступа
+- extendedWaitUntil:
+    visible: "Пожалуйста, авторизуйтесь, чтобы просмотреть ключ доступа"
+    timeout: 10000
+- assertNotVisible: ".*просмотреть пароль.*"
+- back
+- assertVisible: Безопасность
+- back
+- scrollUntilVisible:
+    element: Общие
+    direction: DOWN
+- tapOn: Общие
+- tapOn: Выберите язык
+- runFlow: ../../subflows/restore-english.yaml
