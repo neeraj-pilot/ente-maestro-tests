@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: Swedish is selectable and persists after restarting Auth
+tags: [auth, android, offline, release]
+---
+# Start with a clean Android fixture containing Alpha, Éclair and Zulu codes and tags.
+# Start in English. This flow leaves the app language set to Swedish.
+- launchApp
+- runFlow: subflows/dismiss-code-tip.yaml
+- tapOn: "Settings"
+- tapOn: "General"
+- tapOn: "Language"
+- scrollUntilVisible:
+    element: "Svenska"
+    direction: DOWN
+    timeout: 12000
+- tapOn: "Svenska"
+- stopApp
+- launchApp
+- assertVisible: "Inställningar"
+- tapOn: "Inställningar"
+- assertVisible: "Allmänt"
+- assertVisible: "Säkerhet"

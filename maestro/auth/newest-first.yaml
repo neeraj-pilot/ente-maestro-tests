@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: Newest-first sort orders recent codes and survives relaunch
+tags: [auth, android, offline, release]
+---
+- runFlow: subflows/seed-organization.yaml
+- tapOn:
+    id: auth_sort_codes
+- tapOn: "Newest first"
+- assertVisible:
+    text: Posteo
+    above:
+      text: GitHub
+- stopApp
+- launchApp
+- assertVisible:
+    text: Posteo
+    above:
+      text: GitHub

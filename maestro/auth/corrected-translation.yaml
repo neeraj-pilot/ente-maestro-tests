@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: The localized tag-deletion prompt identifies a tag rather than a code
+tags: [auth, android, offline, release]
+---
+# Start with a clean Android fixture containing Alpha, Éclair and Zulu codes and tags.
+# Run with de-DE and sv-SE in separate runs. Supply LOCALIZED_SETTINGS,
+# LOCALIZED_DELETE and EXPECTED_TAG_PROMPT for the selected locale.
+- launchApp
+- assertVisible: ${LOCALIZED_SETTINGS}
+- longPressOn: "Éclair Tag"
+- tapOn: ${LOCALIZED_DELETE}
+- assertVisible: ${EXPECTED_TAG_PROMPT}
+- pressKey: BACK
+- assertVisible: "Éclair Tag"

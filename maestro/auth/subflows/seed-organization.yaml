@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    file: enter-offline-mode.yaml
+- runFlow:
+    file: add-code.yaml
+    env:
+      ISSUER: GitHub
+      SECRET: JBSWY3DPEHPK3PXP
+      ACCOUNT: first@release.test
+      NOTE: ""
+- runFlow:
+    file: add-code.yaml
+    env:
+      ISSUER: Posteo
+      SECRET: KRUGS4ZANFZSAYJA
+      ACCOUNT: second@release.test
+      NOTE: ""

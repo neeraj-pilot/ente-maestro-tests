@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+---
+- runFlow: open-app-lock.yaml
+- runFlow:
+    when:
+      notVisible: "(?i)^pin lock$"
+    commands:
+      - tapOn:
+          point: "87%,21%"
+- assertVisible: "(?i)^pin lock$"
