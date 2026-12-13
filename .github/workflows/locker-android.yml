@@ -25,6 +25,7 @@ env:
     APP_ID: io.ente.locker.independent
     LOCKER_APK_PATH: ${{ github.workspace }}/artifacts/locker.apk
     AUTH_FIXTURE_COMPOSE_PROJECT: locker-${{ github.run_id }}-${{ github.run_attempt }}
+    MUSEUM_IMAGE: ghcr.io/ente/server@sha256:f8c33e9bc1d5b7079dcda51522dd9f4fb28d93bef8655d95be54a978acc43408
     MAESTRO_CLI_NO_ANALYTICS: 1
     MAESTRO_API_URL: http://127.0.0.1:9
     LIBGL_ALWAYS_SOFTWARE: 1
