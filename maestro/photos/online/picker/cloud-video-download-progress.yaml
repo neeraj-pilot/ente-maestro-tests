@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: Android photo picker shows cloud-video download and returns a readable attachment
+tags: [photos, android, expanded, picker]
+---
+- assertVisible: ${PICKER_TITLE}
+- tapOn:
+    point: ${CLOUD_VIDEO_TILE}
+- tapOn: ${PICKER_CONFIRM}
+- extendedWaitUntil:
+    visible: ${PICKER_DOWNLOAD_PROGRESS}
+    timeout: 20000
+- takeScreenshot: picker-download
+- extendedWaitUntil:
+    visible: ${ATTACHMENT_VERIFIED}
+    timeout: 90000

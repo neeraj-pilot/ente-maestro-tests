@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: Android edge gestures do not navigate within Photos
+tags: [photos, android, gestures]
+---
+# Reopen the first photo after the system Back gesture and verify the gallery.
+- assertVisible: ${VIEWER_BASELINE}
+- swipe:
+    start: '0%,48%'
+    end: '32%,48%'
+    duration: 360
+- assertVisible: ${GESTURE_ALBUM}
+- tapOn:
+    point: ${FIRST_PHOTO}
+- runFlow: ../../subflows/viewer-info.yaml
+- assertVisible: ${FIRST_PHOTO_FILENAME}
+- back
+- swipe:
+    start: '50%,99%'
+    end: '50%,56%'
+    duration: 310
+- assertVisible: ${LAUNCHER_CONTROL}
+- launchApp:
+    stopApp: false
+- assertVisible: ${VIEWER_BASELINE}
+- assertNotVisible: ${DETAILS_SCREEN}
+- runFlow: ../../subflows/viewer-info.yaml
+- assertVisible: ${FIRST_PHOTO_FILENAME}

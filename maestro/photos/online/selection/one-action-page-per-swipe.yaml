@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: Selection actions move one set per swipe and the sheet expands
+tags: [photos, android, selection]
+---
+- assertVisible: '(?s)^Cancel, 1 selected\s+1$'
+- assertVisible:
+    text: '^Share$'
+    enabled: true
+- assertNotVisible: '^Hide$'
+- swipe:
+    start: '82%,88%'
+    end: '20%,88%'
+    duration: 500
+- assertVisible:
+    text: '^Hide$'
+    enabled: true
+- assertNotVisible: '^Share$'
+- swipe:
+    start: '20%,88%'
+    end: '82%,88%'
+    duration: 500
+- assertVisible: '^Share$'
+- assertNotVisible: '^Edit time$'
+- swipe:
+    start: '50%,80%'
+    end: '50%,43%'
+    duration: 450
+- assertVisible: '^Edit time$'
+- assertVisible: '(?s)^Cancel, 1 selected\s+1$'

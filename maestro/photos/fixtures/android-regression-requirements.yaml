@@ -1,0 +1,68 @@
+usage:
+  setup: Use an isolated Android test device and disposable Photos accounts and media.
+  command: maestro test -e APP_ID=your.photos.package path/to/flow.yaml
+  inputs: Supply the selectors, test credentials, and stage flags used by each flow. Supply exact text or anchored regular expressions for text selectors.
+  screenshots: Keep the captured images when a check requires visual confirmation.
+
+flows:
+  online/sharing/album-admin-share.yaml:
+    setup: "Start on Albums with access to a test album where the current account is an admin."
+  online/sharing/review-shield-refresh.yaml:
+    setup: "Open an owned test album with an active collaborative link. Start with upload approval off."
+  online/sharing/public-link-guest-approval.yaml:
+    setup: "Submit one synthetic photo through an approval-enabled collaborative album link with a disposable guest. Open Albums and search for the test album."
+    fixture_selectors: [REVIEW_FIXTURE_LABEL]
+  online/backup/free-up-space-large-batch.yaml:
+    setup: "Stage an album containing 101 fully backed-up synthetic photos. On a disposable device open the cleanup screen scoped to that album."
+    additional_verification: "Observe the success sheet and verify separately that all staged device copies were removed and all cloud copies remain."
+  online/app-lock/in-app-attempts-lockout.yaml:
+    setup: "Begin at the app-lock credential challenge in Settings. Run with disposable PIN and password configurations."
+  online/app-lock/countdown-while-backgrounded.yaml:
+    setup: "Begin in a fresh test lockout or trigger it at the app-launch PIN challenge with COUNTDOWN_TRIGGER=pin."
+    additional_verification: "Use the background phase, wait out the lockout on Android home, then use the resume phase to verify unlock with the correct PIN."
+  online/signup/verify-email-before-password.yaml:
+    setup: "Start signed out. Use a disposable verification inbox. Use SIGNUP_STAGE=full with a deterministic verification code, or run email and code separately."
+  online/maps/search-and-return-to-nearest-photo.yaml:
+    setup: "Open the map for the synthetic album containing only the Paris photo. Start with Paris in view and the place and gallery sheets collapsed."
+  offline/app-lock/local-gallery-lock-persists-after-restart.yaml:
+    setup: "Start in account-free Local Gallery with a synthetic app-lock credential."
+  offline/viewer/ocr-selection-hides-viewer-controls.yaml:
+    setup: "Open the synthetic JPEG with centered and edge text. Set the center and edge touch points over the test text."
+    fixture_selectors: [OCR_FIXTURE_FILE]
+  smoke/general/permission-allow.yaml:
+    setup: "Start signed out with photo access denied. Set PHOTO_ACCESS_TITLE, PHOTO_ACCESS_EXPLANATION, PHOTO_ACCESS_CONTROL, ANDROID_GRANT_FULL_ACCESS, and LOCAL_GALLERY_SCREEN to exercise the permission explanation. The flow also supports the original onboarding labels."
+  online/sharing/batch-upload-review.yaml:
+    setup: "Submit two named synthetic guest photos to an approval-enabled collaborative link. Open Albums and search for the test album. Match the two guest files in viewer order so one can be approved and the other rejected."
+    fixture_selectors: [REVIEW_FIXTURE_LABEL]
+  offline/localization/french-hidden-photos-empty-state.yaml:
+    setup: "Set Photos to French and open hidden photo cleanup on a device with no hidden device photos."
+  online/selection/one-action-page-per-swipe.yaml:
+    setup: "Select one owned photo in a cloud album with the selection sheet collapsed."
+  online/login/settings-stays-closed-after-relogin.yaml:
+    setup: "Start in Settings on a disposable account. Use LOGIN_STAGE=full or split logout and login when the test server endpoint needs to be reapplied. The finish stage resumes after sign-in."
+  online/settings/subscription-help.yaml:
+    setup: "Open the Storage card in Settings to reach Choose your plan."
+  offline/viewer/system-gesture-zones.yaml:
+    setup: "Enable Android gesture navigation. Open the first synthetic photo in a two-photo album."
+  online/settings/whats-new-map-story.yaml:
+    setup: "Open About in Settings. Set WHATS_NEW_ENTRY to the entry selector and WHATS_NEW_STORY_HEADING to its matching story-heading selector."
+    fixture_selectors: [WHATS_NEW_ENTRY, WHATS_NEW_STORY_HEADING]
+  offline/viewer/android-heic-viewer.yaml:
+    setup: "Stage an unlocked device album containing a synthetic HEIC image with four contrasting color regions. Supply DEVICE_ALBUM and MEDIA_TILE."
+    fixture_selectors: [HEIC_FIXTURE_FILE]
+    additional_verification: "Inspect the captured screenshot to verify the four rendered color regions."
+  offline/viewer/android-video-picture-in-picture.yaml:
+    setup: "Open a device album with a synthetic video on an Android device supporting picture-in-picture. Supply VIDEO_ALBUM, VIDEO_TILE, REVEAL_CONTROLS_POINT, and PIP_CONTROL."
+    additional_verification: "Check for a pinned Photos activity in Android after selecting picture-in-picture."
+  online/signup/first-photo-preparation.yaml:
+    setup: "Start at a new account’s initial photo access prompt with synthetic local photos already indexed by Android."
+  online/sharing/shared-album-upload-progress.yaml:
+    setup: "Sign in as a contributor in a disposable shared album. Stage a new synthetic video in an unbacked device folder. Use CONTRIBUTION_STAGE=full for progress and publication, or published to resume after capturing progress."
+  online/picker/cloud-video-download-progress.yaml:
+    setup: "Stage a cloud-only copy of a synthetic video on a device without its local copy or cache. Start an Android receiving fixture with the expected video SHA-256."
+  online/backup/stop-backup-for-system-trash.yaml:
+    setup: "Stage two synthetic queued uploads, move one to Android Trash, and release the other. Use TRASH_STAGE=full for the whole sequence or after for the post-trash assertions."
+    additional_verification: "Keep Android MediaStore trash state and verify that the trash item has no further upload attempts while the control item completes."
+  online/backup/video-backup-low-storage-error.yaml:
+    setup: "Open a device album with the 101 MiB synthetic video and turn automatic backup off. Apply disposable device storage pressure before starting the flow."
+    additional_verification: "Use disposable storage pressure and confirm that the uploader log records a no-space error for the named fixture while the UI surfaces the error."

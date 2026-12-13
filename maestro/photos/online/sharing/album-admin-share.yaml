@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: Album admins can share a selected album
+tags: [photos, android, sharing]
+---
+- assertVisible:
+    id: ente.photos.tab.albums
+- assertVisible: ${ADMIN_ALBUM}
+- longPressOn: ${ADMIN_ALBUM}
+- assertVisible: ${ONE_ALBUM_SELECTED}
+- assertVisible:
+    text: '^Share$'
+    enabled: true
+- tapOn: '^Share$'
+- assertVisible: ${SHARE_DESTINATION}

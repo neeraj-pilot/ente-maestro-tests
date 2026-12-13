@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+name: Incorrect in-app app-lock credentials trigger a lockout
+tags: [photos, android, app-lock, disposable-fixture]
+---
+# Run twice, starting at the in-app change-authentication challenge for each mode.
+- assertVisible: ${AUTH_CHALLENGE}
+- assertNotVisible: ${LOCKOUT_MESSAGE}
+- repeat:
+    times: ${FAILED_ATTEMPTS}
+    while:
+      notVisible: ${LOCKOUT_MESSAGE}
+    commands:
+      - runFlow:
+          when:
+            true: ${LOCK_MODE == "pin"}
+          file: ../../subflows/enter-pin.yaml
+          env:
+            PIN: ${WRONG_PIN}
+      - runFlow:
+          when:
+            true: ${LOCK_MODE == "password"}
+          commands:
+            - tapOn:
+                point: ${LOCK_PASSWORD_POINT}
+            - eraseText: 40
+            - inputText: ${WRONG_LOCK_PASSWORD}
+            - tapOn: ${LOCK_PASSWORD_SUBMIT}
+- extendedWaitUntil:
+    visible: ${LOCKOUT_MESSAGE}
+    timeout: 5000
+- assertNotVisible: ${CHANGE_LOCK_SCREEN}

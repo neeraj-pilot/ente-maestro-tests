@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+---
+- tapOn: '^Share$'
+- assertVisible: '^Shared with$'
+- scrollUntilVisible:
+    element: '^Link settings$'
+    direction: DOWN
+- tapOn: '^Link settings$'
+- scrollUntilVisible:
+    element: '(?s)^Require approval\s+The album owner and admins review public-link uploads$'
+    direction: DOWN
+- tapOn:
+    text: '(?s)^Require approval\s+The album owner and admins review public-link uploads$'
+    point: '91%,50%'
+- runFlow:
+    when:
+      true: ${APPROVAL_STATE == "enabled"}
+    commands:
+      - assertVisible:
+          text: '(?s)^Require approval\s+The album owner and admins review public-link uploads$'
+          checked: true
+- runFlow:
+    when:
+      true: ${APPROVAL_STATE == "disabled"}
+    commands:
+      - assertVisible: '^Turn off approval[?]$'
+      - tapOn: '^Turn off approval$'
+      - assertVisible:
+          text: '(?s)^Require approval\s+The album owner and admins review public-link uploads$'
+          checked: false
+- back
+- back

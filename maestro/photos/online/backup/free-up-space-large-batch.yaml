@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: Free up device space finishes a large backed-up test album
+tags: [photos, android, backup, disposable-fixture]
+---
+# Start on the album-scoped cleanup page for the disposable fixture only.
+- assertVisible: '^Free up device space$'
+- assertVisible: '(?s)^All 101 items in the album are backed up to Ente, delete device copies to free space without losing them\.$'
+- tapOn: '(?i)^Free up (?:[0-9].*)$'
+- assertVisible: '(?s).*101 backed-up files will be permanently deleted from this device\..*'
+- tapOn: '^Yes, delete$'
+- extendedWaitUntil:
+    visible: '^(?:Allow|Delete|Move to trash)$'
+    timeout: 20000
+- tapOn: '^(?:Allow|Delete|Move to trash)$'
+- extendedWaitUntil:
+    visible: '^You have successfully freed up .+!$'
+    timeout: 120000
+- assertVisible: '^Success$'
+- tapOn: '^OK$'
+- assertNotVisible: '(?i)^Loading(?:\.{3}|…)?$'

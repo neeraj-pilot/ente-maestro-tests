@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: Android opens and renders a HEIC image
+tags: [photos, android, expanded, viewer]
+---
+- assertVisible: ${DEVICE_ALBUM}
+- tapOn:
+    point: ${MEDIA_TILE}
+- extendedWaitUntil:
+    visible: '^More$'
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: heic-render
+- runFlow: ../../subflows/viewer-info.yaml
+- assertVisible: ${HEIC_FIXTURE_FILE}
