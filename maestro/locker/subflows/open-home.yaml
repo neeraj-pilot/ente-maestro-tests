@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+---
+- launchApp:
+    permissions: {}
+- runFlow:
+    when:
+      visible: "What's new"
+    commands:
+      - tapOn: Continue
+- extendedWaitUntil:
+    visible: Open navigation menu
+    timeout: 30000

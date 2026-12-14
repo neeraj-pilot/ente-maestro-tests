@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: Upload and read both pages of a PDF in Locker
+tags: [locker, android, online, files]
+---
+- runFlow: ../../subflows/open-home.yaml
+- tapOn: "Add item|Save to Locker"
+- tapOn: "File\nUpload important files."
+- extendedWaitUntil:
+    visible: "Locker QA document[.]pdf"
+    timeout: 15000
+- tapOn: "Locker QA document[.]pdf"
+- assertVisible: Upload items
+- tapOn: Save
+- extendedWaitUntil:
+    visible: "Locker QA document[.]pdf"
+    timeout: 30000
+- tapOn: "Locker QA document[.]pdf"
+- extendedWaitUntil:
+    visible: Page 1 of 2
+    timeout: 25000
+- swipe:
+    start: 48%,78%
+    end: 48%,31%
+    duration: 550
+- extendedWaitUntil:
+    visible: Page 2 of 2
+    timeout: 15000
+- back

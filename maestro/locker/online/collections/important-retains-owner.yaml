@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: Locker keeps an item in its owning collection after removing Important
+tags: [locker, android, online, collections]
+---
+# Prepare the fixture in its owning collection and Important. Remove only its Important membership before running.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: Search your documents
+    timeout: 20000
+- tapOn:
+    point: 80,112
+- extendedWaitUntil:
+    visible: Collections
+    timeout: 10000
+- tapOn: Collections
+- tapOn: "(?s)maestro-owned.*"
+- assertVisible: maestro-important-item

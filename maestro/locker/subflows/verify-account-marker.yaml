@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible: ${QA_MARKER_TITLE}
+    timeout: 60000
+- tapOn: ${QA_MARKER_TITLE}
+- assertVisible: ${QA_MARKER_BODY}
+- back
+- assertVisible: Open navigation menu

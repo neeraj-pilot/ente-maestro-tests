@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+---
+- assertTrue: ${ONLINE_ENDPOINT === 'http://127.0.0.1:8080'}
+- launchApp:
+    clearState: true
+    permissions: {}
+- extendedWaitUntil:
+    visible: Login to existing account
+    timeout: 90000
+- runFlow: set-account-endpoint.yaml

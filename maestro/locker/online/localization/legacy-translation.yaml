@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: German Legacy screen describes inheritance kits
+tags: [locker, android, online, localization]
+---
+# Approve Android authentication on the test device when prompted.
+- runFlow: ../../subflows/open-language-picker.yaml
+- runFlow:
+    file: ../../subflows/select-language.yaml
+    env:
+      LANGUAGE: Deutsch
+- assertVisible: Sprache auswählen
+- back
+- back
+- tapOn: Digitales Erbe
+- extendedWaitUntil:
+    visible: Erbe-Kit erstellen
+    timeout: 60000
+- assertNotVisible: ".*[Vv]eraltet.*"
+- back
+- scrollUntilVisible:
+    element: Allgemein
+    direction: DOWN
+- tapOn: Allgemein
+- tapOn: Sprache auswählen
+- runFlow: ../../subflows/restore-english.yaml

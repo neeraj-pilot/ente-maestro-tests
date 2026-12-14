@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: Locker search filters items and collections
+tags: [locker, android, online, search]
+---
+# Use a signed-in Android QA account in English. See fixtures/requirements.yaml for the search and collection fixtures.
+- launchApp
+- extendedWaitUntil:
+    visible: "Save to Locker|Add item"
+    timeout: 30000
+- tapOn: Search your documents
+- inputText: maestro-rc13
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Items\nItems"
+    timeout: 10000
+- assertVisible: "Collections\nCollections"
+- assertVisible: maestro-rc13-item-a
+- assertVisible: "maestro-rc13-collection-a\n1 item"
+- tapOn: "Items\nItems"
+- assertVisible: maestro-rc13-item-a
+- assertVisible: maestro-rc13-item-b
+- assertNotVisible: "maestro-rc13-collection-a\n1 item"
+- tapOn: "Collections\nCollections"
+- assertVisible: "maestro-rc13-collection-a\n1 item"
+- assertVisible: "maestro-rc13-collection-b\n1 item"
+- assertNotVisible: maestro-rc13-item-a

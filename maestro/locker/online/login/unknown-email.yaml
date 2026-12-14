@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: Reject login for an unregistered email
+tags: [locker, android, online, login]
+---
+- runFlow: ../../subflows/configure-account-endpoint.yaml
+- runFlow:
+    file: ../../subflows/submit-login-email.yaml
+    env:
+      ACCOUNT_EMAIL: ${QA_UNKNOWN_EMAIL}
+- extendedWaitUntil:
+    visible: "Email not registered[.]"
+    timeout: 30000
+- assertNotVisible: ".*Enter the password for.*"

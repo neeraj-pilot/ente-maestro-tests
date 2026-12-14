@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Locker shows the singular count for a one-item collection
+tags: [locker, android, online, collections]
+---
+# Use a signed-in Android QA account in English. See fixtures/requirements.yaml for the search and collection fixtures.
+- launchApp
+- extendedWaitUntil:
+    visible: "Save to Locker|Add item"
+    timeout: 30000
+- tapOn:
+    point: 9%,8%
+    retryTapIfNoChange: true
+- tapOn: Collections
+- assertVisible: "maestro-rc13-single\n1 item"
+- assertNotVisible: "maestro-rc13-single\n1 items"
+- tapOn: "maestro-rc13-single\n1 item"
+- assertVisible: maestro-rc13-item-a

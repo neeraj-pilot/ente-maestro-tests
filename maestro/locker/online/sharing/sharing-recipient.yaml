@@ -1,0 +1,71 @@
+appId: ${APP_ID}
+name: Shared Note decrypts for a second account with viewer permissions
+tags: [locker, android, online, sharing]
+---
+# Seed separate owner and recipient accounts on local Museum. Supply SHARE_EMAIL and SHARE_PASSWORD.
+- runFlow:
+    file: ../../subflows/login-fixture-account.yaml
+    env:
+      LOCKER_HOME_ACTION: "Save to Locker"
+- tapOn:
+    point: 9%,8%
+    retryTapIfNoChange: true
+- tapOn: Collections
+- tapOn:
+    point: 93%,16%
+- inputText: General shared shelf
+- hideKeyboard
+- tapOn: Create collection
+- extendedWaitUntil:
+    visible: "General shared shelf\n0 items"
+    timeout: 30000
+- launchApp
+- tapOn: Save to Locker
+- tapOn: "Note\nWrite down thoughts and instructions."
+- inputText: General shared note
+- hideKeyboard
+- tapOn: "General shared shelf\nGeneral shared shelf"
+- tapOn: Save
+- extendedWaitUntil:
+    visible: "(?s)General shared note(?:\\n.*)?"
+    timeout: 30000
+- tapOn:
+    point: 9%,8%
+    retryTapIfNoChange: true
+- tapOn: Collections
+- tapOn: "General shared shelf\n1 items?"
+- tapOn:
+    point: 79%,16%
+- tapOn: Add email
+- tapOn:
+    point: 50%,84%
+- inputText: ${SHARE_EMAIL}
+- hideKeyboard
+- tapOn: Share
+- extendedWaitUntil:
+    visible: "(?s).*${SHARE_EMAIL}.*"
+    timeout: 30000
+# A fresh app login redownloads/decrypts the shared metadata as the recipient.
+- runFlow:
+    file: ../../subflows/login-fixture-account.yaml
+    env:
+      LOCKER_HOME_ACTION: "Save to Locker|Add item"
+      USER_EMAIL: ${SHARE_EMAIL}
+      USER_PASSWORD: ${SHARE_PASSWORD}
+- extendedWaitUntil:
+    visible: "(?s)General shared note(?:\\n.*)?"
+    timeout: 30000
+- tapOn: "(?s)General shared note(?:\\n.*)?"
+- assertVisible: "(?s)General shared note(?:\\n.*)?"
+- assertNotVisible: Edit
+- back
+- tapOn:
+    point: 9%,8%
+    retryTapIfNoChange: true
+- tapOn: Collections
+- tapOn: "(?s)General shared shelf\n1 items?.*"
+- longPressOn: "(?s)General shared note(?:\\n.*)?"
+- assertVisible: Download
+- assertNotVisible: Edit
+- assertNotVisible: Delete
+- assertNotVisible: Add to

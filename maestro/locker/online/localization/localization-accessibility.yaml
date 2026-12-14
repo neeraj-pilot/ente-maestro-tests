@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Named home menu and selected language in the accessibility tree
+tags: [locker, android, online, localization]
+---
+- runFlow: ../../subflows/open-language-picker.yaml
+- assertVisible:
+    text: English
+    selected: true
+- runFlow:
+    file: ../../subflows/select-language.yaml
+    env:
+      LANGUAGE: Svenska
+- assertVisible: Välj språk
+- assertVisible:
+    text: Svenska
+    selected: true
+- runFlow: ../../subflows/restore-english.yaml

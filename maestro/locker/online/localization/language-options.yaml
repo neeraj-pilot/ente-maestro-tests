@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+name: Locker offers Indonesian, Swedish, and Simplified Chinese
+tags: [locker, android, online, localization]
+---
+# Use a signed-in Android QA account in English. See fixtures/requirements.yaml for the search and collection fixtures.
+- launchApp
+- extendedWaitUntil:
+    visible: "Save to Locker|Add item"
+    timeout: 30000
+- tapOn:
+    point: 9%,8%
+    retryTapIfNoChange: true
+- tapOn: General
+- tapOn: Select Language
+- scrollUntilVisible:
+    element: "Bahasa Indonesia.*"
+- assertVisible: "Bahasa Indonesia.*"
+- scrollUntilVisible:
+    element: "Svenska.*"
+- assertVisible: "Svenska.*"
+- scrollUntilVisible:
+    element: "中文 \\(中国\\)|中文 \\(简体\\)"
+- assertVisible: "中文 \\(中国\\)|中文 \\(简体\\)"
+- back

@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: Scanner can open and cancel without losing the session
+tags: [locker, android, online, scanner]
+---
+# Use the seeded Museum owner account and an Android camera that supports the scanner.
+- runFlow:
+    file: ../../subflows/login-fixture-account.yaml
+    env:
+      LOCKER_HOME_ACTION: "Save to Locker"
+- tapOn: Save to Locker
+- tapOn: "Document\nScan important docs."
+- runFlow:
+    when:
+      visible: While using the app
+    commands:
+      - tapOn: While using the app
+- extendedWaitUntil:
+    visible: Close
+    timeout: 30000
+- assertVisible: Capture
+- tapOn: Close
+- extendedWaitUntil:
+    visible: Save to Locker
+    timeout: 30000
+- assertVisible: "Note\nWrite down thoughts and instructions."
+- back
+- assertVisible: Save to Locker

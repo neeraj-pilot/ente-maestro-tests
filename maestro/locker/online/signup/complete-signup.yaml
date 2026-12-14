@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: Create a Locker account, complete recovery key setup, and save a note
+tags: [locker, android, online, signup]
+---
+- runFlow: ../../subflows/request-signup-code.yaml
+- runFlow: ../../subflows/complete-signup.yaml
+- runFlow: ../../subflows/save-account-marker.yaml
+- runFlow: ../../subflows/verify-account-marker.yaml

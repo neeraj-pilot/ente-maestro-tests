@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+---
+# Run in the signed-in disposable test session.
+- stopApp
+- launchApp
+- tapOn: Add item
+- tapOn: "File\\nUpload important files."
+- tapOn: maestro-restore-item
+- assertVisible: Upload items
+- tapOn: Save
+- extendedWaitUntil:
+    visible: maestro-restore-item
+    timeout: 60000
+- longPressOn: maestro-restore-item
+- tapOn: Delete
+- tapOn: Delete 1 item
+- extendedWaitUntil:
+    notVisible: maestro-restore-item
+    timeout: 30000

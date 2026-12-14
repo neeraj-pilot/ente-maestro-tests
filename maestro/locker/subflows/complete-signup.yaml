@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible: ".*We have sent a code to.*"
+    timeout: 15000
+- inputText: ${QA_OTP}
+- extendedWaitUntil:
+    visible: ".*If you forget your password.*"
+    timeout: 90000
+- tapOn: Continue
+- runFlow: wait-for-account-home.yaml
+- assertVisible: Save to Locker

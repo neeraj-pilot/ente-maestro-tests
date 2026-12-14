@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: Reject an incorrect signup code and accept a correct retry
+tags: [locker, android, online, signup]
+---
+- runFlow: ../../subflows/request-signup-code.yaml
+- inputText: ${QA_INCORRECT_OTP}
+- extendedWaitUntil:
+    visible: Incorrect code
+    timeout: 30000
+- assertVisible: "Sorry, the code you've entered is incorrect"
+- back
+- tapOn: ${QA_INCORRECT_OTP}
+- eraseText: 6
+- runFlow: ../../subflows/complete-signup.yaml
