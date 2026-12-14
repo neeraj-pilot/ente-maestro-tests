@@ -1,0 +1,48 @@
+appId: ${APP_ID}
+name: App-lock countdown expires while Photos is in the background
+tags: [photos, android, app-lock, disposable-fixture]
+---
+- runFlow:
+    when:
+      true: ${COUNTDOWN_STAGE == "background"}
+    commands:
+      - runFlow:
+          when:
+            true: ${COUNTDOWN_TRIGGER == "pin"}
+          commands:
+            - assertVisible: ${UNLOCK_CHALLENGE}
+            - repeat:
+                times: 5
+                while:
+                  visible: ${UNLOCK_CHALLENGE}
+                commands:
+                  - runFlow:
+                      file: ../../subflows/enter-pin.yaml
+                      env:
+                        PIN: ${WRONG_PIN}
+      - assertVisible: ${LOCKOUT_MESSAGE}
+      - pressKey: Home
+      - extendedWaitUntil:
+          visible: ${LAUNCHER_CONTROL}
+          timeout: 5000
+- runFlow:
+    when:
+      true: ${COUNTDOWN_STAGE == "resume"}
+    commands:
+      - assertVisible: ${LAUNCHER_CONTROL}
+      - launchApp:
+          stopApp: false
+      - runFlow:
+          when:
+            visible: '^Tap to unlock$'
+          commands:
+            - tapOn: '^Tap to unlock$'
+      - extendedWaitUntil:
+          visible: ${UNLOCK_CHALLENGE}
+          timeout: 5000
+      - assertNotVisible: ${LOCKOUT_MESSAGE}
+      - runFlow:
+          file: ../../subflows/enter-pin.yaml
+          env:
+            PIN: ${TEST_PIN}
+      - assertVisible: ${UNLOCKED_SCREEN}

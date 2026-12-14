@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: Subscription help covers plans, billing, and discounts
+tags: [photos, android, subscriptions]
+---
+- assertVisible: '^Choose your plan$'
+- scrollUntilVisible:
+    element: '(?s)^Subscription help\s+Plans, billing, discounts$'
+    direction: DOWN
+- tapOn: '(?s)^Subscription help\s+Plans, billing, discounts$'
+- assertVisible: '^Help with plans and billing$'
+- assertVisible:
+    text: '(?s)^Change or cancel plan\s+Upgrades, downgrades, renewals$'
+    enabled: true
+- assertVisible:
+    text: '(?s)^Payments and refunds\s+Failed charges and refunds$'
+    enabled: true
+- assertVisible:
+    text: '(?s)^Student discount\s+Who qualifies, how to apply$'
+    enabled: true

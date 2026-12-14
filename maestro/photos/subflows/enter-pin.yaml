@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+- evalScript: ${output.appLockPin = String(PIN)}
+- tapOn:
+    text: '(?s)^${output.appLockPin.charAt(0)}(?:\s+[A-Z]+)?$'
+- tapOn:
+    text: '(?s)^${output.appLockPin.charAt(1)}(?:\s+[A-Z]+)?$'
+- tapOn:
+    text: '(?s)^${output.appLockPin.charAt(2)}(?:\s+[A-Z]+)?$'
+- tapOn:
+    text: '(?s)^${output.appLockPin.charAt(3)}(?:\s+[A-Z]+)?$'
