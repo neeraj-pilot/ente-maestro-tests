@@ -2,7 +2,10 @@ appId: ${APP_ID}
 name: Locker Legacy kit lifecycle
 tags: [locker, android, online]
 ---
-- runFlow: subflows/login-local-account.yaml
+- runFlow:
+    file: ../subflows/login-fixture-account.yaml
+    env:
+      LOCKER_HOME_ACTION: Save to Locker
 - tapOn: Open navigation menu
 - tapOn: Legacy
 - extendedWaitUntil:
@@ -34,7 +37,11 @@ tags: [locker, android, online]
 - tapOn: Continue
 - assertVisible: Congratulations!
 - tapOn: Save to Locker
-- tapOn: Open navigation menu
+- runFlow:
+    when:
+      notVisible: "^Trash$"
+    commands:
+      - tapOn: Open navigation menu
 - tapOn: Legacy
 - assertVisible: Legacy kits
 - tapOn: "(?s)Avery · Blake · Casey.*"
