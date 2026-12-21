@@ -34,5 +34,9 @@ tags: [locker, android, online]
 - tapOn: Discard
 - assertVisible: Save to Locker
 - launchApp
-- assertVisible: Setup your Legacy
-- assertVisible: Save to Locker
+- extendedWaitUntil:
+    visible: Save to Locker
+    timeout: 30000
+- assertNotVisible: A draft note for testing
+- assertNotVisible: Passport binder
+- assertNotVisible: Test credential

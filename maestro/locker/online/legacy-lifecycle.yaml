@@ -3,8 +3,12 @@ name: Locker Legacy kit lifecycle
 tags: [locker, android, online]
 ---
 - runFlow: subflows/login-local-account.yaml
-- assertVisible: Setup your Legacy
-- tapOn: Setup your Legacy
+- tapOn: Open navigation menu
+- tapOn: Legacy
+- extendedWaitUntil:
+    visible: Create legacy kit
+    timeout: 30000
+- tapOn: Create legacy kit
 - assertVisible: Help loved ones access important information, in your absence.
 - tapOn: Continue
 - assertVisible: Setup your Legacy
@@ -30,8 +34,7 @@ tags: [locker, android, online]
 - tapOn: Continue
 - assertVisible: Congratulations!
 - tapOn: Save to Locker
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - tapOn: Legacy
 - assertVisible: Legacy kits
 - tapOn: "(?s)Avery · Blake · Casey.*"
