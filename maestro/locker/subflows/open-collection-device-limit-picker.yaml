@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+- runFlow: open-locker-collections.yaml
+- tapOn: '(?s)^${COLLECTION}(?:\n.*)?$'
+- runFlow: open-locker-collection-share.yaml
+- tapOn: '^(?:Manage link|Link settings)$'
+- extendedWaitUntil:
+    visible: '(?s)^Device limit.*'
+    timeout: 15000
+- tapOn: '(?s)^Device limit.*'
+- assertVisible: '^No limit$'

@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+name: Locker finds items by saved details outside their titles
+tags: [locker, android, online, search, locker-release-regression]
+---
+# See fixtures/locker-release-regressions.md for the four saved items.
+- runFlow: ../../subflows/open-home.yaml
+- runFlow:
+    file: ../../subflows/assert-search-result.yaml
+    env:
+      QUERY: quartzbeacon
+      RESULT: QA Field Notes
+- runFlow:
+    file: ../../subflows/assert-search-result.yaml
+    env:
+      QUERY: amberledger
+      RESULT: QA Library Login
+- runFlow:
+    file: ../../subflows/assert-search-result.yaml
+    env:
+      QUERY: cedarshelf
+      RESULT: QA Spare Keys
+- tapOn: Search your documents
+- inputText: coraldispatch
+- hideKeyboard
+- extendedWaitUntil:
+    visible: '(?s)^QA Help Desk(?:\n.*)?$'
+    timeout: 15000
+- assertNotVisible: 'No matches found!?'
+- tapOn: '(?s)^QA Help Desk(?:\n.*)?$'
+- assertVisible: '(?i)^Emergency contact$'
+- assertVisible: 'coraldispatch@example\.org'

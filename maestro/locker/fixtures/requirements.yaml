@@ -56,3 +56,56 @@ localization:
   setup: Begin on signed-in Home unless the flow specifies another starting screen.
   share_link_collection_input: QA_COLLECTION
   app_lock: Use a French QA device with system app lock enabled for the French security prompt check.
+
+
+app_lock:
+  setup: Use a disposable Android QA device with a screen PIN. Begin on signed-in Locker Home with a fresh attempt count.
+  failed_attempts:
+    test: online/security/app-lock-failed-attempts.yaml
+    pin:
+      inputs: [QA_LOCK_MODE, QA_SYSTEM_PIN]
+      setup: Set QA_LOCK_MODE to pin and start with Locker app lock disabled.
+    password:
+      inputs: [QA_LOCK_MODE, QA_WRONG_LOCK_PASSWORD]
+      setup: Set QA_LOCK_MODE to password. Configure a disposable Locker app-lock password and supply a different password for the test.
+  countdown_after_resume:
+    inputs: [QA_SYSTEM_PIN]
+    test: online/security/app-lock-countdown-after-resume.yaml
+    setup: Start with Locker app lock disabled.
+
+catalan:
+  test: online/localization/catalan-language.yaml
+  setup: Begin on signed-in Home with English selected. The test restores English.
+
+document_text_copy:
+  inputs: [QA_IMAGE_WORD_POINT, QA_PDF_WORD_POINT]
+  media:
+    - fixtures/media/Locker OCR image.png
+    - fixtures/media/Locker OCR document.pdf
+  test: online/files/copy-selected-document-text.yaml
+  setup: Import both fixtures and leave them visible on signed-in Home. Keep the fixture object store reachable and Android online for OCR model setup. Supply the target word coordinates as screen percentages at default zoom.
+  example_coordinates:
+    screen: 720 x 1600
+    image: "50%,49%"
+    pdf: "50%,30%"
+
+saved_item_details:
+  test: online/search/search-saved-item-details.yaml
+  setup: Sign in and sync the four synthetic items. Each search term must appear only in the saved detail, outside all item titles.
+  items:
+    - {type: Note, title: QA Field Notes, field: Body, value: quartzbeacon}
+    - {type: Secret, title: QA Library Login, field: Username, value: amberledger}
+    - {type: Thing, title: QA Spare Keys, field: Location, value: cedarshelf}
+    - {type: Emergency contact, title: QA Help Desk, field: Contact details, value: coraldispatch@example.org}
+  emergency_contact: Use an existing synthetic Emergency contact or seed the legacy emergency-contact item with the specified name and contact details in the disposable account.
+
+public_link_device_limits:
+  inputs: [ONLINE_ENDPOINT, QA_PAID_EMAIL, QA_PAID_PASSWORD, QA_FREE_LINK_COLLECTION, QA_PAID_LINK_COLLECTION]
+  test: online/sharing/public-link-device-limits-by-plan.yaml
+  setup: Sign in to the free QA account. Use an active paid entitlement for the second account. Each owner needs a collection with an active public link and a starting limit of five devices.
+
+collection_reshare:
+  inputs: [APP_ID, QA_OWNER_DEVICE, QA_RECIPIENT_DEVICE, QA_RESHARE_COLLECTION, QA_RESHARE_ITEM, SHARE_EMAIL]
+  runner: scripts/locker/test-collection-reshare.sh
+  test: online/sharing/reshared-collection-retains-items.yaml
+  setup: Sign both Android devices into the same QA backend using separate owner and recipient accounts. Create a collection with one note and share it with the recipient. Leave the recipient on Locker Home.

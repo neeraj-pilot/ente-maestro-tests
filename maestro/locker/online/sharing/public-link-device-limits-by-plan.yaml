@@ -1,0 +1,42 @@
+appId: ${APP_ID}
+name: Public-link device limits explain and enforce the free and paid options
+tags: [locker, android, online, sharing, locker-release-regression]
+---
+- runFlow:
+    file: ../../subflows/open-collection-device-limit-picker.yaml
+    env:
+      COLLECTION: ${QA_FREE_LINK_COLLECTION}
+- assertVisible: '(?s).*Allow more devices with a paid Ente Photos plan\..*'
+- tapOn:
+    text: '^25$'
+    waitToSettleTimeoutMs: 250
+- assertVisible: 'Needs a paid Ente Photos plan'
+- tapOn:
+    text: '^No limit$'
+    waitToSettleTimeoutMs: 250
+- assertVisible: 'Needs a paid Ente Photos plan'
+- pressKey: Back
+- assertVisible: '(?s)^Device limit\D*5\b.*'
+- tapOn: '(?s)^Device limit.*'
+- tapOn: '^10$'
+- pressKey: Back
+- assertVisible: '(?s)^Device limit\D*10\b.*'
+
+- runFlow:
+    file: ../../subflows/login-fixture-account.yaml
+    env:
+      USER_EMAIL: ${QA_PAID_EMAIL}
+      USER_PASSWORD: ${QA_PAID_PASSWORD}
+      LOCKER_HOME_ACTION: 'Save to Locker|Add item'
+- runFlow:
+    file: ../../subflows/open-collection-device-limit-picker.yaml
+    env:
+      COLLECTION: ${QA_PAID_LINK_COLLECTION}
+- assertNotVisible: '(?s).*Allow more devices with a paid Ente Photos plan\..*'
+- tapOn: '^25$'
+- pressKey: Back
+- assertVisible: '(?s)^Device limit\D*25\b.*'
+- tapOn: '(?s)^Device limit.*'
+- tapOn: '^No limit$'
+- pressKey: Back
+- assertVisible: '(?s)^Device limit\D*No limit.*'

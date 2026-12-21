@@ -1,0 +1,5 @@
+appId: ${APP_ID}
+---
+- runFlow: open-home.yaml
+- tapOn: Open navigation menu
+- tapOn: Collections

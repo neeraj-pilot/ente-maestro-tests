@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+name: Locker copies long-pressed words from an image and a PDF to the Android clipboard
+tags: [locker, android, online, files, locker-release-regression]
+---
+# Import the supplied synthetic media into the signed-in fixture account first.
+- runFlow: ../../subflows/open-home.yaml
+- tapOn: '(?s)^Locker OCR image\.png(?:\n.*)?$'
+- extendedWaitUntil:
+    visible: More
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/copy-document-word.yaml
+    env:
+      WORD_POINT: ${QA_IMAGE_WORD_POINT}
+      EXPECTED_WORD: ORCHID
+- tapOn: '(?s)^Locker OCR document\.pdf(?:\n.*)?$'
+- extendedWaitUntil:
+    visible: 'Page 1 of 1'
+    timeout: 25000
+- runFlow:
+    file: ../../subflows/copy-document-word.yaml
+    env:
+      WORD_POINT: ${QA_PDF_WORD_POINT}
+      EXPECTED_WORD: QUARTZ

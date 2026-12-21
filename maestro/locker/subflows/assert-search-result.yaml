@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+- tapOn: Search your documents
+- inputText: ${QUERY}
+- hideKeyboard
+- extendedWaitUntil:
+    visible: '(?s)^${RESULT}(?:\n.*)?$'
+    timeout: 15000
+- assertNotVisible: 'No matches found!?'
+- pressKey: Back
+- assertVisible: Search your documents

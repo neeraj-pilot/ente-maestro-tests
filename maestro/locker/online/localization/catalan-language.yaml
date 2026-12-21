@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: Locker switches to Catalan and translates the navigation
+tags: [locker, android, online, localization, locker-release-regression]
+---
+- runFlow: ../../subflows/open-language-picker.yaml
+- scrollUntilVisible:
+    element:
+      text: '^Català(?: \(ca\))?$'
+    direction: DOWN
+- tapOn: '^Català(?: \(ca\))?$'
+- assertVisible: "Selecciona l'idioma"
+- back
+- back
+- assertVisible: 'Col·leccions'
+- scrollUntilVisible:
+    element: General
+    direction: DOWN
+- tapOn: General
+- tapOn: "Selecciona l'idioma"
+- runFlow: ../../subflows/restore-english.yaml

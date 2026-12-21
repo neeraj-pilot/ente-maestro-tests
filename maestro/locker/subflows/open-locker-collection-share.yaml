@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+---
+# Match the toolbar tooltip where available. The existing suite uses the toolbar
+# coordinate when the build has no accessibility node for the share action.
+- runFlow:
+    when:
+      visible: '^Share collection$'
+    commands:
+      - tapOn: '^Share collection$'
+- runFlow:
+    when:
+      notVisible: '^Add email$'
+    commands:
+      - tapOn:
+          point: '79%,16%'
+- assertVisible: Share collection
+- assertVisible: Add email

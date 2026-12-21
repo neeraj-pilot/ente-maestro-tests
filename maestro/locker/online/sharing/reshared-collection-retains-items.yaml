@@ -1,0 +1,95 @@
+appId: ${APP_ID}
+name: Locker recipient can view a collection item again after access is restored
+tags: [locker, android, online, sharing, locker-release-regression]
+---
+# Run through scripts/locker/test-collection-reshare.sh to preserve recipient state.
+- assertTrue:
+    condition: ${["initial", "remove", "revoked", "reshare", "restored"].includes(RESHARE_STEP)}
+    label: Recognized collection sharing step
+- runFlow:
+    when:
+      true: ${RESHARE_STEP === "remove" || RESHARE_STEP === "reshare"}
+    commands:
+      - runFlow: ../../subflows/open-locker-collections.yaml
+- runFlow:
+    when:
+      true: ${["initial", "revoked", "restored"].includes(RESHARE_STEP)}
+    commands:
+      - launchApp:
+          stopApp: false
+      - runFlow:
+          when:
+            visible: Open navigation menu
+          commands:
+            - tapOn: Open navigation menu
+            - tapOn: Collections
+      - assertVisible: '^Collections$'
+- runFlow:
+    when:
+      true: ${RESHARE_STEP === "initial" || RESHARE_STEP === "restored"}
+    commands:
+      - extendedWaitUntil:
+          visible: '(?s)^${QA_RESHARE_COLLECTION}\n1 items?\b.*'
+          timeout: 45000
+      - tapOn: '(?s)^${QA_RESHARE_COLLECTION}\n1 items?\b.*'
+      - extendedWaitUntil:
+          visible: '(?s)^${QA_RESHARE_ITEM}(?:\n.*)?$'
+          timeout: 15000
+      - assertNotVisible: There are no items in this collection
+- runFlow:
+    when:
+      true: ${RESHARE_STEP === "initial"}
+    commands:
+      - pressKey: Back
+      - assertVisible: '^Collections$'
+      - pressKey: Home
+- runFlow:
+    when:
+      true: ${RESHARE_STEP === "revoked"}
+    commands:
+      - extendedWaitUntil:
+          notVisible: '(?s)^${QA_RESHARE_COLLECTION}(?:\n.*)?$'
+          timeout: 45000
+      - pressKey: Home
+- runFlow:
+    when:
+      true: ${RESHARE_STEP === "remove" || RESHARE_STEP === "reshare"}
+    commands:
+      - tapOn: '(?s)^${QA_RESHARE_COLLECTION}\n1 items?\b.*'
+      - runFlow: ../../subflows/open-locker-collection-share.yaml
+- runFlow:
+    when:
+      true: ${RESHARE_STEP === "remove"}
+    commands:
+      - assertVisible: '(?s).*\Q${SHARE_EMAIL}\E.*'
+      # Android exposes the email and trailing menu as one accessibility node.
+      - tapOn:
+          text: '(?s).*\Q${SHARE_EMAIL}\E.*'
+          point: '88%,50%'
+      - runFlow:
+          when:
+            notVisible: Remove access
+          commands:
+            - tapOn:
+                text: '(?s).*\Q${SHARE_EMAIL}\E.*'
+                point: '94%,50%'
+      - tapOn: Remove access
+      - tapOn: 'Yes, remove'
+      - extendedWaitUntil:
+          notVisible: '(?s).*\Q${SHARE_EMAIL}\E.*'
+          timeout: 30000
+- runFlow:
+    when:
+      true: ${RESHARE_STEP === "reshare"}
+    commands:
+      - assertNotVisible: '(?s).*\Q${SHARE_EMAIL}\E.*'
+      - tapOn: Add email
+      - assertVisible: Add new email
+      - tapOn:
+          point: '50%,84%'
+      - inputText: ${SHARE_EMAIL}
+      - hideKeyboard
+      - tapOn: '^Share$'
+      - extendedWaitUntil:
+          visible: '(?s).*\Q${SHARE_EMAIL}\E.*'
+          timeout: 30000
