@@ -10,6 +10,7 @@ on:
             - "scripts/apk.sh"
             - "scripts/install-maestro.sh"
             - "scripts/run-maestro.sh"
+            - "scripts/locker/onboarding.sh"
             - "scripts/locker/online.sh"
     pull_request:
         paths: *test_paths
@@ -92,7 +93,7 @@ jobs:
                       adb reverse tcp:3200 tcp:3200 &&
                       adb shell 'mkdir -p /sdcard/Download; echo Ente Locker Maestro document fixture > "/sdcard/Download/Maestro Locker Document.txt"' &&
                       adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d 'file:///sdcard/Download/Maestro%20Locker%20Document.txt' &&
-                      scripts/run-maestro.sh artifacts/maestro/locker/results/onboarding.xml artifacts/maestro/locker/debug/onboarding maestro/locker/onboarding/onboarding.yaml &&
+                      scripts/locker/onboarding.sh artifacts/maestro/locker &&
                       scripts/locker/online.sh artifacts/maestro/locker
 
             - name: Stop local Museum
