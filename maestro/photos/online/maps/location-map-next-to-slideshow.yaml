@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: A location shows Map next to Slideshow and opens its photos on the map
+tags: [photos, android, locations]
+---
+- assertVisible: ${LOCATION_RESULT}
+- tapOn: ${LOCATION_RESULT}
+- assertVisible: '^Slideshow$'
+- assertVisible:
+    text: '^Map$'
+    rightOf:
+      text: '^Slideshow$'
+- tapOn: '^Map$'
+- extendedWaitUntil:
+    visible: '^Zoom in$'
+    timeout: 30000
+- assertVisible: ${MAP_PLACE_MARKER}
+- assertVisible: ${MAP_PHOTO_COUNT}

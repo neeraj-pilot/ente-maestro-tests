@@ -66,3 +66,28 @@ flows:
   online/backup/video-backup-low-storage-error.yaml:
     setup: "Open a device album with the 101 MiB synthetic video and turn automatic backup off. Apply disposable device storage pressure before starting the flow."
     additional_verification: "Use disposable storage pressure and confirm that the uploader log records a no-space error for the named fixture while the UI surfaces the error."
+
+  online/backup/restore-full-photo-access.yaml:
+    setup: "On a disposable Android device, sign in and enable backup. Start on Home with a pending synthetic photo and the full-access banner visible after media-location access was denied."
+    additional_verification: "Confirm Android granted access and the pending photo reached the test backend. The completion caption can disappear before Maestro sees it."
+  online/backup/home-progress-and-latest-photo.yaml:
+    setup: "Start a two-photo backup on Home with distinct synthetic images and no other queued media. Delay the second upload so the first progress state is visible."
+    additional_verification: "Check the first and latest app-bar screenshots against the two fixture photos in upload order."
+  online/guest-view/backward-drag-order.yaml:
+    setup: "Set a device PIN and open the owned Maestro Guest Order album. Use nine distinct photos in a three-column grid in one date group. Set GUEST_ANCHOR_POINT to the first photo and align the drag from row three column three to row two column one."
+    fixture_selectors: [GUEST_ANCHOR_POINT]
+    additional_verification: "Compare guest-0 through guest-6 with fixture positions 1, 9, 8, 7, 6, 5, 4."
+  online/login/change-password-after-sign-in.yaml:
+    setup: "Sign in with an existing disposable account, skip optional backup onboarding, and stop on Home. Use a device without a screen lock or Photos app lock. Set OPEN_SETTINGS_POINT to the Settings button."
+    fixture_selectors: [OPEN_SETTINGS_POINT]
+  offline/onboarding/existing-gallery-and-welcome.yaml:
+    setup: "Set DISPOSABLE_DEVICE=yes. Stage one synthetic local photo and run subflows/prepare-existing-gallery.yaml on a Photos installation that supports account-free Gallery mode. Upgrade the same flavor while retaining app data. The test clears app data after checking the upgraded gallery."
+    fixture_selectors: [LEGACY_PHOTO_DATE, LEGACY_PHOTO_POINT, LEGACY_VIEWER_MARKER]
+  online/maps/location-map-next-to-slideshow.yaml:
+    setup: "Open a location search result list for a synthetic geotagged photo. Supply the result, the expected map place, and a nonzero photo count."
+    fixture_selectors: [LOCATION_RESULT, MAP_PLACE_MARKER, MAP_PHOTO_COUNT]
+  online/memories/share-option-layout.yaml:
+    setup: "Open Share memory for an owned memory with private-link sharing available. Start with the share sheet visible."
+  online/memories/share-selects-all-by-default.yaml:
+    setup: "Start on Home with a six-photo memory. Set MEMORY_CARD to its title and FIRST_PHOTO_MARKER to a label unique to the first photo. The flow opens sharing and checks the selection, clearing it and selecting all again."
+    fixture_selectors: [MEMORY_CARD, FIRST_PHOTO_MARKER]

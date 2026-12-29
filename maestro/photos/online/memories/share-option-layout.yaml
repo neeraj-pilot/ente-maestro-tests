@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: Share memory puts the private link above Originals and Video
+tags: [photos, android, memories, sharing]
+---
+- assertVisible: '^Share memory$'
+- assertVisible:
+    text: '^Share private link$'
+    enabled: true
+- assertVisible:
+    text: '^Originals$'
+    below:
+      text: '^Share private link$'
+- assertVisible:
+    text: '^Video$'
+    below:
+      text: '^Share private link$'
+    rightOf:
+      text: '^Originals$'

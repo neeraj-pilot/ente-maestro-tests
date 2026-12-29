@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+name: Existing Gallery mode still opens and new installs have no account-free welcome option
+tags: [photos, android, onboarding, disposable-device]
+---
+- assertTrue:
+    condition: ${typeof DISPOSABLE_DEVICE !== 'undefined' && DISPOSABLE_DEVICE === 'yes'}
+    label: Confirm this test is running on a disposable Android device
+- launchApp:
+    clearState: false
+    permissions:
+      all: allow
+- extendedWaitUntil:
+    visible: ${LEGACY_PHOTO_DATE}
+    timeout: 30000
+- tapOn:
+    point: ${LEGACY_PHOTO_POINT}
+- assertVisible: ${LEGACY_VIEWER_MARKER}
+- back
+- assertVisible: ${LEGACY_PHOTO_DATE}
+- launchApp:
+    clearState: true
+- assertVisible: '^Create my account$'
+- assertVisible: '^Log in$'
+- assertNotVisible: '(?i)^Continue without an account$'

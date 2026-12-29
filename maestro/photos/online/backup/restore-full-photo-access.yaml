@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: Android backup explains missing photo access and resumes after granting it
+tags: [photos, android, backup]
+---
+- extendedWaitUntil:
+    visible: '(?s)^Allow full photo access(?:\s+.*)?$'
+    timeout: 30000
+- assertVisible: '(?s).*Backup is paused\. Choose “Allow all” under Photos and videos permissions to resume\..*'
+- tapOn: '(?s)^Allow full photo access(?:\s+.*)?$'
+- tapOn: '^Permissions$'
+- tapOn: '^Photos and videos$'
+- tapOn: '^(?:Allow all|Always allow all|Allow all photos and videos)$'
+- back
+- back
+- back
+- extendedWaitUntil:
+    visible: '(?s)^All memories preserved(?:\s+100%)?$'
+    timeout: 120000
+- assertNotVisible: '(?s)^Allow full photo access(?:\s+.*)?$'
