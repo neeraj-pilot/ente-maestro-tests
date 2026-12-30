@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: "Photos verify consent persistence helper"
+---
+- launchApp:
+    clearState: false
+    clearKeychain: false
+    permissions: {}
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 45000
+- tapOn:
+    id: ente.photos.tab.home
+- assertNotVisible: "(?s)Machine learning.*For magic search.*"
+- tapOn:
+    point: "5%,9%"
+- extendedWaitUntil:
+    visible: "Security"
+    timeout: 30000
+- tapOn: "Machine learning"
+- assertVisible:
+    text: "Enabled"
+    checked: true
+- assertNotVisible: "I understand, and wish to enable machine learning"
+- back
+- back
+- assertVisible:
+    id: ente.photos.tab.home

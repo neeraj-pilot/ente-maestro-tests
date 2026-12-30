@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "Photos editor contrast theme baseline phase"
+tags: [photos, android, checkpoint, appearance]
+---
+# Entry: owned two-photo fixture album; record current theme before any change.
+- assertVisible: PhotosRC2316Fixtures
+- back
+- tapOn:
+    id: ente.photos.tab.home
+- tapOn:
+    point: 7%,7%
+- assertVisible: Security
+- tapOn: Appearance
+- assertVisible: Appearance
+- takeScreenshot: rc13-appearance-baseline

@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Photos resume received slideshow for timed advancement observation"
+tags: [photos, android, checkpoint, slideshow]
+---
+- assertVisible: Play
+- tapOn: Play
+- takeScreenshot: hunt09-resumed-before-observer

@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos discard only owned temporary edits"
+tags: [photos, android, online, editor]
+---
+- assertVisible: Yes, discard changes
+- tapOn: Yes, discard changes
+- assertVisible: More
+- takeScreenshot: new-06-original-after-discard

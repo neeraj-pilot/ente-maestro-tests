@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Photos received album Hide inspect restoration entry"
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertVisible: Hidden
+- tapOn: Hidden
+- takeScreenshot: received-hide-hidden-before-test

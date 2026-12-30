@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "Photos long album row in synthetic photo Details"
+tags: [photos, android, online, album-details]
+---
+# Entry: saved owned synthetic photo in viewer, already added to the V28 test album.
+- assertVisible: More
+- tapOn: More
+- tapOn: Info
+- assertVisible: Details
+- swipe:
+    start: 50%,84%
+    end: 50%,54%
+    duration: 430
+- assertVisible: Albums
+- assertVisible: "(?s)RC2316_V28_long_album_name_.*"
+- takeScreenshot: video-v28-long-album-details-private
+- tapOn:
+    point: 89%,10%
+- assertVisible: More

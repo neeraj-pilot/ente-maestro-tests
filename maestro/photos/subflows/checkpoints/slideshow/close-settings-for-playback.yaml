@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "Photos close settings for untouched slideshow playback observation"
+tags: [photos, android, checkpoint, slideshow]
+---
+- assertVisible: Slideshow settings
+- assertVisible:
+    text: "(?s)5s.*"
+    selected: true
+- back
+- takeScreenshot: hunt09-playing-before-observer

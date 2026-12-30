@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: "Photos synthetic album and filename search"
+tags: [photos, android, online, search]
+---
+# Start on signed-in Home with the staged synthetic device folder scanned.
+- tapOn:
+    id: ente.photos.tab.search
+- runFlow:
+    when:
+      notVisible:
+        text: "^Search photos, people, plac.*"
+    commands:
+      - back
+- tapOn:
+    text: "^Search photos, people, plac.*"
+- inputText: QA261126A
+- hideKeyboard
+- extendedWaitUntil:
+    visible:
+      text: "(?s)^Files\\s+QA261126A\\s+\\d+$"
+    timeout: 15000
+- pressKey: HOME
+- launchApp:
+    clearState: false
+    clearKeychain: false
+    stopApp: false
+    permissions: {}
+- assertVisible:
+    text: "(?s)^Files\\s+QA261126A\\s+\\d+$"
+- takeScreenshot: fixture-query-after-resume
+- tapOn:
+    id: ente.photos.tab.home

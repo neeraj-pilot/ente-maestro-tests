@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "Photos received album Hide inspect Shared category"
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertVisible: "(?s)Shared\\s+Shared"
+- tapOn: "(?s)Shared\\s+Shared"
+- takeScreenshot: received-hide-shared-category

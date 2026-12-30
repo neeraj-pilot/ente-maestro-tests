@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "Photos received-photo collage draft entry"
+tags: [photos, android, checkpoint, collage]
+---
+- assertVisible: Thu, Oct 15
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: Maestro Received Fixture
+- tapOn:
+    point: 94%,66%
+- assertVisible: "(?s)Cancel, 3 selected.*"
+- swipe:
+    start: 50%,76%
+    end: 50%,40%
+    duration: 600
+- assertVisible: Create collage
+- tapOn: Create collage
+- takeScreenshot: hunt13-collage-draft

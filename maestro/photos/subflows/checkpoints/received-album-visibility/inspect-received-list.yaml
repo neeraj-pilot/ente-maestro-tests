@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "Photos received album Hide received list baseline"
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertVisible: Hidden
+- back
+- assertVisible: Albums
+- tapOn:
+    point: 81%,16%
+- takeScreenshot: received-hide-received-list

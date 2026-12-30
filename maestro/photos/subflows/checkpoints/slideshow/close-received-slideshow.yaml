@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "Photos close received slideshow and verify responsive navigation"
+tags: [photos, android, checkpoint, slideshow]
+---
+- back
+- assertVisible: Maestro Received Fixture
+- assertNotVisible: Nothing to see here
+- back
+- assertVisible: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: "(?s).*Maestro Control Fixture\\s+14 items"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: Thu, Oct 15
+- takeScreenshot: hunt09-responsive-home

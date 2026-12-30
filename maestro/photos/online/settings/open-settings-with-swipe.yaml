@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "Photos short Home swipe opens Settings"
+tags: [photos, android, online, settings]
+---
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 15000
+- tapOn:
+    id: ente.photos.tab.home
+# A 17% horizontal drag is 122 physical pixels on the 720 px OPPO.
+- swipe:
+    start: "34%,43%"
+    end: "51%,43%"
+    duration: 350
+- assertVisible: Appearance
+- assertVisible: Security
+- back
+- assertVisible:
+    id: ente.photos.tab.home

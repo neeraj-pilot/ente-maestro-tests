@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "Photos pause received slideshow for timed stationary-image observation"
+tags: [photos, android, checkpoint, slideshow]
+---
+# Entry: observed playback controls remain visible after closing settings.
+- tapOn:
+    text: Pause
+    waitToSettleTimeoutMs: 0
+- assertVisible: Play
+- takeScreenshot: hunt09-paused-before-observer

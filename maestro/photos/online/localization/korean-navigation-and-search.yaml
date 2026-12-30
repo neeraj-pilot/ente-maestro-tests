@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+name: "Photos Korean navigation exposes settings, albums, viewer menu, and Search"
+tags: [photos, android, online, localization]
+---
+# Entry: English selected in language picker; restore English after companion review.
+- assertVisible: Select language
+- tapOn: 한국어
+- takeScreenshot: hunt14-korean-language-picker
+- back
+- takeScreenshot: hunt14-korean-appearance
+- back
+- takeScreenshot: hunt14-korean-settings
+- back
+- takeScreenshot: hunt14-korean-home
+- tapOn:
+    id: ente.photos.tab.albums
+- takeScreenshot: hunt14-korean-received-list
+- tapOn: "(?s).*Maestro Received Fixture\\s+.*3.*"
+- assertVisible: Maestro Received Fixture
+- takeScreenshot: hunt14-korean-album
+- tapOn:
+    point: 90%,8%
+- takeScreenshot: hunt14-korean-album-menu
+- back
+- back
+- tapOn:
+    id: ente.photos.tab.search
+- takeScreenshot: hunt14-korean-search

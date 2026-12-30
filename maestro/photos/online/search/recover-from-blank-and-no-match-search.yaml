@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos whitespace and no-match search inspection"
+tags: [photos, android, online, search]
+---
+- tapOn: "Search photos, people, places..."
+- inputText: "   "
+- takeScreenshot: hunt04-whitespace-query
+- eraseText: 100
+- inputText: RC2316_NO_MATCH_20261019_7Q9
+- hideKeyboard
+- assertVisible: RC2316_NO_MATCH_20261019_7Q9
+- takeScreenshot: hunt04-no-match-query

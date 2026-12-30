@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "Photos change drawing layer properties"
+tags: [photos, android, online, editor]
+---
+- assertVisible: Color
+- assertVisible: Opacity
+- assertVisible: Stroke Width
+- tapOn:
+    point: 90%,61%
+- tapOn:
+    point: 50%,79%
+- takeScreenshot: new-06-drawing-property-preview
+- tapOn: Done
+- assertVisible: Save copy
+- takeScreenshot: new-06-drawing-properties-applied
+- longPressOn:
+    point: 50%,40%
+- takeScreenshot: new-06-edited-drawing-menu

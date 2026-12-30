@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "Photos search dedicated album for owned calibration image"
+tags: [photos, android, checkpoint, text-editor]
+---
+- assertVisible: Add item
+- tapOn:
+    text: "(?s)(Album name|RC2316.*)"
+    index: 0
+- pressKey: Remote Dpad Down
+- eraseText: 100
+- inputText: RC2316 New Functions vzkcoflx
+- hideKeyboard
+- assertVisible: RC2316 New Functions vzkcoflx
+- takeScreenshot: new-05-owned-photo-album-filtered

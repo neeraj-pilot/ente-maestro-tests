@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "Photos received album Hide open restoration section"
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.albums
+- assertVisible: "(?s)Received.*"
+- tapOn:
+    point: 90%,16%
+- assertVisible: Hidden
+- tapOn: Hidden
+- takeScreenshot: received-hide-restoration-entry

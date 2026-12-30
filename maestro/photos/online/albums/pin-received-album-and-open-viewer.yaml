@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "Photos received album pin keeps viewer and navigation usable"
+tags: [photos, android, online, albums]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn:
+    point: 81%,16%
+- assertVisible: "(?s)Received.*"
+- tapOn: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: Maestro Received Fixture
+- takeScreenshot: hunt01-received-before-pin
+- tapOn:
+    point: 90%,8%
+- assertVisible: Pin
+- tapOn: Pin
+- takeScreenshot: hunt01-immediate-after-pin

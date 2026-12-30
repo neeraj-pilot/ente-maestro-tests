@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos received album Hide inspect category dropdown"
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertVisible: "(?s)Shared\\s+Shared"
+- tapOn:
+    point: 90%,16%
+- takeScreenshot: received-hide-category-dropdown

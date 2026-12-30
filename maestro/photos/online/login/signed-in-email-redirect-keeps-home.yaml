@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "Photos signed-in email redirect preserves access to Home"
+tags: [photos, android, online, login]
+---
+# Dispatch the bare BROWSABLE email redirect from the launcher before the flow.
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 15000
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.albums
+- assertVisible:
+    id: ente.photos.tab.search
+- takeScreenshot: signed-in-home-after-email-redirect

@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "Photos can leave the map when the fixture album has no GPS photos"
+tags: [photos, android, online, photo-map]
+---
+# Prepared only; selectors must be observed on exact build 2316.
+- runFlow: ../../subflows/fixture-guards/navigation.yaml
+# Entry: known fixture screen with no GPS assets and a visible map entry.
+- assertVisible: ${RETURN_SCREEN_TEXT}
+- tapOn: ${MAP_ENTRY_TEXT}
+- assertVisible: ${EMPTY_MAP_TEXT}
+- assertVisible: ${MAP_BACK_TEXT}
+- takeScreenshot: rc33-no-gps-map-back-control
+# Tap the on-screen Back control; Android system Back would miss the bug.
+- tapOn: ${MAP_BACK_TEXT}
+- assertVisible: ${RETURN_SCREEN_TEXT}
+- assertNotVisible: ${EMPTY_MAP_TEXT}

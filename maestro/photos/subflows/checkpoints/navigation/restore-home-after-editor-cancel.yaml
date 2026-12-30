@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos returns to Home after cancelling the owned-photo editor"
+tags: [photos, android, checkpoint, navigation]
+---
+- assertVisible: MaestroOffline20261027
+- back
+- assertVisible: "(?s)Device\\s+Device"
+- tapOn: "(?s)Ente\\s+Ente"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.home

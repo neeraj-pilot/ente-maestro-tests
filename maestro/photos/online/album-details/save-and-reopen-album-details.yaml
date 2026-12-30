@@ -1,0 +1,37 @@
+appId: ${APP_ID}
+name: "Photos album details save and reopen"
+tags: [photos, android, online, album-details]
+---
+- runFlow: ../../subflows/fixture-guards/staged-case.yaml
+- assertVisible: ${ALBUM_NAME}
+- tapOn: ${ALBUM_OPTIONS}
+- tapOn: ${EDIT_DETAILS}
+- tapOn: ${COVER_EDIT}
+- assertVisible: ${COVER_PICKER_TITLE}
+- assertVisible: ${NEW_COVER_DATE}
+# Observed Pixel 7 portrait picker: owned blue photo is in the second date group.
+- tapOn:
+    point: ${NEW_COVER_POINT}
+- tapOn: ${COVER_DONE}
+- tapOn: ${NAME_FIELD}
+- pressKey: Remote Dpad Down
+- eraseText: 100
+- inputText: ${NEW_ALBUM_NAME}
+- hideKeyboard
+- tapOn:
+    below: ${DESCRIPTION_FIELD}
+- repeat:
+    times: 5
+    commands:
+      - pressKey: Remote Dpad Down
+- eraseText: 1000
+- inputText: ${NEW_DESCRIPTION}
+- hideKeyboard
+- tapOn: ${SAVE_DETAILS}
+- assertVisible: ${NEW_ALBUM_NAME}
+- takeScreenshot: album-details-saved
+- tapOn: ${ALBUM_OPTIONS}
+- tapOn: ${EDIT_DETAILS}
+- assertVisible: ${NEW_ALBUM_NAME}
+- assertVisible: ${NEW_DESCRIPTION}
+- takeScreenshot: album-details-reopened

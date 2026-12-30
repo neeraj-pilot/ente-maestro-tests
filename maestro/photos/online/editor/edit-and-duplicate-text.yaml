@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "Photos edit and duplicate temporary text"
+tags: [photos, android, online, editor]
+---
+- assertVisible: Save copy
+- tapOn:
+    point: 38%,49%
+- assertVisible: Done
+- tapOn: RC2316
+- pressKey: Remote Dpad Down
+- inputText: TEST
+- hideKeyboard
+- takeScreenshot: new-06-edited-text-input
+- tapOn: Done
+- longPressOn:
+    point: 50%,41%
+- takeScreenshot: new-06-edited-text-layer
+- tapOn:
+    point: 50%,49%
+- takeScreenshot: new-06-duplicated-text

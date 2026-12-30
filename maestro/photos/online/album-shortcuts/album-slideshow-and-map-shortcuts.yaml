@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "Photos album shortcuts open slideshow and map and return to the album"
+tags: [photos, android, online, album-shortcuts]
+---
+# Prepared UI coverage. Full case verdict requires the companion oracle in cases.json.
+- runFlow: ../../subflows/fixture-guards/owned-media.yaml
+- assertVisible: ${ALBUM_NAME}
+- tapOn: ${SLIDESHOW_SHORTCUT}
+- extendedWaitUntil:
+    visible: Slideshow settings
+    timeout: 60000
+- tapOn: Slideshow settings
+- assertVisible: ${SLIDESHOW_SETTINGS_TEXT}
+- back
+- tapOn: Close
+- assertVisible: ${ALBUM_NAME}
+- tapOn: ${MAP_SHORTCUT}
+- extendedWaitUntil:
+    visible: ${MAP_SCREEN_TEXT}
+    timeout: 60000
+- back
+- assertVisible: ${ALBUM_NAME}
+- takeScreenshot: 05-album-return

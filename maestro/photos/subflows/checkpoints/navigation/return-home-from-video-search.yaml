@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos viewer discovery recovery to Home"
+tags: [photos, android, checkpoint, navigation]
+---
+- back
+- assertVisible: rc2316-seek-120s
+- back
+- assertVisible: Files
+- back
+- assertVisible: "Search photos, people, places..."
+- tapOn:
+    id: ente.photos.tab.home

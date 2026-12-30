@@ -1,0 +1,33 @@
+appId: ${APP_ID}
+name: "Photos saves a copy with styled caption text"
+tags: [photos, android, online, text-editor]
+---
+# Prepared/unvalidated/unrun. Start on the fixture entry screen; no setup is implied.
+- runFlow: ../../subflows/fixture-guards/staged-media.yaml
+- assertVisible: Save copy
+- tapOn: ${TEXT_TOOL_CONTROL}
+- inputText: Oct release styled text
+- tapOn: ${FONT_CONTROL}
+- tapOn: Inter
+- assertVisible: ${INTER_SELECTED_TEXT}
+- tapOn: ${FONT_CONTROL}
+- tapOn: Outfit
+- assertVisible: ${OUTFIT_SELECTED_TEXT}
+- tapOn: ${FONT_CONTROL}
+- tapOn: Gochi Hand
+- assertVisible: ${GOCHI_SELECTED_TEXT}
+- tapOn: ${TEXT_COLOR_CONTROL}
+- tapOn: ${BLUE_SWATCH_CONTROL}
+- tapOn: ${BACKGROUND_COLOR_CONTROL}
+- tapOn: ${WHITE_SWATCH_CONTROL}
+- tapOn: ${BACKGROUND_MODE_CONTROL}
+- assertVisible: ${BACKGROUND_MODE_AFTER_TEXT}
+- tapOn: ${ALIGNMENT_CONTROL}
+- assertVisible: ${ALIGNMENT_AFTER_TEXT}
+- tapOn: Done
+- assertVisible: Save copy
+- takeScreenshot: v09-styled-preview
+- tapOn: Save copy
+- extendedWaitUntil:
+    visible: ${SAVED_COPY_ANCHOR}
+    timeout: 60000

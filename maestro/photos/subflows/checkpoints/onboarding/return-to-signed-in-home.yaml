@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "Photos prepares signed-in Home for a staged check"
+tags: [photos, android, checkpoint, onboarding]
+---
+# Recovery for read-only navigation and picker cases.
+- launchApp:
+    clearState: false
+    clearKeychain: false
+    stopApp: false
+    permissions: {}
+- repeat:
+    times: 4
+    commands:
+      - runFlow:
+          when:
+            notVisible:
+              id: ente.photos.tab.home
+          commands:
+            - back
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.home

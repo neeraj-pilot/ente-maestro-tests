@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: "Photos select Korean and restore English"
+tags: [photos, android, online, localization]
+---
+# Prepared/unvalidated/unrun. Start on the fixture entry screen; no setup is implied.
+- runFlow: ../../subflows/fixture-guards/staged-media.yaml
+- assertVisible: ${ENGLISH_LANGUAGE_PICKER_TITLE}
+- scrollUntilVisible:
+    element:
+      text: ${KOREAN_LANGUAGE_ROW}
+    direction: DOWN
+    timeout: 30000
+- tapOn: ${KOREAN_LANGUAGE_ROW}
+- assertVisible: ${KOREAN_LANGUAGE_PICKER_TITLE}
+- back
+- assertVisible: 외관
+- assertVisible: 언어
+- tapOn: 언어
+- assertVisible: ${KOREAN_LANGUAGE_PICKER_TITLE}
+- scrollUntilVisible:
+    element:
+      text: ${ENGLISH_LANGUAGE_ROW}
+    direction: UP
+    timeout: 30000
+- tapOn: ${ENGLISH_LANGUAGE_ROW}
+- assertVisible: ${ENGLISH_LANGUAGE_PICKER_TITLE}
+- back
+- assertVisible: Appearance
+- assertVisible: Language

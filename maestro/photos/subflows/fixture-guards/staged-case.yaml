@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+name: "Photos staged case helper"
+---
+- assertTrue: ${CASES_ISOLATED == 'true'}
+- assertTrue: ${CASES_DISPOSABLE_ACCOUNT == 'true'}
+# The Linux runner also checks the emulator/AVD identity before Maestro.

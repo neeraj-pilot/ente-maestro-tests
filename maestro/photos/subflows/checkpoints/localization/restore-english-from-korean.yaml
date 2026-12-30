@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "Photos restores English in the Korean language picker"
+tags: [photos, android, checkpoint, localization]
+---
+- tapOn:
+    id: ente.photos.tab.home
+- tapOn:
+    point: "7%,7%"
+- assertVisible: 외관
+- tapOn: 외관
+- assertVisible: 언어
+- tapOn: 언어
+- tapOn: English
+- assertVisible: Select language
+- back
+- back
+- back
+- assertVisible:
+    id: ente.photos.tab.home

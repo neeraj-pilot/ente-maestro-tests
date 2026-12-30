@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "Photos received album map returns without blocking navigation"
+tags: [photos, android, online, maps]
+---
+- assertVisible: Thu, Oct 15
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn:
+    point: 81%,16%
+- tapOn: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: Maestro Received Fixture
+- tapOn: Map
+- takeScreenshot: hunt08-map-destination
+- back
+- assertVisible: Maestro Received Fixture
+- assertNotVisible: Nothing to see here
+- back
+- assertVisible: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: "(?s).*Maestro Control Fixture\\s+14 items"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: Thu, Oct 15
+- takeScreenshot: hunt08-responsive-home

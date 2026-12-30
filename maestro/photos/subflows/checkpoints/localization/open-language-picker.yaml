@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "Photos language picker baseline"
+tags: [photos, android, checkpoint, localization]
+---
+- assertVisible: Security
+- tapOn: Appearance
+- assertVisible: Language
+- tapOn: Language
+- assertVisible: Select language
+- takeScreenshot: hunt14-language-picker-top

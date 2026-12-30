@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos stages a held-speed observation in the external video viewer"
+tags: [photos, android, checkpoint, video]
+---
+# Stationary six-second touch. Timed frame-stamp observer must prove held and
+# released rates; this UI command result alone is not a feature pass.
+- takeScreenshot: new-02-before-hold
+- swipe:
+    start: 75%,50%
+    end: 75%,50%
+    duration: 6000
+- takeScreenshot: new-02-after-release

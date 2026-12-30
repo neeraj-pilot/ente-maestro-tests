@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "Photos inspect remaining editor tools"
+tags: [photos, android, checkpoint, text-editor]
+---
+- assertVisible: Save copy
+- swipe:
+    start: 90%,84%
+    end: 10%,84%
+    duration: 600
+- takeScreenshot: new-05-editor-tools-after-horizontal-scroll

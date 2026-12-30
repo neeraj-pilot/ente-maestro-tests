@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "Photos received album Hide Android Back recovery"
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertVisible: Nothing to see here
+- back
+- assertVisible: Albums
+- assertVisible: "(?s)Received.*"
+- assertNotVisible: Nothing to see here
+- assertNotVisible: "(?s).*Maestro Received Fixture\\s+3 items"
+- takeScreenshot: received-hide-after-android-back
+- tapOn:
+    id: ente.photos.tab.home
+- takeScreenshot: received-hide-home-after-back
+- assertNotVisible: Nothing to see here

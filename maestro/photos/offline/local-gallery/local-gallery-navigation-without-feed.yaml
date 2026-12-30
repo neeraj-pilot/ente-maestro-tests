@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: "Photos Local Gallery has Home, Albums, and Search without Feed"
+tags: [photos, android, offline, local-gallery]
+---
+# Entry: already-open fresh Local Gallery profile on the approved spare phone.
+# Screenshot review completes the visible-navigation assertion; absence of a
+# text selector alone cannot prove that an icon-only Feed entry is absent.
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.albums
+- assertVisible:
+    id: ente.photos.tab.search
+- assertNotVisible: Feed
+- takeScreenshot: rc21-local-home-navigation
+- tapOn:
+    id: ente.photos.tab.albums
+- assertVisible: "(?s)PhotosRC2316Fixtures.*2 items"
+- assertNotVisible: Feed
+- takeScreenshot: rc21-local-albums-navigation
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.home
+- assertNotVisible: Feed

@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos received album Hide action checkpoint"
+# Entry: menu open on the verified three-item incoming album from bug-received-open.
+# Leave album is asserted only as an incoming-share guard; it is never selected.
+# Completion establishes UI action/capture; interpret the captured state separately.
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertVisible: Hide
+- assertVisible: "(?s)Leave.*album"
+- takeScreenshot: received-hide-verified-menu
+- tapOn: Hide
+- takeScreenshot: received-hide-immediate-result

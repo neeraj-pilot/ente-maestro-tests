@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "Photos owned image layer editor"
+tags: [photos, android, checkpoint, editor]
+---
+- tapOn: More
+- tapOn: Edit
+- assertVisible: Save copy
+- swipe:
+    start: 87%,84%
+    end: 20%,84%
+    duration: 500
+- tapOn: Text
+- takeScreenshot: new-06-empty-text

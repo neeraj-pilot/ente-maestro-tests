@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: "Photos add owned multiline caption"
+tags: [photos, android, online, text-editor]
+---
+- assertVisible: Text
+- tapOn: Text
+- assertVisible: Done
+- inputText: RC2316
+- pressKey: Enter
+- inputText: TEST
+- hideKeyboard
+- takeScreenshot: new-05-caption-before-styling

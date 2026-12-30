@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "Photos album-search entry"
+tags: [photos, android, checkpoint, search]
+---
+- assertVisible: Thu, Oct 15
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn:
+    point: 81%,16%
+- assertVisible: "(?s).*Maestro Received Fixture\\s+3 items"
+- tapOn:
+    point: 79%,8%
+- takeScreenshot: hunt05-album-search-entry

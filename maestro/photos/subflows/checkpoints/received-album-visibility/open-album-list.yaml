@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: "Photos opens the album list before a staged check"
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.albums
+- takeScreenshot: received-hide-albums-baseline

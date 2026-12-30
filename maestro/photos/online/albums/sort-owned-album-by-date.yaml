@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "Photos album date sorting reverses the first photo and can be restored"
+tags: [photos, android, online, albums]
+---
+# Prepared/unvalidated/unrun. Start on the fixture entry screen; no setup is implied.
+- runFlow: ../../subflows/fixture-guards/staged-media.yaml
+- assertVisible: ${ALBUM_NAME}
+- assertVisible: ${NEWEST_ITEM_ANCHOR}
+- tapOn: ${ALBUM_OPTIONS_CONTROL}
+- tapOn: ${SORT_PHOTOS_CONTROL}
+- assertVisible: Newest first
+- assertVisible: Oldest first
+- tapOn: Oldest first
+- assertVisible: ${OLDEST_ITEM_ANCHOR}
+- takeScreenshot: v08-oldest-first
+- tapOn: ${ALBUM_OPTIONS_CONTROL}
+- tapOn: ${SORT_PHOTOS_CONTROL}
+- tapOn: Newest first
+- assertVisible: ${NEWEST_ITEM_ANCHOR}
+- takeScreenshot: v08-newest-first

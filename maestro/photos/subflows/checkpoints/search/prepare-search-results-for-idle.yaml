@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "Photos prepares synthetic search results for an idle interval"
+tags: [photos, android, checkpoint, search]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.search
+- runFlow:
+    when:
+      notVisible:
+        text: "^Search photos, people, plac.*"
+    commands:
+      - back
+- tapOn:
+    text: "^Search photos, people, plac.*"
+- inputText: QA261126A
+- hideKeyboard
+- extendedWaitUntil:
+    visible:
+      text: "(?s)^Files\\s+QA261126A\\s+\\d+$"
+    timeout: 20000
+- takeScreenshot: before-idle-interval

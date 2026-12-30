@@ -1,0 +1,38 @@
+appId: ${APP_ID}
+name: "Photos clear a synthetic no-match search"
+tags: [photos, android, online, search]
+---
+# Start on signed-in Home with the English app language.
+- tapOn:
+    id: ente.photos.tab.search
+- runFlow:
+    when:
+      notVisible:
+        text: "^Search photos, people, plac.*"
+    commands:
+      - back
+- tapOn:
+    text: "^Search photos, people, plac.*"
+- inputText: QA261126A
+- hideKeyboard
+- extendedWaitUntil:
+    visible:
+      text: "(?s)^Files\\s+QA261126A\\s+\\d+$"
+    timeout: 20000
+- tapOn:
+    point: "33%,9%"
+- eraseText: 9
+- inputText: QA261126ANoMatch
+- hideKeyboard
+- extendedWaitUntil:
+    notVisible:
+      text: "(?s)^Files\\s+.*"
+    timeout: 20000
+- takeScreenshot: fixture-query-no-match
+- assertNotVisible:
+    text: "(?s)^Files\\s+.*"
+- back
+- assertVisible:
+    id: ente.photos.tab.search
+- tapOn:
+    id: ente.photos.tab.home

@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+name: "Photos expandable photo selection actions UI"
+tags: [photos, android, online, selection]
+---
+# Prepared UI coverage. Full case verdict requires the companion oracle in cases.json.
+- runFlow: ../../subflows/fixture-guards/owned-media.yaml
+- assertVisible:
+    id: ente.photos.tab.home
+- longPressOn:
+    point: ${OWNED_PHOTO_POINT}
+- assertVisible: ${ONE_SELECTED_TEXT}
+- assertVisible: ${COMPACT_ACTION_TEXT}
+- assertNotVisible: ${EXPANDED_ONLY_ACTION_TEXT}
+- swipe:
+    start: 50%,72%
+    end: 50%,35%
+    duration: 800
+- assertVisible: ${ONE_SELECTED_TEXT}
+- assertVisible: ${EXPANDED_ONLY_ACTION_TEXT}
+- assertVisible: Share
+- assertVisible: Add to album
+- swipe:
+    start: 50%,54%
+    end: 50%,75%
+    duration: 800
+- assertVisible: ${ONE_SELECTED_TEXT}
+- assertNotVisible: ${EXPANDED_ONLY_ACTION_TEXT}
+- back
+- assertVisible:
+    id: ente.photos.tab.home
+- takeScreenshot: 16-selection-cleared

@@ -1,0 +1,42 @@
+appId: ${APP_ID}
+name: "Photos owned photo Details and EXIF close roundtrip"
+tags: [photos, android, online, viewer]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn: "(?s)Device\\s+Device"
+- extendedWaitUntil:
+    visible: "(?s)MaestroOffline20261027\\s+2 items"
+    timeout: 15000
+- tapOn: "(?s)MaestroOffline20261027\\s+2 items"
+- assertVisible: MaestroOffline20261027
+- assertVisible: Tue, Oct 27
+# First synthetic album tile observed at 720x1570, below the album header.
+- tapOn:
+    point: "12%,84%"
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- tapOn:
+    point: "93%,8%"
+- tapOn: Info
+- assertVisible: Details
+- assertVisible: ".*maestro-offline-20261027-red-sun.JPG.*"
+- assertVisible: ".*MaestroOffline20261027.*"
+- tapOn: ".*View all EXIF data.*"
+- assertVisible: "Image DateTime: 2031:01:02 12:00:00.*"
+- takeScreenshot: owned-exif
+- tapOn: Close
+- assertVisible: Details
+- back
+- assertVisible: "Photo 1 of 2, Photo chooser"
+- back
+- assertVisible: MaestroOffline20261027
+- back
+- assertVisible: "(?s)Device\\s+Device"
+# Restore the category selected before this campaign's album checks.
+- tapOn: "(?s)Shared\\s+Shared"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.home

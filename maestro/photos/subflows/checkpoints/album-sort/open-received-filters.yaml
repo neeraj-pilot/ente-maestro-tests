@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "Photos received album Filters baseline discovery"
+tags: [photos, android, checkpoint, album-sort]
+---
+- assertVisible: Thu, Oct 15
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn:
+    point: 81%,16%
+- tapOn: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: Maestro Received Fixture
+- takeScreenshot: hunt07-original-order
+- tapOn:
+    point: 7%,60%
+# Originally expected Sort here; installed APK exposes Filters. The failed
+# authoring attempt is preserved. These corrected helper bytes are unrun.
+- assertVisible: Filters
+- takeScreenshot: hunt07-received-filters

@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "Photos delete temporary text and add sticker"
+tags: [photos, android, online, editor]
+---
+- assertVisible: Save copy
+- tapOn:
+    point: 71%,53%
+- takeScreenshot: new-06-one-text-after-delete
+- longPressOn:
+    point: 50%,41%
+- tapOn:
+    point: 62%,49%
+- takeScreenshot: new-06-no-text-after-delete
+- swipe:
+    start: 87%,84%
+    end: 20%,84%
+    duration: 500
+- tapOn: Sticker
+- takeScreenshot: new-06-sticker-picker

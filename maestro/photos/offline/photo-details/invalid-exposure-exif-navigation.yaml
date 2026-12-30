@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "Photos can navigate EXIF Details with invalid exposure metadata"
+tags: [photos, android, offline, photo-details]
+---
+# Entry: externally opened local synthetic JPEG with ExposureTime rational 1/0.
+- assertVisible: More
+- tapOn: More
+- tapOn: Info
+- assertVisible: Details
+- assertVisible: "(?s).*RC2316_V29_invalid_exposure.JPG.*"
+- assertVisible: "(?s)EXIF.*"
+- tapOn: "(?s)EXIF.*"
+- assertVisible: "(?s).*Image ExposureTime: 1/0.*"
+- assertVisible: "(?s).*Image DateTime: 2026:10:15.*"
+- takeScreenshot: video-v29-invalid-exposure-exif-private
+- tapOn: Close
+- assertVisible: Details
+- tapOn:
+    point: 89%,30%
+- assertVisible: More

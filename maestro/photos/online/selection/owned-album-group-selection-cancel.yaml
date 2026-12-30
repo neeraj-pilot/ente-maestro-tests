@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: "Photos owned album group selection and Back cancellation"
+tags: [photos, android, online, selection]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn: "(?s)Device\\s+Device"
+- extendedWaitUntil:
+    visible: "(?s)MaestroOffline20261027\\s+2 items"
+    timeout: 15000
+- tapOn: "(?s)MaestroOffline20261027\\s+2 items"
+- assertVisible: MaestroOffline20261027
+- assertVisible: Tue, Oct 27
+# The single date group contains exactly the two synthetic images.
+- tapOn:
+    point: "94%,76%"
+- assertVisible: "(?s).*2 selected.*"
+- takeScreenshot: two-owned-selected
+- back
+- assertNotVisible: "(?s).*2 selected.*"
+- assertVisible: MaestroOffline20261027
+- back
+- tapOn: "(?s)Shared\\s+Shared"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.home

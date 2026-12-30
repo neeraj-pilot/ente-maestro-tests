@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "Photos received album Hide restore only tested received album"
+tags: [photos, android, checkpoint, received-album-visibility]
+---
+- assertVisible: Hidden
+- tapOn: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: Maestro Received Fixture
+- takeScreenshot: received-hide-hidden-album-contents
+- tapOn:
+    point: 90%,8%
+- assertVisible: Unhide
+- takeScreenshot: received-hide-unhide-menu
+- tapOn: Unhide
+- takeScreenshot: received-hide-unhide-immediate-result

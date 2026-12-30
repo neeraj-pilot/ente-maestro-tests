@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "Photos alternate collage layout and unsaved cancellation"
+tags: [photos, android, online, collage]
+---
+- assertVisible: Save collage
+- assertVisible: Layout
+- tapOn:
+    point: 31%,88%
+- takeScreenshot: hunt13-alternate-layout
+- tapOn: Cancel
+- assertVisible: "(?s)Cancel, 3 selected.*"
+- takeScreenshot: hunt13-returned-selection
+- back
+- assertVisible: Maestro Received Fixture
+- assertVisible: Slideshow
+- assertNotVisible: "(?s)Cancel, 3 selected.*"
+- back
+- assertVisible: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: "(?s).*Maestro Control Fixture\\s+14 items"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: Thu, Oct 15
+- takeScreenshot: hunt13-responsive-home

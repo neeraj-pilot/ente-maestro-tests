@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "Photos home banner ML consent UI"
+tags: [photos, android, online, machine-learning]
+---
+- runFlow: ../../subflows/fixture-guards/owned-media.yaml
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn: (?s)Machine learning.*
+- runFlow: ../../subflows/machine-learning/consent.yaml
+- extendedWaitUntil:
+    visible: ${CONSENT_DESTINATION}
+    timeout: 60000
+- takeScreenshot: 01-consent-home
+- runFlow: ../../subflows/machine-learning/verify-consent-persistence.yaml

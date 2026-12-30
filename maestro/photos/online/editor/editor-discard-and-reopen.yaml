@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+name: "Photos editor tools remain usable after discard and reopen"
+tags: [photos, android, online, editor]
+---
+# Entry: editor on the owned red-sun image from PhotosRC2316Fixtures.
+# Slider geometry was observed on the spare CPH2871 at 720x1570.
+# Only an unsaved temporary edit is discarded; no media is deleted or saved.
+- assertVisible: Save copy
+- assertVisible: Adjust
+- tapOn: Adjust
+- assertVisible: "(?s).*Brightness"
+- tapOn:
+    point: 75%,90%
+- assertNotVisible: "(?s)0.*Brightness"
+- takeScreenshot: rc12-temporary-brightness
+- tapOn: Done
+- assertVisible: Save copy
+- tapOn: Cancel
+- assertVisible: ".*Discard edits.*"
+- takeScreenshot: rc12-discard-prompt
+- tapOn: Yes, discard changes
+- assertVisible: More
+- tapOn: More
+- tapOn: Edit
+- assertVisible: Save copy
+- assertVisible: Adjust
+- assertVisible: Crop & rotate
+- tapOn: Crop & rotate
+- assertVisible: Done
+- takeScreenshot: rc12-reopened-crop-tool
+- tapOn: Cancel
+- assertVisible: Save copy
+- assertVisible: Adjust
+- takeScreenshot: rc12-tools-restored
+- tapOn: Cancel
+- assertVisible: More

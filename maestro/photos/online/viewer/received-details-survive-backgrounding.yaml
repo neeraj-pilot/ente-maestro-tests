@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+name: "Photos received photo Details survives background and task resume"
+tags: [photos, android, online, viewer]
+---
+- assertVisible: Thu, Oct 15
+- tapOn:
+    id: ente.photos.tab.albums
+- tapOn: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: Maestro Received Fixture
+- tapOn:
+    point: 16%,76%
+- tapOn: More
+- tapOn: Info
+- assertVisible: Details
+- takeScreenshot: hunt11-details-before-background
+- pressKey: HOME
+- launchApp:
+    clearState: false
+    clearKeychain: false
+    stopApp: false
+    permissions: {}
+- assertVisible: Details
+- takeScreenshot: hunt11-details-after-resume
+- back
+- assertVisible: More
+- back
+- assertVisible: Maestro Received Fixture
+- back
+- assertVisible: "(?s).*Maestro Received Fixture\\s+3 items"
+- assertVisible: "(?s).*Maestro Control Fixture\\s+14 items"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible: Thu, Oct 15
+- takeScreenshot: hunt11-responsive-home

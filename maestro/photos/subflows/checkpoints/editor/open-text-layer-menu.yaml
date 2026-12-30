@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos inspect temporary text layer menu"
+tags: [photos, android, checkpoint, editor]
+---
+- assertVisible: Save copy
+- longPressOn:
+    point: 50%,41%
+- takeScreenshot: new-06-text-longpress

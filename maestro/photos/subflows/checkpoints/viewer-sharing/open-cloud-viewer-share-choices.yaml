@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+name: "Photos cloud viewer Share button"
+tags: [photos, android, checkpoint, viewer-sharing]
+---
+- tapOn:
+    point: 75%,50%
+- tapOn: Share
+- takeScreenshot: new-03-cloud-share-choice

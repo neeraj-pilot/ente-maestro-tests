@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: "Photos synthetic no-match search and Back recovery"
+tags: [photos, android, online, search]
+---
+# Start on signed-in Home in English. This query requires no fixture media.
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.search
+- runFlow:
+    when:
+      notVisible:
+        text: "^Search photos, people, plac.*"
+    commands:
+      - back
+- tapOn:
+    text: "^Search photos, people, plac.*"
+- inputText: QA261130ANoMatch
+- hideKeyboard
+- assertVisible:
+    text: "^QA261130ANoMatch$"
+- assertNotVisible:
+    text: "(?s)^Files\\s+.*"
+- back
+- assertVisible:
+    text: "^Search photos, people, plac.*"
+- assertNotVisible:
+    text: "^QA261130ANoMatch$"
+- tapOn:
+    id: ente.photos.tab.home
+- assertVisible:
+    id: ente.photos.tab.home

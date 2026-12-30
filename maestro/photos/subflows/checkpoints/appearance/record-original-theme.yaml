@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: "Photos record original theme selection"
+tags: [photos, android, checkpoint, appearance]
+---
+- assertVisible:
+    id: ente.photos.tab.home
+- tapOn:
+    id: ente.photos.tab.home
+- tapOn:
+    point: 7%,7%
+- assertVisible: Security
+- tapOn: Appearance
+- assertVisible: Appearance
+- tapOn: Theme
+- assertVisible: System
+- assertVisible: Light
+- assertVisible: Dark
+- takeScreenshot: rc13-original-theme-selection
+- back
+- back
+- back
+- assertVisible:
+    id: ente.photos.tab.home

@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "Photos viewer photo sharing UI"
+tags: [photos, android, online, viewer-sharing]
+---
+- runFlow: ../../subflows/fixture-guards/owned-media.yaml
+- assertVisible: ${VIEWER_ANCHOR}
+- tapOn: Share
+- assertVisible: Send photo
+- tapOn: Send photo
+- extendedWaitUntil:
+    visible: ${ANDROID_PHOTO_SHARE_TEXT}
+    timeout: 60000
+- takeScreenshot: 08-share-photo
+- back
+- assertVisible: ${VIEWER_ANCHOR}

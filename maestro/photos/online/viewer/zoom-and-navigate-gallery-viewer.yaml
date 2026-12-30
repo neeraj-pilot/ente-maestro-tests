@@ -1,0 +1,33 @@
+appId: ${APP_ID}
+name: "Photos gallery viewer zoom and navigation"
+tags: [photos, android, online, viewer]
+---
+- runFlow: ../../subflows/fixture-guards/staged-case.yaml
+- assertVisible: ${FIRST_PHOTO_MARKER}
+- assertVisible: ${VIEWER_SHARE_CONTROL}
+- assertVisible: ${VIEWER_MORE_CONTROL}
+- takeScreenshot: gallery-before-zoom
+- doubleTapOn:
+    point: 50%,50%
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: gallery-zoom-in
+- doubleTapOn:
+    point: 50%,50%
+- waitForAnimationToEnd:
+    timeout: 5000
+# This build cycles fit -> cover -> original size -> fit. The second tap
+# reaches original size; the third returns to fit before page navigation.
+- doubleTapOn:
+    point: 50%,50%
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: gallery-zoom-out
+- swipe:
+    direction: LEFT
+- extendedWaitUntil:
+    visible: ${SECOND_PHOTO_MARKER}
+    timeout: 30000
+- assertVisible: ${VIEWER_SHARE_CONTROL}
+- assertVisible: ${VIEWER_MORE_CONTROL}
+- takeScreenshot: gallery-second-photo-controls

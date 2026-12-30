@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: "Photos indonesian and Swedish options"
+tags: [photos, android, online, localization]
+---
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 15000
+- tapOn:
+    id: ente.photos.tab.home
+- tapOn:
+    point: "6%,7%"
+- assertVisible: Appearance
+- tapOn: Appearance
+- tapOn: Language
+- assertVisible: Select language
+- assertVisible: Bahasa Indonesia
+- swipe:
+    start: "51%,86%"
+    end: "51%,34%"
+    duration: 450
+- assertVisible: Svenska
+- back
+- back
+- back
+- assertVisible:
+    id: ente.photos.tab.home

@@ -1,0 +1,38 @@
+device:
+  input: APP_ID
+  setup: Use a disposable Android QA device with the Photos app installed. Some selectors use Android coordinates or the English interface.
+  invocation: Run the selected flow by file path after preparing its starting screen. Use the entry comments and initial assertions to check the required screen.
+
+media_and_accounts:
+  offline: Use synthetic local photos or videos, including the fixture labels read by the flow.
+  online: Configure a disposable Photos QA account and stage the named synthetic photos, videos, and albums. Use test media in flows that change sharing, rename items, save copies, or free up space.
+  received_albums: Use a second disposable QA account to share the synthetic received album. Keep the separate control album available when a flow checks both.
+  staged_media: For flows that use a fixture guard, supply its setup attestations and the installed build value that matches the fixture profile.
+  free_up_space: Use a device containing only disposable local candidates and verify every candidate is backed up before confirming deletion.
+
+staged_checks:
+  search_idle:
+    preparation: subflows/checkpoints/search/prepare-search-results-for-idle.yaml
+    test: online/search/search-results-survive-idle.yaml
+    setup: Leave the prepared search results open across the measured idle interval. Preserve app and task state.
+  picker_round_trip:
+    test: online/picker/picker-tab-round-trip.yaml
+    setup: Launch the Photos picker from the QA receiver using the Android GET_CONTENT intent before running the flow.
+  signed_in_email_redirect:
+    test: online/login/signed-in-email-redirect-keeps-home.yaml
+    setup: Dispatch the Photos email redirect with a disposable signed-in account before starting the flow.
+  photo_editor:
+    checkpoints: subflows/checkpoints/editor
+    setup: Open the owned synthetic photo or video in the required viewer or editor. Use the same item across the edit, save, reopen, and discard steps.
+  slideshow:
+    checkpoints: subflows/checkpoints/slideshow
+    setup: Use an owned or received fixture album as indicated by the selected flow. Observe the slideshow during timed pause and resume stages.
+  received_album_visibility:
+    checkpoints: subflows/checkpoints/received-album-visibility
+    setup: Match the starting screen for each probe. Use the unhide checkpoint to restore the synthetic album after the hide observation.
+  file_rename:
+    checkpoint: subflows/checkpoints/file-rename/observe-whitespace-rename-and-restore.yaml
+    setup: Use Details on the owned rename fixture. This diagnostic checks the observed whitespace-only result and restores the original name.
+
+visual_review:
+  setup: Compare screenshots for visual details such as editor styling, geometry, and playback where the flow captures them.
