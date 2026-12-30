@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+name: Open Photos settings search from Home
+---
+- runFlow: open-local-settings.yaml
+- tapOn: "^Search$"
+- assertVisible: Search settings

@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: Photos excludes account settings from search in Local Gallery
+tags: [photos, android, offline, local-gallery, general]
+---
+- runFlow: ../../subflows/general/resume-local-gallery.yaml
+- runFlow: ../../subflows/general/open-settings-search.yaml
+- inputText: change password
+- assertVisible: No results found
+- assertNotVisible:
+    text: "(?s)^Change password(?:\\s+.*)?$"
+    below: "^change password$"
+- eraseText: 100
+- inputText: biometric
+- hideKeyboard
+- assertNotVisible: No results found
+- tapOn: "(?s)^App lock(?:\\s+.*)?$"
+- assertVisible: Security
+- assertVisible: Crash reporting
+- back
+- back
+- assertVisible: Thu, Jan 2, 2025

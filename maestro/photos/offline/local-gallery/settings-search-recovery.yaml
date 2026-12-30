@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: Photos settings search recovers from no results and opens the gallery by keyword
+tags: [photos, android, offline, local-gallery, general]
+---
+- runFlow: ../../subflows/general/resume-local-gallery.yaml
+- runFlow: ../../subflows/general/open-settings-search.yaml
+- inputText: maestro-no-setting-9f
+- assertVisible: No results found
+- eraseText: 100
+- inputText: columns
+- hideKeyboard
+- assertNotVisible: No results found
+- tapOn: "(?s)^Photos per row(?:\\s+.*)?$"
+- assertVisible: Square photos
+- assertVisible: Photos in original proportions
+- assertVisible: Photos per row.*
+- back
+- assertVisible: Appearance
+- assertNotVisible: Search settings
+- back
+- assertVisible: Thu, Jan 2, 2025

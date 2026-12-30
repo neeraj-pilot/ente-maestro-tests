@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: Photos groups both January fixtures into the same ISO week
+tags: [photos, android, offline, local-gallery, general]
+---
+- runFlow: ../../subflows/general/resume-local-gallery.yaml
+- runFlow: ../../subflows/general/open-gallery-settings.yaml
+- tapOn: Group by.*
+- tapOn: Week
+- back
+- back
+- back
+- assertVisible: Dec 30 - Jan 5, 2025
+- assertNotVisible: Thu, Jan 2, 2025
+- assertNotVisible: Wed, Jan 1, 2025
+- runFlow: ../../subflows/general/open-gallery-settings.yaml
+- tapOn: Group by.*
+- tapOn: Day
+- back
+- back
+- back
+- assertVisible: Thu, Jan 2, 2025
+- assertVisible: Wed, Jan 1, 2025

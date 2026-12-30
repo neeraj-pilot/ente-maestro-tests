@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+name: Photos remembers original proportions and restores square layout controls
+tags: [photos, android, offline, local-gallery, general]
+---
+- runFlow: ../../subflows/general/resume-local-gallery.yaml
+- runFlow: ../../subflows/general/open-gallery-settings.yaml
+- assertVisible:
+    text: Square photos
+    selected: true
+- assertVisible: Photos per row.*
+- tapOn: Photos in original proportions
+- assertVisible:
+    text: Photos in original proportions
+    selected: true
+- assertNotVisible: Photos per row.*
+- assertVisible: Group by.*
+- launchApp:
+    clearState: false
+    permissions: {}
+- runFlow: ../../subflows/general/open-gallery-settings.yaml
+- assertVisible:
+    text: Photos in original proportions
+    selected: true
+- assertNotVisible: Photos per row.*
+- tapOn: Square photos
+- assertVisible:
+    text: Square photos
+    selected: true
+- assertVisible: Photos per row.*
+- back
+- back
+- back
+- assertVisible: Thu, Jan 2, 2025
+- assertVisible: Wed, Jan 1, 2025

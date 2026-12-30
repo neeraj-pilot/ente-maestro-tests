@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: Photos lists Android app icon choices and returns to Appearance
+tags: [photos, android, offline, local-gallery, general]
+---
+- runFlow: ../../subflows/general/resume-local-gallery.yaml
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: Appearance
+- tapOn: App icon
+- extendedWaitUntil:
+    visible: Default
+    timeout: 15000
+- assertVisible: Light
+- assertVisible: Dark
+- assertVisible: OG
+- assertVisible: Ducky
+- back
+- assertVisible: Theme
+- assertVisible: Gallery
+- back
+- back
+- assertVisible: Thu, Jan 2, 2025

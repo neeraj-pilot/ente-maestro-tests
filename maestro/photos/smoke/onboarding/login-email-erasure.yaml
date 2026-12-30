@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: Photos disables login again when a valid email is erased
+tags: [photos, android, smoke, onboarding, general, disposable-device]
+---
+- runFlow: ../../subflows/general/open-disposable-welcome.yaml
+- tapOn: "^Log in$"
+- assertVisible: Login to Ente
+- assertVisible:
+    text: "^Continue$"
+    enabled: false
+- inputText: photos-validation@example.org
+- extendedWaitUntil:
+    visible: Valid email address
+    timeout: 10000
+- assertVisible:
+    text: "^Continue$"
+    enabled: true
+- eraseText: 100
+- assertVisible:
+    text: "^Continue$"
+    enabled: false
+- assertNotVisible: Valid email address
+- assertNotVisible: Invalid email address
+- assertVisible: Enter your email address
+- hideKeyboard
+- back
+- assertVisible: Create my account

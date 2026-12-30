@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+name: Photos returns to Local Gallery after cancelling login from Settings
+tags: [photos, android, offline, local-gallery, general]
+---
+- runFlow: ../../subflows/general/resume-local-gallery.yaml
+- runFlow: ../../subflows/general/open-local-settings.yaml
+- tapOn: "(?s)^Already have an account.*"
+- extendedWaitUntil:
+    visible: Login to Ente
+    timeout: 15000
+- assertVisible: Email
+- hideKeyboard
+- back
+- assertVisible: Appearance
+- back
+- assertVisible: Thu, Jan 2, 2025
+- assertVisible: Wed, Jan 1, 2025
+- assertNotVisible:
+    id: ente.photos.tab.feed
+- tapOn:
+    id: ente.photos.tab.albums
+- assertVisible: MaestroGallery.*2 items
+- tapOn:
+    id: ente.photos.tab.home

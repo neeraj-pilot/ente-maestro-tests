@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: Resume the two-photo Local Gallery fixture
+---
+- runFlow: ../resume-gallery-preserving-permissions.yaml
+- assertNotVisible:
+    id: ente.photos.tab.feed
+- extendedWaitUntil:
+    visible: Thu, Jan 2, 2025
+    timeout: 30000
+- assertVisible: Wed, Jan 1, 2025
