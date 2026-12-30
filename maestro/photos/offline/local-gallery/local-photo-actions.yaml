@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: Photos offers local photo actions without cloud-only actions
+tags: [photos, android, offline, local-gallery, general]
+---
+- runFlow: ../../subflows/general/resume-local-gallery.yaml
+- tapOn:
+    point: 10%,20%
+- assertVisible: Photo 1 of 2, Photo chooser
+- tapOn: "^More$"
+- assertVisible: "^Edit$"
+- assertVisible: "^Set as$"
+- assertVisible: "^Info$"
+- assertNotVisible: "^Download$"
+- assertNotVisible: "^Archive$"
+- assertNotVisible: "^Hide$"
+- back
+- assertVisible: Photo 1 of 2, Photo chooser
+- back
+- assertVisible: Thu, Jan 2, 2025

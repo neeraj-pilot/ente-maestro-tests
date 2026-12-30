@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: Photos persists the signed-in Hide shared items preference and restores it
+tags: [photos, android, online, settings, general]
+---
+- runFlow: ../../subflows/general/open-gallery-settings.yaml
+- assertVisible:
+    text: Hide shared items from home gallery
+    checked: false
+- tapOn:
+    text: Hide shared items from home gallery
+    point: 95%,50%
+- assertVisible:
+    text: Hide shared items from home gallery
+    checked: true
+- launchApp:
+    clearState: false
+    permissions: {}
+- runFlow: ../../subflows/general/open-gallery-settings.yaml
+- assertVisible:
+    text: Hide shared items from home gallery
+    checked: true
+- tapOn:
+    text: Hide shared items from home gallery
+    point: 95%,50%
+- assertVisible:
+    text: Hide shared items from home gallery
+    checked: false
+- back
+- back
+- back
+- assertVisible:
+    id: ente.photos.tab.home

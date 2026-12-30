@@ -1,0 +1,42 @@
+appId: ${APP_ID}
+name: Photos requires consent for a valid signup email and respects withdrawal
+tags: [photos, android, smoke, onboarding, general, disposable-device]
+---
+- runFlow: ../../subflows/general/open-disposable-welcome.yaml
+- tapOn: Create my account
+- tapOn:
+    below: Email
+- inputText: photos-consent@example.org
+- hideKeyboard
+- extendedWaitUntil:
+    visible: Valid email address
+    timeout: 10000
+- assertVisible:
+    text: "^Create an account$"
+    below: I agree to the .*
+    enabled: false
+- assertVisible:
+    traits: square
+    leftOf: I agree to the .*
+    below: Email
+    checked: false
+- tapOn:
+    traits: square
+    leftOf: I agree to the .*
+    below: Email
+    checked: false
+- assertVisible:
+    text: "^Create an account$"
+    below: I agree to the .*
+    enabled: true
+- tapOn:
+    traits: square
+    leftOf: I agree to the .*
+    below: Email
+    checked: true
+- assertVisible:
+    text: "^Create an account$"
+    below: I agree to the .*
+    enabled: false
+- assertVisible: photos-consent@example.org
+- assertNotVisible: Verify email

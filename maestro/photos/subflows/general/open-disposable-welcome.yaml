@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: Open the Photos welcome screen on a disposable device
+---
+- assertTrue:
+    condition: ${typeof DISPOSABLE_DEVICE !== 'undefined' && DISPOSABLE_DEVICE === 'yes'}
+    label: Onboarding clears app data. Use a disposable installation and set DISPOSABLE_DEVICE to yes.
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- extendedWaitUntil:
+    visible: "^(Create my account|Create an Ente account)$"
+    timeout: 60000

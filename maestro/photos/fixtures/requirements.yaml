@@ -53,3 +53,32 @@ general_online:
     - ONLINE_PASSWORD
     - ONLINE_OTT
   screen_setup: The Favorites and backup-preference flows expect the media state defined by their setup subflows.
+
+general_android:
+  setup: Run each flow separately on an English, disposable Android test device. Set APP_ID to the installed Photos package.
+  local_gallery:
+    flows:
+      - offline/local-gallery/app-icon-choices.yaml
+      - offline/local-gallery/cancel-login-from-settings.yaml
+      - offline/local-gallery/group-by-week.yaml
+      - offline/local-gallery/local-photo-actions.yaml
+      - offline/local-gallery/original-proportions-persistence.yaml
+      - offline/local-gallery/settings-search-excludes-account.yaml
+      - offline/local-gallery/settings-search-recovery.yaml
+      - offline/local-gallery/square-grid-row-limits.yaml
+    setup: Start on Home in an existing Local Gallery session with full photo access. Use square photos, three or four per row, and Day grouping.
+    album: MaestroGallery
+    capture_dates: ["2025-01-02", "2025-01-01"]
+    media: Two synthetic photos with the specified EXIF dates.
+  signed_in:
+    flows:
+      - online/settings/search-account-by-keyword.yaml
+      - online/settings/hide-shared-items-persistence.yaml
+    setup: Start on Home with a signed-in QA account and Hide shared items from home gallery turned off.
+  onboarding:
+    flows:
+      - smoke/onboarding/login-email-erasure.yaml
+      - smoke/onboarding/signup-consent-withdrawal.yaml
+      - smoke/onboarding/signup-draft-after-login.yaml
+    inputs: [DISPOSABLE_DEVICE]
+    setup: Set DISPOSABLE_DEVICE to yes on a disposable installation. Each onboarding flow clears app data and denies permissions before opening the welcome screen.

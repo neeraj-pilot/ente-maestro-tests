@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+name: Photos limits square layouts to three through six photos per row
+tags: [photos, android, offline, local-gallery, general]
+---
+- runFlow: ../../subflows/general/resume-local-gallery.yaml
+- runFlow: ../../subflows/general/open-gallery-settings.yaml
+- assertVisible:
+    text: Square photos
+    selected: true
+- runFlow:
+    when:
+      visible: 'Photos per row: 3'
+    commands:
+    - tapOn: 'Photos per row: 3'
+- assertVisible: "(?s).*Photos per row\\s+3$"
+- assertVisible: 'Photos per row: 4'
+- assertNotVisible: 'Photos per row: 2'
+- tapOn: 'Photos per row: 4'
+- tapOn: 'Photos per row: 5'
+- tapOn: 'Photos per row: 6'
+- assertVisible: "(?s).*Photos per row\\s+6$"
+- assertVisible: 'Photos per row: 5'
+- assertNotVisible: 'Photos per row: 7'
+- tapOn: 'Photos per row: 5'
+- tapOn: 'Photos per row: 4'
+- tapOn: 'Photos per row: 3'
+- assertVisible: "(?s).*Photos per row\\s+3$"
+- assertVisible: 'Photos per row: 4'
+- assertNotVisible: 'Photos per row: 2'
+- back
+- back
+- back
+- assertVisible: Thu, Jan 2, 2025
+- assertVisible: Wed, Jan 1, 2025

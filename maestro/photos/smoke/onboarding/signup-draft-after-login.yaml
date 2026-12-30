@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: Photos keeps the signup draft when returning from login
+tags: [photos, android, smoke, onboarding, general, disposable-device]
+---
+- runFlow: ../../subflows/general/open-disposable-welcome.yaml
+- tapOn: Create my account
+- tapOn:
+    below: Email
+- inputText: photos-draft@example.org
+- hideKeyboard
+- tapOn: "^Log in$"
+- extendedWaitUntil:
+    visible: Login to Ente
+    timeout: 15000
+- hideKeyboard
+- back
+- assertVisible: photos-draft@example.org
+- assertVisible:
+    text: "^Create an account$"
+    enabled: false
+- assertVisible: I agree to the .*
+- back
+- assertVisible: Create my account

@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: Photos finds Change password from an account keyword and opens Account
+tags: [photos, android, online, settings, general]
+---
+- runFlow: ../../subflows/general/open-settings-search.yaml
+- inputText: passphrase
+- hideKeyboard
+- tapOn: "(?s)^Change password(?:\\s+.*)?$"
+- assertVisible: Change email
+- assertVisible: Change password
+- assertVisible: Recovery key
+- back
+- assertVisible: Appearance
+- assertNotVisible: Search settings
+- back
+- assertVisible:
+    id: ente.photos.tab.home
