@@ -1,0 +1,40 @@
+appId: ${APP_ID}
+name: Wrong in-app credentials trigger Locker lockout
+tags: [locker, android, online, security, locker-release-regression]
+---
+- assertTrue:
+    condition: ${["pin", "password"].includes(QA_LOCK_MODE)}
+    label: Recognized app-lock method
+- runFlow:
+    when:
+      true: ${QA_LOCK_MODE === "pin"}
+    commands:
+      - runFlow: ../../subflows/set-locker-pin.yaml
+- runFlow: ../../subflows/open-change-password-gate.yaml
+- runFlow:
+    when:
+      true: ${QA_LOCK_MODE === "pin"}
+    commands:
+      - runFlow: ../../subflows/fail-locker-pin-five-times.yaml
+- runFlow:
+    when:
+      true: ${QA_LOCK_MODE === "password"}
+    commands:
+      - repeat:
+          times: 5
+          commands:
+            - assertVisible: Enter app lock password
+            - assertVisible:
+                text: Next
+                enabled: false
+            # A rejected submission can leave the password field unfocused.
+            - tapOn:
+                point: '48%,37%'
+            - inputText: ${QA_WRONG_LOCK_PASSWORD}
+            - tapOn:
+                text: Next
+                enabled: true
+      - extendedWaitUntil:
+          visible: '^(?:\d{1,3}%?,\s*)?(?:[1-9]|[12]\d|30)s$'
+          timeout: 15000
+      - assertNotVisible: Enter app lock password

@@ -3,8 +3,7 @@ name: Locker document lifecycle
 tags: [locker, android, online]
 ---
 - runFlow: subflows/login-local-account.yaml
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - tapOn: Collections
 - tapOn:
     point: 93%,16%
@@ -21,7 +20,8 @@ tags: [locker, android, online]
     visible: Maestro Locker Document.txt
     timeout: 15000
 - tapOn: Maestro Locker Document.txt
-- assertVisible: 1 item selected
+- assertVisible: "^1 item$"
+- assertVisible: Maestro Locker Document.txt
 - tapOn: "Documents\nDocuments"
 - tapOn: Save
 - extendedWaitUntil:
@@ -61,8 +61,7 @@ tags: [locker, android, online]
 - extendedWaitUntil:
     visible: Maestro Archived Document.txt
     timeout: 30000
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - tapOn: Collections
 - tapOn: "Maestro document archive\n1 items?"
 - extendedWaitUntil:
@@ -82,8 +81,7 @@ tags: [locker, android, online]
 - extendedWaitUntil:
     visible: Maestro Archived Document.txt
     timeout: 30000
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - tapOn: Collections
 - tapOn: "Maestro document archive\n1 items?"
 - assertVisible: Maestro Archived Document.txt
@@ -99,8 +97,7 @@ tags: [locker, android, online]
 - extendedWaitUntil:
     visible: Save to Locker
     timeout: 30000
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - tapOn: Trash
 - assertVisible: Maestro Archived Document.txt
 - longPressOn: Maestro Archived Document.txt
@@ -110,8 +107,7 @@ tags: [locker, android, online]
     notVisible: Maestro Archived Document.txt
     timeout: 30000
 - launchApp
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - extendedWaitUntil:
     visible: General
     timeout: 30000

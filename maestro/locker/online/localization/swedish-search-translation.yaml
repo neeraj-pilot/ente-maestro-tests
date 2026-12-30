@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: Swedish empty search uses Swedish characters
+tags: [locker, android, online, localization]
+---
+- runFlow: ../../subflows/open-language-picker.yaml
+- runFlow:
+    file: ../../subflows/select-language.yaml
+    env:
+      LANGUAGE: Svenska
+- assertVisible: Välj språk
+- launchApp:
+    permissions: {}
+- tapOn: Sök i dina dokument
+- inputText: zzz-maestro-rc14-no-match
+- assertVisible: "(?s).*Inga träffar hittades.*"
+- assertVisible: "(?s).*Försök att söka efter något annat[.].*"
+- launchApp:
+    permissions: {}
+- tapOn: Öppna navigeringsmenyn
+- scrollUntilVisible:
+    element: Allmänt
+    direction: DOWN
+- tapOn: Allmänt
+- tapOn: Välj språk
+- runFlow: ../../subflows/restore-english.yaml

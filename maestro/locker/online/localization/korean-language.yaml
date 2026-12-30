@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+name: Korean language selection persists on relaunch
+tags: [locker, android, online, localization]
+---
+# Use the seeded local Museum owner account.
+- runFlow:
+    file: ../../subflows/login-fixture-account.yaml
+    env:
+      LOCKER_HOME_ACTION: "Save to Locker"
+- waitForAnimationToEnd
+- tapOn:
+    point: 9%,8%
+    retryTapIfNoChange: true
+- tapOn: General
+- tapOn: Select language
+- tapOn: "한국어.*"
+- assertVisible: 언어 선택
+- launchApp
+- extendedWaitUntil:
+    visible: "Locker에 저장|Add item"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn:
+    point: 9%,8%
+    retryTapIfNoChange: true
+- runFlow:
+    when:
+      notVisible: 일반 설정
+    commands:
+      - tapOn:
+          point: 9%,8%
+- tapOn: 일반 설정
+- assertVisible: 언어 선택
+- tapOn: 언어 선택
+- tapOn: "English.*"
+- assertVisible: Select language

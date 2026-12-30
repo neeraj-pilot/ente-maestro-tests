@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+---
+- runFlow: open-home.yaml
+- tapOn: Open navigation menu
+- scrollUntilVisible:
+    element: General
+    direction: DOWN
+- tapOn: General
+- tapOn: Select language

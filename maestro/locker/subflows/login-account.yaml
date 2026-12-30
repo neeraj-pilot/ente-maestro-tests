@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+---
+- runFlow: submit-login-email.yaml
+- extendedWaitUntil:
+    visible: ".*Enter the password for.*"
+    timeout: 30000
+- inputText: ${ACCOUNT_PASSWORD}
+- hideKeyboard
+- tapOn: Log in
+- runFlow: wait-for-account-home.yaml

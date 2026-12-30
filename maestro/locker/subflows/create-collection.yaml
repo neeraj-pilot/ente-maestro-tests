@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+- tapOn: Create collection
+- assertVisible: New collection
+- setClipboard: ${COLLECTION_NAME}
+- pasteText
+- hideKeyboard
+- tapOn: Create collection
+- extendedWaitUntil:
+    visible: "${COLLECTION_NAME}\n0 items"
+    timeout: 30000

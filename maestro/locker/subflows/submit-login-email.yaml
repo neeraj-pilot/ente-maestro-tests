@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+---
+- tapOn: Login to existing account
+- extendedWaitUntil:
+    visible: ".*By clicking log in.*"
+    timeout: 15000
+- inputText: ${ACCOUNT_EMAIL}
+- assertVisible: ${ACCOUNT_EMAIL}
+- hideKeyboard
+- tapOn: Log in

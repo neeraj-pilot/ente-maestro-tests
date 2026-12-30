@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible: "Open navigation menu|What's new"
+    timeout: 120000
+- runFlow:
+    when:
+      visible: "What's new"
+    commands:
+      - tapOn: Continue
+- assertVisible: Open navigation menu

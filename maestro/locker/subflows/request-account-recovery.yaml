@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+---
+- runFlow: submit-login-email.yaml
+- extendedWaitUntil:
+    visible: ".*Enter the password for.*"
+    timeout: 30000
+- tapOn: "Forgot password[?]"
+- extendedWaitUntil:
+    visible: ".*We have sent a code to.*"
+    timeout: 45000
+- inputText: ${QA_OTP}
+- extendedWaitUntil:
+    visible: Recovery key
+    timeout: 60000
+- assertVisible: Recover
+- tapOn: Enter your recovery key

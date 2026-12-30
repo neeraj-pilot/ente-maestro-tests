@@ -1,6 +1,6 @@
 services:
     museum:
-        image: ghcr.io/ente/server@sha256:e9e06eb01834c38f41a3a09f9a64885b631346ce0005ccff2153faea403bd6e2
+        image: ${MUSEUM_IMAGE:-ghcr.io/ente/server@sha256:e9e06eb01834c38f41a3a09f9a64885b631346ce0005ccff2153faea403bd6e2}
         depends_on:
             postgres:
                 condition: service_healthy

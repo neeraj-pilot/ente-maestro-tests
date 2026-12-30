@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: Locker search selects multiple items and clears the selection
+tags: [locker, android, online, search]
+---
+# Use a signed-in Android QA account in English. See fixtures/requirements.yaml for the search and collection fixtures.
+- launchApp
+- extendedWaitUntil:
+    visible: "Save to Locker|Add item"
+    timeout: 30000
+- tapOn: Search your documents
+- inputText: maestro-rc13-item
+- hideKeyboard
+- extendedWaitUntil:
+    visible: maestro-rc13-item-a
+    timeout: 10000
+- tapOn: "Items\nItems"
+- assertNotVisible: "1 selected\nclose"
+- longPressOn: maestro-rc13-item-a
+- assertVisible: "1 selected\nclose"
+- assertNotVisible:
+    text: "1 selected\nclose"
+    index: 1
+- tapOn: maestro-rc13-item-b
+- assertVisible: "2 selected\nclose"
+- assertNotVisible: "1 selected\nclose"
+- tapOn: "2 selected\nclose"
+- assertNotVisible: "2 selected\nclose"
+- assertVisible: maestro-rc13-item-a
+- assertVisible: maestro-rc13-item-b

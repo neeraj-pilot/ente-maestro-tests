@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: Swedish Uncategorized collection is localized in the list and detail
+tags: [locker, android, online, localization]
+---
+# The QA account has at least one document in Uncategorized.
+- runFlow: ../../subflows/open-language-picker.yaml
+- runFlow:
+    file: ../../subflows/select-language.yaml
+    env:
+      LANGUAGE: Svenska
+- assertVisible: Välj språk
+- back
+- back
+- tapOn: Samlingar
+- tapOn: "Okategoriserade\n.*"
+- assertVisible: "(?s)^Okategoriserade(?:\\n.*)?$"
+- assertNotVisible: "(?s)^Uncategorized(?:\\n.*)?$"
+- back
+- back
+- scrollUntilVisible:
+    element: Allmänt
+    direction: DOWN
+- tapOn: Allmänt
+- tapOn: Välj språk
+- runFlow: ../../subflows/restore-english.yaml

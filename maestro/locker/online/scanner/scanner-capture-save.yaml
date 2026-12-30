@@ -1,0 +1,55 @@
+appId: ${APP_ID}
+name: Manual scanner capture can be reviewed and saved as a PDF
+tags: [locker, android, online, scanner]
+---
+# Use the seeded Museum owner account and an Android camera with a scannable test page.
+- runFlow:
+    file: ../../subflows/login-fixture-account.yaml
+    env:
+      LOCKER_HOME_ACTION: "Save to Locker"
+- tapOn: Save to Locker
+- tapOn: "Document\nScan important docs."
+- runFlow:
+    when:
+      visible: While using the app
+    commands:
+      - tapOn: While using the app
+- extendedWaitUntil:
+    visible: Capture
+    timeout: 30000
+- tapOn: Auto
+- assertVisible: Manual
+# A bounded retry permits cold model initialization; stop once a page is captured.
+- repeat:
+    times: 6
+    commands:
+      - runFlow:
+          when:
+            notVisible: Done
+          commands:
+            - tapOn: Capture
+- extendedWaitUntil:
+    visible: Done
+    timeout: 60000
+- tapOn: Done
+- extendedWaitUntil:
+    visible: Save to Ente
+    timeout: 60000
+- tapOn: "(?s)Scan .*pdf.*"
+- inputText: General scanned page
+- hideKeyboard
+- tapOn: Save
+- assertVisible: "(?s).*General scanned page[.]pdf.*"
+- tapOn: Save to Ente
+- extendedWaitUntil:
+    visible: Upload items
+    timeout: 60000
+- assertVisible: "(?s).*General scanned page[.]pdf.*"
+- tapOn: Save
+- extendedWaitUntil:
+    visible: Scan saved
+    timeout: 60000
+- launchApp
+- extendedWaitUntil:
+    visible: "(?s).*General scanned page[.]pdf.*"
+    timeout: 30000

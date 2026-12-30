@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: Locker app-lock cooldown counts background time and allows unlock when it expires
+tags: [locker, android, online, security, locker-release-regression]
+---
+- runFlow: ../../subflows/set-locker-pin.yaml
+- runFlow: ../../subflows/open-change-password-gate.yaml
+- runFlow: ../../subflows/fail-locker-pin-five-times.yaml
+# Android merges the progress percentage and countdown into one accessibility label.
+- copyTextFrom: '^(?:\d{1,3}%?,\s*)?(?:[1-9]|[12]\d|30)s$'
+- evalScript: ${output.before = Number(maestro.copiedText.match(/(\d+)s$/)[1])}
+- pressKey: Home
+- evalScript: ${output.backgroundedAt = Date.now()}
+- repeat:
+    while:
+      true: ${Date.now() - output.backgroundedAt < 7000}
+    commands:
+      - pressKey: Home
+- launchApp:
+    stopApp: false
+- copyTextFrom: '^(?:\d{1,3}%?,\s*)?(?:[1-9]|[12]\d|30)s$'
+- assertTrue:
+    condition: ${Number(maestro.copiedText.match(/(\d+)s$/)[1]) <= output.before - 6}
+    label: Countdown advanced while Locker was backgrounded
+- extendedWaitUntil:
+    visible: Enter app lock PIN
+    timeout: 35000
+- runFlow: ../../subflows/enter-locker-test-pin.yaml
+- assertNotVisible: '^(?:\d{1,3}%?,\s*)?(?:[1-9]|[12]\d|30)s$'
+- assertVisible: Change password

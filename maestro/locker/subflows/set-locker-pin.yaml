@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+---
+- runFlow: open-app-lock-settings.yaml
+- tapOn: Pin lock
+- assertVisible: Set new PIN
+- runFlow: enter-locker-test-pin.yaml
+- assertVisible: Re-enter PIN
+- runFlow: enter-locker-test-pin.yaml
+- assertVisible: '(?s)^Auto lock(?:\n.*)?$'
+- pressKey: Back
+- pressKey: Back
+- pressKey: Back

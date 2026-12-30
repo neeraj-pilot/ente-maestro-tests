@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: German recovery guidance explains what the recovery key restores
+tags: [locker, android, online, localization]
+---
+# Use a disposable QA account. This screen displays that account's recovery key.
+- runFlow: ../../subflows/open-language-picker.yaml
+- runFlow:
+    file: ../../subflows/select-language.yaml
+    env:
+      LANGUAGE: Deutsch
+- assertVisible: Sprache auswählen
+- back
+- back
+- tapOn: Konto
+- tapOn: Wiederherstellungsschlüssel
+- extendedWaitUntil:
+    visible: Wenn du dein Kennwort vergisst, kannst du deine Daten nur mit diesem Schlüssel wiederherstellen.
+    timeout: 30000
+- tapOn: "Close|Schließen"
+- assertVisible: Konto
+- back
+- scrollUntilVisible:
+    element: Allgemein
+    direction: DOWN
+- tapOn: Allgemein
+- tapOn: Sprache auswählen
+- runFlow: ../../subflows/restore-english.yaml

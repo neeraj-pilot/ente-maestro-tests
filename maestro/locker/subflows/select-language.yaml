@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+---
+- scrollUntilVisible:
+    element: ${LANGUAGE}
+    direction: DOWN
+- tapOn: ${LANGUAGE}

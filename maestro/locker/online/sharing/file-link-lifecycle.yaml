@@ -1,0 +1,47 @@
+appId: ${APP_ID}
+name: Individual item links can be reused, revoked, and recreated
+tags: [locker, android, online, sharing]
+---
+# Use a disposable owner account on local Museum.
+- runFlow:
+    file: ../../subflows/login-fixture-account.yaml
+    env:
+      LOCKER_HOME_ACTION: "Save to Locker"
+- tapOn: Save to Locker
+- tapOn: "Note\nWrite down thoughts and instructions."
+- inputText: General item link note
+- hideKeyboard
+- tapOn: Save
+- extendedWaitUntil:
+    visible: General item link note
+    timeout: 30000
+- longPressOn: General item link note
+- tapOn: Share
+- extendedWaitUntil:
+    visible: Delete link
+    timeout: 30000
+- copyTextFrom: "(?s)https?://.*"
+- evalScript: ${output.firstLink = maestro.copiedText}
+- assertTrue: ${output.firstLink.includes('#')}
+- tapOn: Copy link
+- back
+- assertVisible: Share
+- tapOn: Share
+- extendedWaitUntil:
+    visible: Delete link
+    timeout: 30000
+- copyTextFrom: "(?s)https?://.*"
+- assertTrue: ${maestro.copiedText === output.firstLink}
+- tapOn: Delete link
+- assertVisible: Delete link[?]
+- tapOn: Delete
+- extendedWaitUntil:
+    visible: Link deleted successfully
+    timeout: 30000
+- tapOn: Share
+- extendedWaitUntil:
+    visible: Delete link
+    timeout: 30000
+- copyTextFrom: "(?s)https?://.*"
+- assertTrue: ${maestro.copiedText !== output.firstLink}
+- back

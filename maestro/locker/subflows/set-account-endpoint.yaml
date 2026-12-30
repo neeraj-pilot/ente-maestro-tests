@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+---
+- repeat:
+    times: 12
+    commands:
+      - runFlow:
+          when:
+            notVisible: Developer settings
+          commands:
+            - tapOn:
+                point: 50%,70%
+- assertVisible: Developer settings
+- tapOn: "Yes"
+- assertVisible: Save
+- inputText: ${ONLINE_ENDPOINT}
+- hideKeyboard
+- tapOn: Save
+- assertVisible: Login to existing account
+- launchApp:
+    permissions: {}
+- assertVisible: Login to existing account

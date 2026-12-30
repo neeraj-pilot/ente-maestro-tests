@@ -1,0 +1,35 @@
+appId: ${APP_ID}
+---
+# Let recognition finish before repeating the gesture. On a fresh Android
+# installation the first long press can also trigger the model download.
+- longPressOn:
+    point: ${WORD_POINT}
+- extendedWaitUntil:
+    notVisible: '(?i)^Recognizing text.*'
+    timeout: 120000
+- runFlow:
+    when:
+      notVisible: '^Copy$'
+    commands:
+      - longPressOn:
+          point: ${WORD_POINT}
+      - extendedWaitUntil:
+          notVisible: '(?i)^Recognizing text.*'
+          timeout: 120000
+- extendedWaitUntil:
+    visible: '^Copy$'
+    timeout: 20000
+- tapOn: '^Copy$'
+- pressKey: Back
+- tapOn: Search your documents
+# Use the field's native Paste action to verify the app wrote to the system clipboard.
+- longPressOn:
+    focused: true
+- tapOn: '^Paste$'
+- assertVisible:
+    text: '^\s*${EXPECTED_WORD}\s*$'
+    focused: true
+- eraseText
+- hideKeyboard
+- pressKey: Back
+- assertVisible: Search your documents

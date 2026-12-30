@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+---
+# Run in the signed-in disposable test session.
+- launchApp
+- tapOn: Add item
+- tapOn: "File\\nUpload important files."
+- tapOn: maestro-important-item
+- assertVisible: Upload items
+- tapOn: "Important\\nImportant"
+- scrollUntilVisible:
+    element: "maestro-owned\\nmaestro-owned"
+    direction: DOWN
+- tapOn: "maestro-owned\\nmaestro-owned"
+- tapOn: Save
+- extendedWaitUntil:
+    visible: maestro-important-item
+    timeout: 60000

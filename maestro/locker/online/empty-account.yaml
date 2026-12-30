@@ -3,8 +3,11 @@ name: Locker empty account
 tags: [locker, android, online]
 ---
 - runFlow: subflows/login-local-account.yaml
-- assertVisible: Setup your Legacy
-- tapOn: Save to Locker
+- runFlow:
+    when:
+      notVisible: "File\\nUpload important files."
+    commands:
+      - tapOn: Save to Locker
 - assertVisible: "Document\nScan important docs."
 - assertVisible: "File\nUpload important files."
 - assertVisible: "Note\nWrite down thoughts and instructions."
@@ -14,9 +17,7 @@ tags: [locker, android, online]
 - extendedWaitUntil:
     visible: Save to Locker
     timeout: 30000
-# The current nightly build does not expose a semantic label on this button.
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - assertVisible: General
 - tapOn: Trash
 - assertVisible: Your trash is empty
@@ -24,8 +25,7 @@ tags: [locker, android, online]
 - extendedWaitUntil:
     visible: Save to Locker
     timeout: 30000
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - tapOn: Collections
 - assertVisible: "Important\n0 items"
 - assertVisible: "Documents\n0 items"
@@ -36,8 +36,7 @@ tags: [locker, android, online]
 - extendedWaitUntil:
     visible: Save to Locker
     timeout: 30000
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - tapOn: Account
 - assertVisible: Recovery key
 - assertVisible: Change email

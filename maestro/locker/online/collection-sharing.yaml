@@ -3,8 +3,7 @@ name: Locker collection sharing
 tags: [locker, android, online]
 ---
 - runFlow: subflows/login-local-account.yaml
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - tapOn: Collections
 - tapOn:
     point: 93%,16%
@@ -39,16 +38,18 @@ tags: [locker, android, online]
 - assertVisible: Link
 - tapOn: Link
 - extendedWaitUntil:
-    visible: Copy
+    visible: Link settings
     timeout: 30000
+- assertVisible: Copy link
+- assertVisible: Send link
 - back
 - extendedWaitUntil:
-    visible: Manage link
+    visible: Link settings
     timeout: 30000
-- tapOn: Manage link
+- tapOn: Link settings
 - assertVisible: "(?s)Link expiry.*"
 - assertVisible: "(?s)Device limit.*"
-- assertVisible: Password lock
+- assertVisible: "^Password$"
 - scrollUntilVisible:
     element: Remove link
     direction: DOWN
@@ -58,14 +59,13 @@ tags: [locker, android, online]
 - extendedWaitUntil:
     visible: Link
     timeout: 30000
-- assertNotVisible: Manage link
+- assertNotVisible: Link settings
 - back
 - launchApp
 - extendedWaitUntil:
     visible: Save to Locker
     timeout: 30000
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - assertVisible: General
 - tapOn: Collections
 - tapOn: "(?s)Maestro shared shelf\n0 items.*"

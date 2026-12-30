@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: What's new announces the in-app PDF viewer
+tags: [locker, android, online, settings]
+---
+- runFlow: ../../subflows/open-home.yaml
+- tapOn: Open navigation menu
+- scrollUntilVisible:
+    element: About
+    direction: DOWN
+- tapOn: About
+- tapOn: "What's new"
+- assertVisible: "PDF viewer\nOpen PDFs right in Locker."
+- tapOn: Continue
+- assertNotVisible: "PDF viewer\nOpen PDFs right in Locker."

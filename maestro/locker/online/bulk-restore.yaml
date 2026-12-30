@@ -26,8 +26,7 @@ tags: [locker, android, online]
 - extendedWaitUntil:
     notVisible: Select all
     timeout: 30000
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - tapOn: Collections
 - extendedWaitUntil:
     visible: "Important\n2 items"
@@ -44,8 +43,7 @@ tags: [locker, android, online]
 - extendedWaitUntil:
     notVisible: Maestro bulk alpha
     timeout: 30000
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - tapOn: Trash
 - assertVisible: Maestro bulk alpha
 - assertVisible: Maestro bulk beta
@@ -69,8 +67,7 @@ tags: [locker, android, online]
 - extendedWaitUntil:
     notVisible: Maestro bulk alpha
     timeout: 30000
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - extendedWaitUntil:
     visible: General
     timeout: 30000
@@ -85,8 +82,7 @@ tags: [locker, android, online]
 - extendedWaitUntil:
     visible: Save to Locker
     timeout: 30000
-- tapOn:
-    point: 9%,8%
+- tapOn: Open navigation menu
 - assertVisible: General
 - tapOn: Trash
 - assertVisible: Your trash is empty
