@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: French hidden-device cleanup correctly describes its empty state
+tags: [photos, android, localization]
+---
+- assertVisible: "^Supprimer sur les fichiers de l.appareil$"
+- assertVisible: "^Aucun fichier caché sur l.appareil$"
+- assertNotVisible: "^Supprimer les fichiers cachés de l.appareil$"

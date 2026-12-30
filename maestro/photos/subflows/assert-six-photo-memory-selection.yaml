@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+---
+- assertVisible: ^Share memory$
+- takeScreenshot: initial-selected-count
+- assertVisible: (?s)^(?:Clear selection\s+)?6 selected(?:\s+Clear selection)?$
+- assertVisible:
+    text: (?s)^Select all(?:\s+Select all)?$
+    enabled: false
+- tapOn: (?s)^(?:6 selected\s+)?Clear selection(?:\s+6 selected)?$
+- assertVisible: (?s)^(?:Clear selection\s+)?0 selected(?:\s+Clear selection)?$
+- tapOn:
+    text: (?s)^Select all(?:\s+Select all)?$
+    enabled: true
+- assertVisible: (?s)^(?:Clear selection\s+)?6 selected(?:\s+Clear selection)?$

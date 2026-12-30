@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: First photo preparation shows device photos and the discovery question
+tags: [photos, android, expanded, onboarding]
+---
+- assertVisible: ${PHOTO_ACCESS_CONTROL}
+- tapOn: ${PHOTO_ACCESS_CONTROL}
+- runFlow:
+    when:
+      visible: '^Allow all$'
+    commands:
+      - tapOn: '^Allow all$'
+- extendedWaitUntil:
+    visible: '^Getting your photos ready$'
+    timeout: 20000
+- takeScreenshot: preparing-photos
+- extendedWaitUntil:
+    visible: "^Your photos are ready$"
+    timeout: 60000
+- assertVisible: ${DISCOVERY_QUESTION}
+- takeScreenshot: photos-ready
+- tapOn: '^Continue$'
+- assertNotVisible: ${DISCOVERY_QUESTION}

@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: Local Gallery keeps its app lock after the app process restarts
+tags: [photos, android, app-lock, local-gallery, disposable-fixture]
+---
+- assertVisible: ${LOCAL_GALLERY_SCREEN}
+- stopApp
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: ${UNLOCK_CHALLENGE}
+    timeout: 15000
+- assertNotVisible: ${LOCAL_GALLERY_SCREEN}
+- runFlow:
+    when:
+      true: ${LOCK_MODE == "pin"}
+    file: ../../subflows/enter-pin.yaml
+    env:
+      PIN: ${TEST_PIN}
+- runFlow:
+    when:
+      true: ${LOCK_MODE == "password"}
+    commands:
+      - tapOn:
+          point: ${LOCK_PASSWORD_POINT}
+      - inputText: ${MAESTRO_TEST_LOCK_PASSWORD}
+      - tapOn: ${LOCK_PASSWORD_SUBMIT}
+- extendedWaitUntil:
+    visible: ${LOCAL_GALLERY_SCREEN}
+    timeout: 15000

@@ -1,0 +1,47 @@
+appId: ${APP_ID}
+name: A public-link guest upload stays out of the album until approved
+tags: [photos, android, sharing]
+---
+- assertVisible: '^Ente$'
+- assertVisible: ${ALBUM_BEFORE}
+- tapOn:
+    text: ${ALBUM_BEFORE}
+    index: 0
+- assertVisible: ${REVIEW_FIXTURE_LABEL}
+- tapOn: '^Review uploads$'
+- assertVisible: '^Review uploads$'
+- tapOn: '^Select all$'
+- assertVisible: '(?s)^Cancel, 1 selected\s+1$'
+- tapOn: '^Approve$'
+- runFlow:
+    when:
+      visible: '^Approve .*[?]$'
+    commands:
+      - tapOn: '^Approve(?: 1 photo)?$'
+- extendedWaitUntil:
+    visible: '^No photos to review$'
+    timeout: 30000
+- tapOn: '^Back to album$'
+- assertVisible: ${REVIEW_FIXTURE_LABEL}
+- back
+- extendedWaitUntil:
+    visible: ${ALBUM_AFTER}
+    timeout: 30000
+- tapOn:
+    text: ${ALBUM_AFTER}
+    index: 0
+- swipe:
+    direction: UP
+- tapOn:
+    point: ${FIRST_PHOTO}
+- runFlow: ../../subflows/viewer-info.yaml
+- repeat:
+    times: ${MAX_VIEWER_SWIPES}
+    while:
+      notVisible: ${GUEST_FILE}
+    commands:
+      - back
+      - swipe:
+          direction: LEFT
+      - runFlow: ../../subflows/viewer-info.yaml
+- assertVisible: ${GUEST_FILE}

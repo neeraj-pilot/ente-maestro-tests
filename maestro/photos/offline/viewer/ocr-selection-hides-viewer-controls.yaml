@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: Text selection hides viewer actions and keeps text at the edge selectable
+tags: [photos, android, viewer]
+---
+- runFlow: ../../subflows/viewer-info.yaml
+- assertVisible: ${OCR_FIXTURE_FILE}
+- back
+- assertVisible: '^More$'
+- longPressOn:
+    point: ${CENTER_TEXT_POINT}
+- extendedWaitUntil:
+    visible: '^Copy$'
+    timeout: 15000
+- assertNotVisible: '^More$'
+- assertNotVisible: '^Share$'
+- longPressOn:
+    point: ${EDGE_TEXT_POINT}
+- extendedWaitUntil:
+    visible: '^Copy$'
+    timeout: 15000
+- assertNotVisible: '^More$'
+- tapOn: '^Copy$'
+- assertNotVisible: '^Copy$'

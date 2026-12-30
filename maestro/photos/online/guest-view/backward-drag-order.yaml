@@ -1,0 +1,39 @@
+appId: ${APP_ID}
+name: Guest view plays photos in selection order after a backward drag across rows
+tags:
+- photos
+- android
+- guest-view
+- visual
+---
+- assertVisible: ^Maestro Guest Order$
+- longPressOn:
+    point: ${GUEST_ANCHOR_POINT}
+- assertVisible: (?s).*\b1 selected\b.*
+- swipe:
+    start: '83%, 67%'
+    end: '17%, 52%'
+    duration: 700
+- assertVisible: (?s).*\b7 selected\b.*
+- runFlow:
+    when:
+      notVisible: ^Guest view$
+    commands:
+    - swipe:
+        start: 50%, 87%
+        end: 50%, 48%
+        duration: 400
+- tapOn: ^Guest view$
+- waitForAnimationToEnd
+- takeScreenshot: guest-0
+- evalScript: ${output.guestFrame = 0}
+- repeat:
+    times: 6
+    commands:
+    - swipe:
+        start: 81%, 50%
+        end: 19%, 50%
+        duration: 350
+    - waitForAnimationToEnd
+    - evalScript: ${output.guestFrame += 1}
+    - takeScreenshot: ${'guest-' + output.guestFrame}

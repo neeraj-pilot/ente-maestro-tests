@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: Large video backup reports device storage exhaustion
+tags: [photos, android, expanded, backup]
+---
+- assertVisible: ${VIDEO_READY_TO_BACK_UP}
+- tapOn:
+    point: ${START_VIDEO_BACKUP_POINT}
+- pressKey: Back
+- tapOn:
+    id: ente.photos.tab.home
+- extendedWaitUntil:
+    visible: ${VIDEO_STORAGE_ERROR}
+    timeout: 45000
+- assertNotVisible: ${VIDEO_COMPLETED}
+- assertNotVisible: ${VIDEO_STILL_UPLOADING}
+- takeScreenshot: video-storage-error

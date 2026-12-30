@@ -1,0 +1,72 @@
+appId: ${APP_ID}
+name: Logging out and back in keeps Settings closed
+tags: [photos, android, account, disposable-fixture]
+---
+- assertTrue: ${LOGIN_STAGE == "full" || LOGIN_STAGE == "logout" || LOGIN_STAGE == "login" || LOGIN_STAGE == "finish"}
+- runFlow:
+    when:
+      true: ${LOGIN_STAGE == "full" || LOGIN_STAGE == "logout"}
+    commands:
+      - assertVisible: ${LOGOUT_SETTINGS_SCREEN}
+      - scrollUntilVisible:
+          element: ${LOGOUT_CONTROL}
+          direction: DOWN
+      - tapOn: ${LOGOUT_CONTROL}
+      - tapOn: ${LOGOUT_CONFIRM}
+      - extendedWaitUntil:
+          visible: ${LOGIN_CONTROL}
+          timeout: 30000
+- runFlow:
+    when:
+      true: ${LOGIN_STAGE == "full" || LOGIN_STAGE == "login"}
+    commands:
+      - assertVisible: ${LOGIN_CONTROL}
+      - tapOn: ${LOGIN_CONTROL}
+      - runFlow:
+          when:
+            notVisible: '^${MAESTRO_TEST_EMAIL}$'
+          commands:
+            - tapOn:
+                point: ${LOGIN_EMAIL_POINT}
+            - eraseText: 254
+            - inputText: ${MAESTRO_TEST_EMAIL}
+      - tapOn:
+          text: ${LOGIN_EMAIL_CONTINUE}
+          enabled: true
+      - assertVisible: ${LOGIN_PASSWORD_SCREEN}
+      - tapOn:
+          point: ${LOGIN_PASSWORD_POINT}
+      - inputText: ${MAESTRO_TEST_PASSWORD}
+      - tapOn: ${LOGIN_SUBMIT}
+      - runFlow:
+          when:
+            visible: ${LOGIN_CODE_FIELD}
+          commands:
+            - tapOn: ${LOGIN_CODE_FIELD}
+            - inputText: ${MAESTRO_LOGIN_OTP}
+            - runFlow:
+                when:
+                  visible: ${LOGIN_CODE_SUBMIT}
+                commands:
+                  - tapOn: ${LOGIN_CODE_SUBMIT}
+- runFlow:
+    when:
+      true: ${LOGIN_STAGE != "logout"}
+    commands:
+      - extendedWaitUntil:
+          visible: '(?:${SIGNED_IN_HOME}|^Ready to backup$)'
+          timeout: 60000
+      - assertNotVisible: ${LOGOUT_SETTINGS_SCREEN}
+      - assertNotVisible: ${SETTINGS_MENU}
+      - runFlow:
+          when:
+            visible: '^Ready to backup$'
+          commands:
+            - tapOn: '^Skip$'
+      - assertVisible: ${SIGNED_IN_HOME}
+      - assertNotVisible: ${SETTINGS_MENU}
+      - tapOn:
+          point: ${OPEN_SETTINGS_POINT}
+      - assertVisible: ${SETTINGS_MENU}
+      - back
+      - assertVisible: ${SIGNED_IN_HOME}

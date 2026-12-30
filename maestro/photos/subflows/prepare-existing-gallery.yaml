@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: Prepare existing Gallery mode before upgrading Photos
+---
+- assertTrue:
+    condition: ${typeof DISPOSABLE_DEVICE !== 'undefined' && DISPOSABLE_DEVICE === 'yes'}
+    label: Confirm this test is running on a disposable Android device
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- tapOn: '^Continue without an account$'
+- tapOn: '^Continue$'
+- tapOn:
+    id: com.android.permissioncontroller:id/permission_allow_all_button
+- launchApp:
+    permissions:
+      all: allow
+- extendedWaitUntil:
+    visible:
+      id: ente.photos.tab.home
+    timeout: 45000
+- runFlow:
+    when:
+      visible: '^Close$'
+    commands:
+      - tapOn: '^Close$'
+- takeScreenshot: legacy-gallery-home

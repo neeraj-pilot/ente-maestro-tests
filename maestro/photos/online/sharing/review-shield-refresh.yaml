@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+name: The review shield tracks approval changes without reopening the album
+tags: [photos, android, sharing]
+---
+- runFlow:
+    when:
+      visible: '^Link settings$'
+    commands:
+      - back
+- runFlow:
+    when:
+      visible: '^Shared with$'
+    commands:
+      - back
+- assertVisible: ${OWNED_ALBUM}
+- runFlow:
+    when:
+      visible: '^Review uploads$'
+    commands:
+      - runFlow:
+          file: ../../subflows/toggle-link-approval.yaml
+          env:
+            APPROVAL_STATE: 'disabled'
+- assertNotVisible: '^Review uploads$'
+- runFlow:
+    file: ../../subflows/toggle-link-approval.yaml
+    env:
+      APPROVAL_STATE: 'enabled'
+- assertVisible: ${OWNED_ALBUM}
+- assertVisible: '^Review uploads$'
+- runFlow:
+    file: ../../subflows/toggle-link-approval.yaml
+    env:
+      APPROVAL_STATE: 'disabled'
+- assertVisible: ${OWNED_ALBUM}
+- assertNotVisible: '^Review uploads$'

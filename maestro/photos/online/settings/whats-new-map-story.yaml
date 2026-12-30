@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: What’s New opens a full-screen story and advances to the map demo
+tags: [photos, android, whats-new]
+---
+- assertVisible: ${WHATS_NEW_ENTRY}
+- tapOn: ${WHATS_NEW_ENTRY}
+- extendedWaitUntil:
+    visible: "^What's new$"
+    timeout: 15000
+- assertVisible: ${WHATS_NEW_STORY_HEADING}
+- assertNotVisible:
+    id: ente.photos.tab.albums
+- assertVisible: '^Close$'
+- tapOn: '^Tap to continue$'
+- extendedWaitUntil:
+    visible: '^Explore your map$'
+    timeout: 10000
+- assertVisible: '^Take a look$'
+- assertNotVisible: "^What's new$"
+- tapOn: '^Close$'
+- assertVisible: ${WHATS_NEW_ENTRY}

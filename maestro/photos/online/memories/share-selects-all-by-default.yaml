@@ -1,0 +1,33 @@
+appId: ${APP_ID}
+name: Sharing from the first photo of a six-photo memory starts with all items selected
+tags:
+- photos
+- android
+- memories
+- sharing
+---
+- repeat:
+    times: 5
+    while:
+      notVisible: ${MEMORY_CARD}
+    commands:
+      - swipe:
+          start: '86%, 26%'
+          end: '13%, 26%'
+          duration: 400
+- assertVisible: ${MEMORY_CARD}
+- tapOn:
+    text: ${MEMORY_CARD}
+    waitToSettleTimeoutMs: 200
+- assertVisible: ${FIRST_PHOTO_MARKER}
+- takeScreenshot: first-memory-photo-before-share
+- tapOn:
+    text: ^Share$
+    retryTapIfNoChange: true
+- runFlow:
+    when:
+      visible: ^Share$
+      notVisible: ^Share memory$
+    commands:
+      - tapOn: ^Share$
+- runFlow: ../../subflows/assert-six-photo-memory-selection.yaml

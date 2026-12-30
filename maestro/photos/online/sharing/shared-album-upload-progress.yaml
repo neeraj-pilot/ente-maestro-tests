@@ -1,0 +1,40 @@
+appId: ${APP_ID}
+name: Contributing to a shared album shows upload progress and publishes the file
+tags: [photos, android, expanded, sharing]
+---
+- assertVisible: ${SHARED_ALBUM}
+- assertTrue: ${CONTRIBUTION_STAGE == "full" || CONTRIBUTION_STAGE == "published"}
+- runFlow:
+    when:
+      true: ${CONTRIBUTION_STAGE == "full"}
+    commands:
+      - tapOn: ${ADD_FILES}
+      - runFlow:
+          when:
+            visible: '^Add from device$'
+          commands:
+            - tapOn: '^Add from device$'
+      - tapOn: '(?s)^Recent\s+Recent$'
+      - tapOn: ${DEVICE_SOURCE}
+      - tapOn:
+          point: ${CONTRIBUTION_TILE}
+      - tapOn: ${CONFIRM_ADDITION}
+      - extendedWaitUntil:
+          visible: ${UPLOAD_PROGRESS}
+          timeout: 20000
+      - takeScreenshot: shared-upload-progress
+- extendedWaitUntil:
+    visible: ${ALBUM_AFTER_UPLOAD}
+    timeout: 180000
+- tapOn:
+    point: ${CONTRIBUTED_FILE_TILE}
+- assertNotVisible: ${SHARED_ALBUM}
+- runFlow:
+    when:
+      notVisible: '^More$'
+    commands:
+      - tapOn:
+          point: ${REVEAL_CONTROLS_POINT}
+- runFlow: ../../subflows/viewer-info.yaml
+- assertVisible: ${CONTRIBUTED_FILE}
+- takeScreenshot: shared-upload-published

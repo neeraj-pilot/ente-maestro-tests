@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: Home app bar reports backup progress and shows the latest backed-up photo
+tags:
+- photos
+- android
+- backup
+- visual
+---
+- extendedWaitUntil:
+    visible: (?is).*1/2 memories preserved.*
+    timeout: 60000
+- takeScreenshot:
+    path: backup-first-photo
+    cropOn:
+      text: (?is).*1/2 memories preserved.*
+- extendedWaitUntil:
+    visible: (?is).*All memories preserved.*
+    timeout: 120000
+- takeScreenshot:
+    path: backup-latest-photo
+    cropOn:
+      text: (?is).*All memories preserved.*

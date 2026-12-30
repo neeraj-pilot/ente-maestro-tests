@@ -1,0 +1,38 @@
+appId: ${APP_ID}
+name: The map jumps to France and Paris and finds the nearest photo
+tags: [photos, android, map]
+---
+- assertVisible: '(?s)^Paris\s+France$'
+- assertVisible: '(?s)^1\s+Photos$'
+- tapOn: '(?s)^Paris\s+France$'
+- tapOn: '(?s)^France\s+1$'
+- extendedWaitUntil:
+    visible: '(?s)^France\s+1 place$'
+    timeout: 15000
+- tapOn: '(?s)^France\s+1 place$'
+- tapOn: '(?s)^Paris\s+1$'
+- extendedWaitUntil:
+    visible: '(?s)^Paris\s+France$'
+    timeout: 15000
+- repeat:
+    times: 3
+    commands:
+      - tapOn: '^Zoom in$'
+- repeat:
+    times: 2
+    while:
+      notVisible: '(?s)^No photos found here\s+Nearest is Paris.*$'
+    commands:
+      - swipe:
+          start: '78%,28%'
+          end: '15%,28%'
+          duration: 580
+- extendedWaitUntil:
+    visible: '(?s)^No photos found here\s+Nearest is Paris.*$'
+    timeout: 10000
+- tapOn: '^Go$'
+- extendedWaitUntil:
+    visible: '(?s)^1\s+Photos$'
+    timeout: 10000
+- tapOn: '(?s)^1\s+Photos$'
+- assertVisible: '^Tue, May 21, 2024$'

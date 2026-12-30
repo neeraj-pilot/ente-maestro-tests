@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: Android video enters picture-in-picture
+tags: [photos, android, expanded, viewer]
+---
+- assertVisible: ${VIDEO_ALBUM}
+- tapOn:
+    point: ${VIDEO_TILE}
+- runFlow:
+    when:
+      visible: '^Got it$'
+    commands:
+      - tapOn: '^Got it$'
+- runFlow:
+    when:
+      notVisible: '^More$'
+    commands:
+      - tapOn:
+          point: ${REVEAL_CONTROLS_POINT}
+- tapOn: '^More$'
+- extendedWaitUntil:
+    visible: ${PIP_CONTROL}
+    timeout: 15000
+- tapOn: ${PIP_CONTROL}
+- waitForAnimationToEnd
+- takeScreenshot: picture-in-picture

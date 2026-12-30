@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: Backup proceeds after a pending photo is moved to Android trash
+tags: [photos, android, expanded, backup]
+---
+- assertTrue: ${TRASH_STAGE == "full" || TRASH_STAGE == "after"}
+- assertVisible: '^Backup status$'
+- runFlow:
+    when:
+      true: ${TRASH_STAGE == "full"}
+    commands:
+      - assertVisible: ${TRASHED_FILE_PENDING}
+      - assertNotVisible: ${TRASHED_FILE_COMPLETED}
+      - takeScreenshot: trash-before
+- extendedWaitUntil:
+    visible: ${CONTROL_FILE_COMPLETED}
+    timeout: 90000
+- assertNotVisible: ${TRASHED_FILE_UPLOADING}
+- assertNotVisible: ${TRASHED_FILE_COMPLETED}
